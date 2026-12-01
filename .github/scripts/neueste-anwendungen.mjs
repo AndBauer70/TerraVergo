@@ -5,7 +5,7 @@
 //
 // Aufruf im Hauptordner des Repositorys:  node .github/scripts/neueste-anwendungen.mjs
 // Auf GitHub läuft das Skript bei jedem Push automatisch (.github/workflows/neueste-anwendungen.yml).
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const html = readFileSync('index.html', 'utf8');
@@ -15,7 +15,9 @@ function ersterCommit(pfad) {
   // pfad: Ordner ("mosaic/") oder Datei ("klimasimulation/mystery.html")
   const out = execFileSync('git', ['log', '--diff-filter=A', '--format=%aI', '--', pfad], { encoding: 'utf8' }).trim();
   const zeilen = out.split('\n').filter(Boolean);
-  return zeilen.length ? zeilen[zeilen.length - 1] : null;   // älteste Zeile = erstes Hinzufügen
+  if (zeilen.length) return zeilen[zeilen.length - 1];   // älteste Zeile = erstes Hinzufügen
+  // Noch nicht committet, aber vorhanden: gilt als heute neu (nach dem Commit zählt das Commit-Datum)
+  return existsSync(pfad) ? new Date().toISOString() : null;
 }
 
 const liste = hrefs.map((href, i) => ({ href, datum: ersterCommit(href.replace(/\/$/, '')), i }))

@@ -992,7 +992,7 @@ footer a{color:var(--ink);font-weight:700}
   // Die Reihenfolge kommt automatisch aus assets/neueste.js (erzeugt aus dem Git-Verlauf, siehe .github/workflows/).
   // Fehlt die Datei, gilt die Ersatzliste. ANZAHL legt fest, wie viele Anwendungen der Ticker zeigt.
   const ANZAHL=5;
-  const ERSATZ=['mosaic/','mitteldeutscherevier/','volle-netze/','kettenreaktion-klima/','GeoMethode/graphen-lesen/'];
+  const ERSATZ=['GeoMethode/lage-check/','GeoMethode/wo-liegt-das/','mosaic/','mitteldeutscherevier/','volle-netze/'];
   const AUTO=(window.ERDLABOR_NEU||[]).map(e=>e.href).filter(h=>document.querySelector('a.app[href="'+h+'"]'));
   const NEU=(AUTO.length?AUTO:ERSATZ).slice(0,ANZAHL);
   const track=document.getElementById('tickerTrack'), box=document.getElementById('ticker'), btn=document.getElementById('tickerPause');
