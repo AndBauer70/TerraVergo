@@ -1,5 +1,5 @@
-// Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-11-25. Nicht von Hand ändern.
-window.TV_LK={"salz":"iXTXDESbLlqw14P+gd6ELw==","iter":600000,"id":"ea89b95314c2","pruef":{"iv":"4v7/UVnwjnfMiPJ/","ct":"LDveNRqmguI1OygL46scG6s7TT/aZMMmrb5bjntl5ymB7lVpPqM="}};
+// Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-01. Nicht von Hand ändern.
+window.TV_LK={"salz":"abh8T9cYycLtBpSDiAiJAA==","iter":600000,"id":"847822de352b","pruef":{"iv":"awU6Cfr9Eo9hy5/G","ct":"ekP71F7zOl6f1C2aAHOTq/ss32RdKv/5mzt37cI+MondHlnhKvw="}};
 window.TV_DOKUMENTE=[
  {
   "id": "erdbeben",
@@ -208,6 +208,22 @@ window.TV_DOKUMENTE=[
     "href": "geomethode-graphen/begleitheft.html",
     "typ": "html",
     "kb": 181
+   }
+  ],
+  "offen": []
+ },
+ {
+  "id": "geomethode-verortung",
+  "titel": "GeoMethode Verortung: Wo liegt das? (Jahrgang 5 und 6)",
+  "stufe": "Klasse 5 und 6",
+  "start": "../GeoMethode/wo-liegt-das/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft · Wo liegt das?",
+    "href": "geomethode-verortung/begleitheft.html",
+    "typ": "html",
+    "kb": 163
    }
   ],
   "offen": []
@@ -636,6 +652,22 @@ window.TV_DOKUMENTE=[
   "offen": []
  },
  {
+  "id": "geomethode-lage",
+  "titel": "GeoMethode Verortung: Lage-Check (Jahrgang 7 bis 10)",
+  "stufe": "Klasse 7 bis 10",
+  "start": "../GeoMethode/lage-check/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft · Lage-Check",
+    "href": "geomethode-lage/begleitheft.html",
+    "typ": "html",
+    "kb": 173
+   }
+  ],
+  "offen": []
+ },
+ {
   "id": "schanze",
   "titel": "Wer macht die Schanze?",
   "stufe": "Oberstufe",
@@ -705,7 +737,7 @@ window.TV_DOKUMENTE=[
     "titel": "Begleitheft MOSAiC – Ein Jahr im Eis",
     "href": "mosaic/begleitheft.html",
     "typ": "html",
-    "kb": 143
+    "kb": 144
    }
   ],
   "offen": []

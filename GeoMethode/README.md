@@ -16,3 +16,11 @@ Begleithefte und Wissensbasen liegen nach dem Verschlüsseln im Bereich für Leh
 ## Graphen lesen
 
 `graphen-lesen/`: Methodentraining Diagrammkompetenz für Jahrgang 5 bis 7 mit Frau Prof. Geo. Zehn Stationen über die Treppe Orientieren, Ablesen, Verlauf benennen, Beschreiben; Begleitheft verschlüsselt unter `lehrkraefte/geomethode-graphen/`.
+
+## Wo liegt das?
+
+`wo-liegt-das/`: Methodentraining Verortung für Jahrgang 5 und 6 mit Frau Prof. Geo. Fünf Stationen (Lage-Wörter auf der Insel Kompassia, Brocken, Deutschland in Europa, Danja im Sahel, eigener Ort) über die Treppe Orientieren, Zoomen, Beziehen, Beschreiben; Schwerpunkt Versprachlichen mit Satz-Sammlung, Bauplan der Lagebeschreibung, Satzbausteinen, Text-Detektiven und Lesetest. Karten: Natural Earth (gemeinfrei). Begleitheft verschlüsselt unter `lehrkraefte/geomethode-verortung/`.
+
+## Lage-Check
+
+`lage-check/`: Methodentraining Verortung für Jahrgang 7 bis 10 mit Frau Prof. Geo. Fünf Stationen (Lage-Werkzeugkasten, Hamburg, Almería, Haiti, eigener Ort) über die Treppe Orientieren, Zoomen, Beziehen, Einordnen, Deuten; Koordinaten mit Minuten und Dezimalgrad, Ordnungsraster (Beleuchtungs- und Klimazonen, Plattengrenzen PB2002, Lagetypen), getrennte Lagebeschreibung und Deutung, Exposition und Verwundbarkeit. Begleitheft verschlüsselt unter `lehrkraefte/geomethode-lage/`.
