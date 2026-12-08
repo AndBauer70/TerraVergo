@@ -1,5 +1,5 @@
-// Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-01. Nicht von Hand ändern.
-window.TV_LK={"salz":"abh8T9cYycLtBpSDiAiJAA==","iter":600000,"id":"847822de352b","pruef":{"iv":"awU6Cfr9Eo9hy5/G","ct":"ekP71F7zOl6f1C2aAHOTq/ss32RdKv/5mzt37cI+MondHlnhKvw="}};
+// Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-08. Nicht von Hand ändern.
+window.TV_LK={"salz":"WamFW/2/gOHixoy8PQM9QQ==","iter":600000,"id":"0e1fcc172fb3","pruef":{"iv":"y2ftfmI3HTEG9LSd","ct":"CO5OXS9Nd35zfysOb0c+cLUaMLIm/iFfTLAMubBpiueL0ku2zWs="}};
 window.TV_DOKUMENTE=[
  {
   "id": "erdbeben",
@@ -741,5 +741,41 @@ window.TV_DOKUMENTE=[
    }
   ],
   "offen": []
+ },
+ {
+  "id": "hitzestadt",
+  "titel": "Hitzehauptstadt Ludwigshafen?",
+  "stufe": "Oberstufe",
+  "start": "../hitzestadt/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft · Hitzehauptstadt Ludwigshafen?",
+    "href": "hitzestadt/begleitheft.html",
+    "typ": "html",
+    "kb": 165
+   },
+   {
+    "art": "Wissensbasis",
+    "titel": "Wissensbasis · Hitzehauptstadt Ludwigshafen?",
+    "href": "hitzestadt/wissensbasis.html",
+    "typ": "html",
+    "kb": 132
+   }
+  ],
+  "offen": [
+   {
+    "art": "Arbeitsblätter",
+    "href": "../hitzestadt/materialien.html"
+   },
+   {
+    "art": "Materialheft als PDF (für GoodNotes)",
+    "href": "../hitzestadt/materialien.pdf"
+   },
+   {
+    "art": "Forschertagebuch für Schülerinnen und Schüler (PDF, für GoodNotes)",
+    "href": "../hitzestadt/forschertagebuch.pdf"
+   }
+  ]
  }
 ];

@@ -974,6 +974,32 @@ footer a{color:var(--ink);font-weight:700}
             <span class="go">Expedition starten →</span>
           </div>
         </a>
+        <a class="app" href="hitzestadt/">
+          <div class="pic" style="background:#FFE8C2">
+            <svg viewBox="0 0 400 85" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="400" height="85" fill="#FFE8C2"/>
+              <circle cx="370" cy="16" r="18" fill="#FFD23F" stroke="#1B1B2F" stroke-width="2"/>
+              <path d="M340 16h-10M370-10v-8M350 0l-6-6" stroke="#E8590C" stroke-width="2.5"/>
+              <g stroke="#1B1B2F" stroke-width="2" stroke-linejoin="round">
+                <rect x="14" y="36" width="44" height="49" fill="#E4B48A"/><rect x="62" y="20" width="36" height="65" fill="#C9C2B4"/>
+                <rect x="102" y="44" width="40" height="41" fill="#E4B48A"/><rect x="250" y="30" width="40" height="55" fill="#C9C2B4"/>
+                <rect x="294" y="48" width="46" height="37" fill="#E4B48A"/>
+                <circle cx="168" cy="56" r="15" fill="#4FB24C"/><rect x="164" y="68" width="8" height="17" fill="#6B3E26"/>
+                <circle cx="222" cy="60" r="11" fill="#4FB24C"/><rect x="219" y="69" width="6" height="16" fill="#6B3E26"/>
+                <rect x="352" y="40" width="10" height="36" rx="5" fill="#fff"/><circle cx="357" cy="76" r="8" fill="#E0393B"/><rect x="355" y="50" width="4" height="22" fill="#E0393B" stroke="none"/>
+              </g>
+              <path d="M24 30q4-8 0-14M40 30q4-8 0-14M76 14q4-8 0-14M116 38q4-8 0-14" fill="none" stroke="#E0393B" stroke-width="2.2"/>
+              <path d="M0 80H400" stroke="#5F636B" stroke-width="6"/>
+              <g transform="translate(106 8) rotate(-3)"><rect width="192" height="26" rx="6" fill="#E8590C" stroke="#1B1B2F" stroke-width="2.3"/><text x="96" y="19" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="16" fill="#fff" letter-spacing=".6">HITZEHAUPTSTADT?</text></g>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="tag">Terra Vergo · Stadtklima am Raumbeispiel Ludwigshafen</span>
+            <h3 style="color:#E8590C;-webkit-text-stroke:1px #1B1B2F">Hitzehauptstadt Ludwigshafen?</h3>
+            <p><b style="color:#1B1B2F">Wie wird Ludwigshafen sommertauglich, ohne dass Wohnraum knapper und teurer wird?</b> Hitze-Checks und Klimaanpassungskonzept der Stadt auswerten, die Wärmeinsel als System erklären, im Modellquartier Hotspots finden und die Flächen der abgerissenen Hochstraße Nord bis 2040 zwischen Wohnungen, Grün und Kaltluft planen.</p>
+            <span class="go">Quartier planen →</span>
+          </div>
+        </a>
         <!-- Weitere Anwendungen für die Oberstufe: einen Block kopieren und href, Bild und Texte anpassen. -->
       </div>
     </section>
@@ -992,7 +1018,7 @@ footer a{color:var(--ink);font-weight:700}
   // Die Reihenfolge kommt automatisch aus assets/neueste.js (erzeugt aus dem Git-Verlauf, siehe .github/workflows/).
   // Fehlt die Datei, gilt die Ersatzliste. ANZAHL legt fest, wie viele Anwendungen der Ticker zeigt.
   const ANZAHL=5;
-  const ERSATZ=['GeoMethode/lage-check/','GeoMethode/wo-liegt-das/','mosaic/','mitteldeutscherevier/','volle-netze/'];
+  const ERSATZ=['hitzestadt/','GeoMethode/lage-check/','GeoMethode/wo-liegt-das/','mosaic/','mitteldeutscherevier/'];
   const AUTO=(window.ERDLABOR_NEU||[]).map(e=>e.href).filter(h=>document.querySelector('a.app[href="'+h+'"]'));
   const NEU=(AUTO.length?AUTO:ERSATZ).slice(0,ANZAHL);
   const track=document.getElementById('tickerTrack'), box=document.getElementById('ticker'), btn=document.getElementById('tickerPause');
@@ -1044,7 +1070,7 @@ footer a{color:var(--ink);font-weight:700}
     'GeoMethode/strukturwandel-ruhr/':['Kohle, Kumpel, Campus',2], 'GeoMethode/aletschgletscher/':['Der schwindende Riese',2],
     'plastikmeer/':['Das Plastikmeer',2], 'trassenstreit/':['Trassenstreit im Inntal',2], 'zwei-inseln/':['Zwei Inseln, ein Sturm',2],
     'kettenreaktion-klima/':['Kettenreaktion Klima',2],
-    'schanze/':['Wer macht die Schanze?',3], 'mitteldeutscherevier/':['Revier im Wandel',3], 'mosaic/':['MOSAiC – Ein Jahr im Eis',3]
+    'schanze/':['Wer macht die Schanze?',3], 'mitteldeutscherevier/':['Revier im Wandel',3], 'mosaic/':['MOSAiC – Ein Jahr im Eis',3], 'hitzestadt/':['Hitzehauptstadt Ludwigshafen?',3]
   };
   // [Länge, Breite, Ort, [[Anwendung, Thema], …]]; von Nord nach Süd, damit südlichere Nadeln vorn stehen.
   const PINS=[
@@ -1067,6 +1093,7 @@ footer a{color:var(--ink);font-weight:700}
     [7.2,51.48,'Ruhrgebiet',[['GeoMethode/strukturwandel-ruhr/','Nordwanderung des Bergbaus']]],
     [12.35,51.27,'Mitteldeutsches Revier, Leipziger Neuseenland',[['mitteldeutscherevier/','Tourismus im Strukturwandel']]],
     [6.96,50.94,'Köln',[['GeoMethode/graphen-lesen/','Hochwasser am Rhein 2018']]],
+    [8.44,49.48,'Ludwigshafen am Rhein',[['hitzestadt/','Hitze-Check, Hochstraße Nord und Hemshof']]],
     [12.12,47.7,'Inntal zwischen Rosenheim und Kufstein',[['trassenstreit/','Brenner-Nordzulauf']]],
     [11.3,47.58,'Bayerische Alpen',[['murenalarm/','Bergried (erfunden): Muren am Wildbach']]],
     [10.98,47.42,'Zugspitze',[['klimazonen/','Ausreißer im Hochgebirge'],['GeoMethode/graphen-lesen/','Je höher, desto kälter']]],

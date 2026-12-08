@@ -73,6 +73,7 @@ const APPS = [
   { id: 'schanze', titel: 'Wer macht die Schanze?', stufe: 'Oberstufe', start: '' },
   { id: 'mitteldeutscherevier', titel: 'Revier im Wandel', stufe: 'Oberstufe', start: '' },
   { id: 'mosaic', titel: 'MOSAiC – Ein Jahr im Eis', stufe: 'Oberstufe', start: '' },
+  { id: 'hitzestadt', titel: 'Hitzehauptstadt Ludwigshafen?', stufe: 'Oberstufe', start: '' },
 ];
 
 // Welche Dateien geschützt werden
