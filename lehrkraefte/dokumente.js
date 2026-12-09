@@ -1,11 +1,11 @@
-// Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-08. Nicht von Hand ändern.
-window.TV_LK={"salz":"WamFW/2/gOHixoy8PQM9QQ==","iter":600000,"id":"0e1fcc172fb3","pruef":{"iv":"y2ftfmI3HTEG9LSd","ct":"CO5OXS9Nd35zfysOb0c+cLUaMLIm/iFfTLAMubBpiueL0ku2zWs="}};
+// Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-09. Nicht von Hand ändern.
+window.TV_LK={"salz":"dW3B0okE/6njzRRoONBayA==","iter":600000,"id":"7c0262af7844","pruef":{"iv":"1eHocqZUhKjRRqjh","ct":"zatvmehtjYlJE2Y9daJtrLWzN9RX2tMmHPgy3yhdqPq2MjouZiM="}};
 window.TV_DOKUMENTE=[
  {
   "id": "erdbeben",
   "titel": "Erdbeben-Globus",
   "stufe": "Klasse 5 und 6",
-  "start": "../erdbeben/",
+  "start": "../Erdbeben/",
   "dokumente": [
    {
     "art": "Begleitheft",
@@ -777,5 +777,28 @@ window.TV_DOKUMENTE=[
     "href": "../hitzestadt/forschertagebuch.pdf"
    }
   ]
+ },
+ {
+  "id": "speckguertel",
+  "titel": "Stadtregion Leipzig 1990 bis 2045",
+  "stufe": "Oberstufe",
+  "start": "../speckguertel/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft · Stadtregion Leipzig 1990 bis 2045",
+    "href": "speckguertel/begleitheft.html",
+    "typ": "html",
+    "kb": 148
+   },
+   {
+    "art": "Wissensbasis",
+    "titel": "Wissensbasis · Stadtregion Leipzig 1990 bis 2045",
+    "href": "speckguertel/wissensbasis.html",
+    "typ": "html",
+    "kb": 120
+   }
+  ],
+  "offen": []
  }
 ];

@@ -74,6 +74,7 @@ const APPS = [
   { id: 'mitteldeutscherevier', titel: 'Revier im Wandel', stufe: 'Oberstufe', start: '' },
   { id: 'mosaic', titel: 'MOSAiC – Ein Jahr im Eis', stufe: 'Oberstufe', start: '' },
   { id: 'hitzestadt', titel: 'Hitzehauptstadt Ludwigshafen?', stufe: 'Oberstufe', start: '' },
+  { id: 'speckguertel', titel: 'Stadtregion Leipzig 1990 bis 2045', stufe: 'Oberstufe', start: '' },
 ];
 
 // Welche Dateien geschützt werden
