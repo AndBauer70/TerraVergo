@@ -29,6 +29,7 @@ Startseite für die interaktiven Lernanwendungen von **Terra Vergo** im Erdkunde
 | `mitteldeutscherevier/` | **Revier im Wandel**: Strukturwandel im Mitteldeutschen Braunkohlerevier für die Oberstufe (KC Niedersachsen FM 2, RM 1). Einstieg „Party im Tagebau“, 12 Materialien als Chancen und Risiken, offengelegtes Szenario-Modell 2026–2045 mit sechs einstellbaren Hebeln („weiter mit Kohle“, „Tourismusregion“, „neue Industrie“, „Mix“), Kipppunkten und Hebeltest, Kriterien-Matrix und Argumentationswippe, Präsentationsmodus, Urteilsbildung zur Rolle des Tourismus. Forschertagebuch und Materialheft als PDF; Begleitheft und Wissensbasis im Bereich für Lehrkräfte. |
 | `hitzestadt/` | **Hitzehauptstadt Ludwigshafen?**: Städtische Wärmeinsel, Starkregen und Flächenkonkurrenz am Raumbeispiel Ludwigshafen am Rhein für die Oberstufe (Hessen Q2, Niedersachsen FM 4 mit RM 1, Bayern 13 LB 5 und 12 LB 2/5). Sechs Phasen: Kopfkino und 8 Materialien (u. a. DUH-Hitze-Checks, Klimaanpassungskonzept der Stadt, Hemshof) mit lebendigem Diagramm, Wirkungsgefüge mit Prüfung, 10 Kartenebenen eines Modellquartiers nach dem Vorbild der Innenstadt mit Hotspot-Suche, Planung der Flächen der Hochstraße Nord, Planspiel in drei Stufen bis 2040 mit Budget, Ereignissen und acht Kennzahlen, Anhörung mit fünf Gruppen, Präsentationsmodus, Urteil, Forschungsbericht; Forschertagebuch und Materialheft als PDF |
 | `speckguertel/` | **Stadtregion Leipzig 1990 bis 2045**: Sub- und Reurbanisierung am Raumbeispiel der Stadtregion Leipzig für die Oberstufe (KC Niedersachsen RM 1 mit FM 4 und FM 1, Prüfungskurs). Schwerpunkt Modellieren: Datenwerkstatt mit 12 echten Datensätzen (Einwohner 1990–2024, Wanderungen, Mieten, Leerstand, Bauland, Pendler, Einkünfte) und wählbarer Darstellung und Gebietsstand, Phasendiagramm nach van den Berg mit Prüfung, Wirkungsgefüge mit Rückkopplungen, offengelegtes Stadt-Umland-Modell mit drei Stellschrauben zum Kalibrieren an 1990–2024 mit Ausblick bis 2045 (Trendfortschreibung), Modellgrenzen und Urteil; Forschungsbericht als Lernprodukt. Begleitheft und Wissensbasis im Bereich für Lehrkräfte. |
+| `syndrome/` | **Syndrome des Globalen Wandels**: Muster der globalen Schädigung für die Oberstufe (Niedersachsen EF, FM 3). Sechs Syndrome an Raumbeispielen (Raubbau/Borneo, Dust Bowl/Great Plains, Aralsee, Hoher Schornstein/Sudbury, Suburbia/Alphaville, Massentourismus/Mount Everest): Steckbrief, Zeitleiste, neun Merkmalskarten dem Raster der neun Sphären zuordnen, Wechselwirkungen einzeichnen und prüfen, Lösungsvorschlag erst nach eigenem Versuch, Syndrome im selben Raster überlagern, Bericht. Überblick über alle 16 Syndrome mit je einem Raumbeispiel. Instruktiv statt problemorientiert; Kerne sind didaktische Rekonstruktionen. |
 | `mosaic/` | **MOSAiC – Ein Jahr im Eis**: die MOSAiC-Expedition des AWI (2019/20) mit Originaldaten für die Oberstufe. Interaktiver Globus mit der gemessenen Route (389 Tagespositionen, PANGAEA) und Tageswetterdaten der Polarstern, 15 Stationen mit Erkenntnissen, Datenlabor mit Diagrammen, Streudiagramm und Driftrechner, Gruppenpuzzle zu den fünf Forschungsfeldern, Wirkungsgefüge des arktischen Klimasystems, Fakt oder Meinung und FAIR-Datenregeln. |
 
 Die einzelnen Geo-Anwendungen liegen in ihren jeweiligen Ordnern; ihre eigenen README-Dateien beschreiben Inhalt und Quellen.
@@ -37,9 +38,11 @@ Die einzelnen Geo-Anwendungen liegen in ihren jeweiligen Ordnern; ihre eigenen R
 
 ```
 index.html                     Startseite mit drehendem Globus und den Links zu den Anwendungen
+raumbeispiele.html             Alle Raumbeispiele: Globus, flache Weltkarte und Tabelle nach Kontinenten, Ozeanen und Atmosphäre
 assets/fonts/                  Schriften Bangers und Lexend (lokal, SIL Open Font License)
 assets/vendor/                 d3-array und d3-geo (ISC-Lizenz) für den Globus
 assets/land110.js              Landflächen (Natural Earth, gemeinfrei)
+assets/raumbeispiele.js        Raumbeispiele (Stecknadeln), Titel, Stufen und Kurzangaben zum Ansatz; speist Startseite und raumbeispiele.html
 klimasimulation/               Terra Vergo
 erdbeben/                      Erdbeben-Globus
 christallers-land/             Christallers Land
@@ -59,6 +62,7 @@ volle-netze/                   Volle Netze (Fischerei-Rollenspiel zur Allmende)
 mitteldeutscherevier/          Revier im Wandel (Strukturwandel Mitteldeutsches Revier, Zukunftsszenarien und Hebel)
 hitzestadt/                    Hitzehauptstadt Ludwigshafen? (Wärmeinsel, Starkregen und Flächenkonkurrenz, Ludwigshafen 2040)
 speckguertel/                  Stadtregion Leipzig 1990 bis 2045 (Sub- und Reurbanisierung modellieren)
+syndrome/                      Syndrome des Globalen Wandels (Merkmale im Raster der neun Sphären anordnen und verknüpfen)
 mosaic/                        MOSAiC – Ein Jahr im Eis (Polarstern-Drift mit Originaldaten, Globus, Datenlabor, Wirkungsgefüge)
 GeoMethode/                    GeoMethode Kartenkompetenz: vier Anwendungen für Jahrgang 5, 8, 9 und 10; dazu GeoMethode/graphen-lesen/ (Graphen lesen, Jahrgang 5 bis 7) GeoMethode/wo-liegt-das/ (Verortung, Jahrgang 5 und 6) und GeoMethode/lage-check/ (Verortung, Jahrgang 7 bis 10)
 .github/workflows/             tägliche Aktualisierung der Erdbebendaten

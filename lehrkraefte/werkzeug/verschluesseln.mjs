@@ -75,6 +75,7 @@ const APPS = [
   { id: 'mosaic', titel: 'MOSAiC – Ein Jahr im Eis', stufe: 'Oberstufe', start: '' },
   { id: 'hitzestadt', titel: 'Hitzehauptstadt Ludwigshafen?', stufe: 'Oberstufe', start: '' },
   { id: 'speckguertel', titel: 'Stadtregion Leipzig 1990 bis 2045', stufe: 'Oberstufe', start: '' },
+  { id: 'syndrome', titel: 'Syndrome des Globalen Wandels', stufe: 'Oberstufe', start: '' },
 ];
 
 // Welche Dateien geschützt werden

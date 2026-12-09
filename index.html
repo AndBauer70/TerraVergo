@@ -93,7 +93,10 @@ a:focus-visible{outline:3px solid #FF6B3D;outline-offset:3px;border-radius:10px}
 .pin-tip a b::after{content:" →"}
 .pin-tip a span{display:block;color:var(--muted);font-size:.76rem}
 .pin-tip a:hover b,.pin-tip a:focus-visible b{text-decoration:underline}
-@media (max-width:560px){.pin-legend{display:none}}
+.rb-more{margin:7px 0 0;text-align:center;font-size:.8rem;font-weight:800}
+.rb-more a{color:var(--ink);text-underline-offset:3px}
+.rb-more a:hover{background:var(--narr)}
+@media (max-width:560px){.pin-legend,.rb-more{display:none}}
 
 /* Anwendungen */
 .sec-h{font-family:var(--f-comic);font-weight:400;font-size:1.75rem;letter-spacing:.04em;line-height:1;margin:0 0 4px}
@@ -258,6 +261,7 @@ footer a{color:var(--ink);font-weight:700}
         <g id="front"></g>
       </svg>
       <p class="pin-legend" id="pinFilter" role="group" aria-label="Stecknadeln nach Stufe anzeigen"><button type="button" data-g="1" aria-pressed="false"><i style="background:#FFD23F"></i>Klasse 5 und 6</button><button type="button" data-g="2" aria-pressed="false"><i style="background:#FF6B3D"></i>Klasse 7 bis 10</button><button type="button" data-g="3" aria-pressed="false"><i style="background:#22B04B"></i>Oberstufe</button></p>
+      <p class="rb-more"><a href="raumbeispiele.html">Alle Raumbeispiele: Weltkarte und Tabelle →</a></p>
       <div class="pin-tip" id="pinTip" hidden></div>
     </div>
   </header>
@@ -1091,13 +1095,31 @@ footer a{color:var(--ink);font-weight:700}
             <span class="go">Modell kalibrieren →</span>
           </div>
         </a>
+        <a class="app" href="syndrome/">
+          <div class="pic">
+            <svg viewBox="0 0 400 85" role="img" aria-label="Raster aus neun farbigen Feldern mit Pfeilen und rotem Schild SYNDROME" style="width:100%;height:100%;display:block">
+              <rect width="400" height="85" fill="#D6EEEA"/>
+              <g stroke="#1B1B2F" stroke-width="1.6"><rect x="16" y="8" width="52" height="20" rx="4" fill="#DDF4E2"/><rect x="74" y="8" width="52" height="20" rx="4" fill="#DDF3F7"/><rect x="132" y="8" width="52" height="20" rx="4" fill="#D4E4FB"/><rect x="16" y="33" width="52" height="20" rx="4" fill="#FCE1EB"/><rect x="74" y="33" width="52" height="20" rx="4" fill="#F1E3CF"/><rect x="132" y="33" width="52" height="20" rx="4" fill="#FFEFC7"/><rect x="16" y="58" width="52" height="20" rx="4" fill="#EEDDF8"/><rect x="74" y="58" width="52" height="20" rx="4" fill="#FFE0D2"/><rect x="132" y="58" width="52" height="20" rx="4" fill="#E5E8EE"/></g>
+              <g fill="none" stroke="#E8590C" stroke-width="3" stroke-linecap="round"><path d="M42 18Q100 4 158 43"/><path d="M158 68Q100 80 100 43"/><path d="M42 68Q30 43 42 18"/></g>
+              <g fill="none" stroke="#0E8C94" stroke-width="3"><path d="M214 60L262 28"/><path d="M262 28L318 56"/><path d="M318 56L372 24"/></g>
+              <g stroke="#1B1B2F" stroke-width="2.3"><circle cx="214" cy="60" r="9" fill="#FFAE7A"/><circle cx="262" cy="28" r="9" fill="#9AD3D6"/><circle cx="318" cy="56" r="9" fill="#FFAE7A"/><circle cx="372" cy="24" r="9" fill="#9AD3D6"/></g>
+              <g transform="translate(232 50) rotate(-3)"><rect width="124" height="26" rx="6" fill="#E0393B" stroke="#1B1B2F" stroke-width="2.3"/><text x="62" y="19" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="16" fill="#fff" letter-spacing=".6">SYNDROME</text></g>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="tag">Terra Vergo · Globaler Wandel</span>
+            <h3 style="color:#0E8C94;-webkit-text-stroke:1px #1B1B2F">Syndrome des Globalen Wandels</h3>
+            <p><b style="color:#1B1B2F">Welches Muster steckt hinter ganz verschiedenen Umweltproblemen?</b> Raubbau, Dust Bowl, Aralsee, Hoher Schornstein, Suburbia und Massentourismus an Raumbeispielen von Borneo bis zum Mount Everest: Merkmale im Raster der neun Sphären anordnen, Wechselwirkungen einzeichnen und die Syndrome überlagern.</p>
+            <span class="go">Muster erkunden →</span>
+          </div>
+        </a>
         <!-- Weitere Anwendungen für die Oberstufe: einen Block kopieren und href, Bild und Texte anpassen. -->
       </div>
     </section>
   </main>
 
   <footer>
-    <p>© 2026 Andreas Bauer · Für Unterricht und nicht-kommerzielle Bildungszwecke mit Quellenangabe frei nutzbar · <a href="klimasimulation/impressum.html">Impressum und Datenschutz</a> · <a href="lehrkraefte/">Für Lehrkräfte</a> · <a href="feedback/">Wunsch einreichen</a></p>
+    <p>© 2026 Andreas Bauer · Für Unterricht und nicht-kommerzielle Bildungszwecke mit Quellenangabe frei nutzbar · <a href="klimasimulation/impressum.html">Impressum und Datenschutz</a> · <a href="raumbeispiele.html">Raumbeispiele</a> · <a href="lehrkraefte/">Für Lehrkräfte</a> · <a href="feedback/">Wunsch einreichen</a></p>
     <p>Diese Seite lädt keine Inhalte von fremden Servern und setzt keine Cookies.</p>
   </footer>
 </div>
@@ -1131,6 +1153,7 @@ footer a{color:var(--ink);font-weight:700}
 <script src="assets/vendor/d3-array.min.js"></script>
 <script src="assets/vendor/d3-geo.min.js"></script>
 <script src="assets/land110.js"></script>
+<script src="assets/raumbeispiele.js"></script>
 <script>
 (function(){
   const CX=280, CY=180, R=128;                 // Globus
@@ -1148,75 +1171,8 @@ footer a{color:var(--ink);font-weight:700}
   // Geopins: Raumbeispiele der Anwendungen. APPS: Pfad -> [Titel, Stufe 1 = Klasse 5/6, 2 = Klasse 7–10, 3 = Oberstufe].
   // Ohne Pin bleiben Anwendungen mit erfundenen oder abstrakten Räumen (Sogapalag, Talbruck, Christallers Land,
   // Kartoffelhof, Volle Netze) und solche mit weltweiten Datensätzen (Erdbeben, Klimasimulation, 25 Hotspots).
-  const APPS={
-    'klimazonen/':['Klimazonen der Erde',1], 'sachtext-auswerten/':['Sachtexte auswerten',1],
-    'GeoMethode/brocken-expedition/':['Die Brocken-Expedition',1], 'GeoMethode/graphen-lesen/':['Graphen lesen',1],
-    'GeoMethode/wo-liegt-das/':['Wo liegt das?',1],
-    'GeoMethode/lage-check/':['Lage-Check',2],
-    'murenalarm/':['Murenalarm in Bergried',1],
-    'klimasimulation/mystery.html':['Das Rätsel vom Deich',2], 'rungholt/rungholt.html':['Die Legende von Rungholt',2],
-    'kaffee-lieferkette/':['Die Kaffee-Spur',2], 'mangroven/':['Mangroven',2], 'fakt-oder-meinung/':['Fakt oder Meinung?',2],
-    'DeepDive1/':['DeepDive1',2], 'klima-hotspots/':['Hotspot-Expedition',2], 'sensor-werkstatt/':['Die Sensor-Werkstatt',2],
-    'laendlicher_raum/':['Rura Viva',2], 'GeoMethode/halbmonde-sahel/':['Grüne Halbmonde im Sahel',2],
-    'GeoMethode/strukturwandel-ruhr/':['Kohle, Kumpel, Campus',2], 'GeoMethode/aletschgletscher/':['Der schwindende Riese',2],
-    'plastikmeer/':['Das Plastikmeer',2], 'trassenstreit/':['Trassenstreit im Inntal',2], 'zwei-inseln/':['Zwei Inseln, ein Sturm',2],
-    'kettenreaktion-klima/':['Kettenreaktion Klima',2],
-    'schanze/':['Wer macht die Schanze?',3], 'mitteldeutscherevier/':['Revier im Wandel',3], 'mosaic/':['MOSAiC – Ein Jahr im Eis',3], 'hitzestadt/':['Hitzehauptstadt Ludwigshafen?',3], 'speckguertel/':['Stadtregion Leipzig 1990 bis 2045',3]
-  };
-  // [Länge, Breite, Ort, [[Anwendung, Thema], …]]; von Nord nach Süd, damit südlichere Nadeln vorn stehen.
-  const PINS=[
-    [0,87,'Nordpolarmeer',[['GeoMethode/graphen-lesen/','Das Eis der Arktis']]],
-    [134,85,'MOSAiC-Scholle, 85° N 134° O',[['mosaic/','Start der Drift im Oktober 2019']]],
-    [4,79,'Framstraße westlich von Spitzbergen',[['DeepDive1/','Die Nahrungskette unter dem Eis']]],
-    [-51.1,69.22,'Ilulissat, Grönland',[['klimasimulation/mystery.html','Hier schmilzt das Eis']]],
-    [11.5,54.6,'Westliche Ostsee',[['fakt-oder-meinung/','Streitfall Dorsch und Überfischung']]],
-    [8.55,54.57,'Hallig Hooge',[['sachtext-auswerten/','Landunter auf der Hallig']]],
-    [8.68,54.48,'Wattenmeer bei Hallig Südfall',[['rungholt/rungholt.html','Rungholt, versunken 1362']]],
-    [8.7,53.87,'Cuxhaven, Nordsee',[['GeoMethode/graphen-lesen/','Ebbe und Flut']]],
-    [7.3,53.6,'Ostfriesische Nordseeküste',[['klimasimulation/mystery.html','Der Deich soll wachsen']]],
-    [9.965,53.563,'Hamburg, Sternschanze',[['schanze/','Rote Flora, Gefahrengebiet und G20']]],
-    [9.97,53.545,'Hamburger Hafen, Landungsbrücken',[['GeoMethode/lage-check/','Seehafen im Binnenland']]],
-    [13.4,52.52,'Berlin',[['GeoMethode/graphen-lesen/','Ein Jahr in Berlin'],['GeoMethode/wo-liegt-das/','Deutschland mitten in Europa']]],
-    [9.73,52.37,'Hannover',[['GeoMethode/graphen-lesen/','Lange Tage, kurze Tage'],['laendlicher_raum/','Die Region Hannover wächst']]],
-    [10.43,51.9,'Landkreis Goslar',[['laendlicher_raum/','Schrumpfen im Harz: Altenrode und Harzland']]],
-    [10.62,51.8,'Brocken, Harz',[['GeoMethode/brocken-expedition/','Höhenlinien und Wanderwege'],['GeoMethode/graphen-lesen/','Rauf auf den Brocken'],['GeoMethode/wo-liegt-das/','Wo liegt der Brocken?']]],
-    [10.45,51.72,'Nationalpark Harz',[['sensor-werkstatt/','Fichtensterben im Satellitenbild']]],
-    [7.2,51.48,'Ruhrgebiet',[['GeoMethode/strukturwandel-ruhr/','Nordwanderung des Bergbaus']]],
-    [12.35,51.27,'Mitteldeutsches Revier, Leipziger Neuseenland',[['mitteldeutscherevier/','Tourismus im Strukturwandel']]],
-    [12.375,51.34,'Leipzig und Umland',[['speckguertel/','Sub- und Reurbanisierung seit 1990']]],
-    [6.96,50.94,'Köln',[['GeoMethode/graphen-lesen/','Hochwasser am Rhein 2018']]],
-    [8.44,49.48,'Ludwigshafen am Rhein',[['hitzestadt/','Hitze-Check, Hochstraße Nord und Hemshof']]],
-    [12.12,47.7,'Inntal zwischen Rosenheim und Kufstein',[['trassenstreit/','Brenner-Nordzulauf']]],
-    [11.3,47.58,'Bayerische Alpen',[['murenalarm/','Bergried (erfunden): Muren am Wildbach']]],
-    [10.98,47.42,'Zugspitze',[['klimazonen/','Ausreißer im Hochgebirge'],['GeoMethode/graphen-lesen/','Je höher, desto kälter']]],
-    [8.03,46.45,'Aletschgletscher, Schweiz',[['GeoMethode/aletschgletscher/','Gletscherstände 1860 bis 2100']]],
-    [-2.82,36.78,'El Ejido, Almería',[['plastikmeer/','Gemüse aus dem Plastikmeer'],['GeoMethode/lage-check/','Gemüsegarten unter Folie: Lage deuten']]],
-    [-33.9,36.2,'Rainbow-Feld, Mittelatlantischer Rücken',[['DeepDive1/','Black Smoker']]],
-    [-74.5,35.5,'Vor Kap Hatteras',[['DeepDive1/','Golfstrom']]],
-    [-40,27,'Offener Atlantik, Subtropen',[['DeepDive1/','Die Stockwerke des Meeres']]],
-    [68.5,26.5,'Sindh, Pakistan',[['kettenreaktion-klima/','Die Flut von 2022']]],
-    [5.5,23.5,'Sahara',[['GeoMethode/graphen-lesen/','Ein Tag in der Wüste']]],
-    [-74.5,20.35,'Baracoa, Kuba',[['zwei-inseln/','Hurrikan Matthew 2016']]],
-    [-155.58,19.54,'Mauna Loa, Hawaii',[['klima-hotspots/','Basislager mit der Keeling-Kurve'],['GeoMethode/graphen-lesen/','Die Kurve vom Mauna Loa']]],
-    [-74.12,18.65,'Jérémie, Südwest-Haiti',[['zwei-inseln/','Hurrikan Matthew 2016']]],
-    [-72.34,18.54,'Port-au-Prince, Haiti',[['GeoMethode/lage-check/','Zwischen Sturm und Beben']]],
-    [-88.78,14.77,'Copán, Honduras',[['kaffee-lieferkette/','Kaffeegarten (Markenkaffee)']]],
-    [-1.5,14.5,'Sahel',[['kettenreaktion-klima/','Der Boden verschwindet']]],
-    [7.19,13.39,'Danja, Niger',[['GeoMethode/halbmonde-sahel/','Halbmonde im Satellitenbild'],['GeoMethode/wo-liegt-das/','Ein Dorf, das in keinem Atlas steht']]],
-    [108.04,12.67,'Đắk Lắk, Vietnam',[['kaffee-lieferkette/','Robusta-Garten (Discounterkaffee)']]],
-    [142.2,11.35,'Challenger-Tief, Marianengraben',[['DeepDive1/','Zum tiefsten Punkt der Erde']]],
-    [35.7,8.2,'Illubabor, Äthiopien',[['kaffee-lieferkette/','Kaffeegärten im Bergland (Solino)']]],
-    [38.55,6.75,'Sidama, Äthiopien',[['kaffee-lieferkette/','Gartenkaffee (Markenkaffee)']]],
-    [-74.07,4.71,'Bogotá, Kolumbien',[['klimazonen/','Ausreißer: kühl trotz Äquatornähe']]],
-    [41,4,'Horn von Afrika',[['kettenreaktion-klima/','Dürre in Äthiopien, Kenia und Somalia']]],
-    [73.5,3.2,'Malediven',[['kettenreaktion-klima/','Wenn das Zuhause unbewohnbar wird']]],
-    [-76.05,1.85,'Huila, Kolumbien',[['kaffee-lieferkette/','Kaffeefinca in den Anden (Markenkaffee)']]],
-    [110.4,-6.9,'Küsten Südostasiens',[['mangroven/','Beispielraum: Mangroven und Garnelenteiche']]],
-    [-78,-12.5,'Vor der Küste Perus',[['DeepDive1/','Humboldtstrom']]],
-    [147,-18.3,'Great Barrier Reef',[['DeepDive1/','Das Riff in der Hitzewelle']]],
-    [-45.43,-21.55,'Süden von Minas Gerais, Brasilien',[['kaffee-lieferkette/','Kaffeefarm (Discounterkaffee)']]],
-    [-13.5,-23,'Südatlantik, 23° S',[['DeepDive1/','Echolot-Profil Brasilien – Namibia']]]
-  ];
+  // Die Daten stehen in assets/raumbeispiele.js; dieselbe Datei speist die Seite raumbeispiele.html (Weltkarte und Tabelle).
+  const APPS=window.ERDLABOR_APPS||{}, PINS=window.ERDLABOR_PINS||[];
   const still=matchMedia('(prefers-reduced-motion: reduce)');
   const GRADE=['','k56','k710','ost'];
   const elPins=document.getElementById('pins'), tip=document.getElementById('pinTip');

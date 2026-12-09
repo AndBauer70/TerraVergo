@@ -1,5 +1,5 @@
 // Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-09. Nicht von Hand ändern.
-window.TV_LK={"salz":"dW3B0okE/6njzRRoONBayA==","iter":600000,"id":"7c0262af7844","pruef":{"iv":"1eHocqZUhKjRRqjh","ct":"zatvmehtjYlJE2Y9daJtrLWzN9RX2tMmHPgy3yhdqPq2MjouZiM="}};
+window.TV_LK={"salz":"+lyGr3yEvEy9A187yn0DVw==","iter":600000,"id":"a3764a15aa05","pruef":{"iv":"e2WqPf+73Z5hEJnR","ct":"xtOgxh87iUZtpKx0Z8AhcGRfBijzc/L5SqLyrkaVQbQjLqvdSfE="}};
 window.TV_DOKUMENTE=[
  {
   "id": "erdbeben",
@@ -797,6 +797,22 @@ window.TV_DOKUMENTE=[
     "href": "speckguertel/wissensbasis.html",
     "typ": "html",
     "kb": 120
+   }
+  ],
+  "offen": []
+ },
+ {
+  "id": "syndrome",
+  "titel": "Syndrome des Globalen Wandels",
+  "stufe": "Oberstufe",
+  "start": "../syndrome/",
+  "dokumente": [
+   {
+    "art": "Lösungsblatt für Lehrkräfte",
+    "titel": "Musterlösungen Syndrome des Globalen Wandels · Lösungsblatt für Lehrkräfte",
+    "href": "syndrome/loesung-syndrome.html",
+    "typ": "html",
+    "kb": 98
    }
   ],
   "offen": []

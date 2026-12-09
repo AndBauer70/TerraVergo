@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raumbeispiele · Prof. Geos Earth-Lab</title>
+<meta name="description" content="Alle Raumbeispiele der Lernanwendungen von Prof. Geos Earth-Lab auf Globus und Weltkarte und als Tabelle, geordnet nach Kontinenten, Ozeanen und Atmosphäre, mit Klassenstufe sowie geographiedidaktischem und methodischem Ansatz.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23C2E4FB' stroke='%231B1B2F' stroke-width='3'/%3E%3Cpath d='M16 26V15' stroke='%231B1B2F' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='11' r='5' fill='%23FF5A3C' stroke='%231B1B2F' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="lehrkraefte/lehrkraefte.css">
+<style>
+.lk-wrap{max-width:1280px}
+:root{--kryo:#4FB6E8;--atmo:#C2408F}
+/* Globus und Weltkarte */
+.rb-tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 10px}
+.rb-tools .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rb-tools .lbl{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.go.small{padding:5px 12px;font-size:.86rem}
+.go[aria-pressed="true"]{background:var(--ink);color:#fff}
+.go i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);margin-right:6px;vertical-align:-1px}
+.go[aria-pressed="true"] i{border-color:#fff}
+.scene{position:relative;margin:0 auto;touch-action:pan-y}
+.scene.globe{width:min(100%,600px)}
+.scene.flat{width:100%}
+.scene svg{display:block;width:100%;height:auto;overflow:visible}
+.scene .land{fill:var(--land);stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round}
+.scene .grat{fill:none;stroke:#8FC2E8;stroke-width:.6}
+.scene .atmo{fill:none;stroke:var(--atmo);stroke-width:9;stroke-opacity:.45}
+.scene .sphere{fill:#C2E4FB;stroke:var(--ink);stroke-width:2.5}
+#globe{cursor:grab}#globe.drag{cursor:grabbing}
+.pin{cursor:pointer}
+.pin .shadow{fill:var(--ink);opacity:.28}
+.pin .needle{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round}
+.pin .head{stroke:var(--ink);stroke-width:1.4}
+.pin .shine{fill:#fff;opacity:.9}
+.pin .hit{fill:transparent;pointer-events:all}
+.pin.k56 .head{fill:#FFD23F}.pin.k710 .head{fill:#FF6B3D}.pin.ost .head{fill:#22B04B}
+.pin:hover .head,.pin.on .head{stroke-width:2.6}
+.pin.on .head{fill:#fff}
+.pin-tip{position:absolute;z-index:6;width:max-content;max-width:270px;background:var(--paper);border:2.5px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);padding:6px 10px 7px;font-size:.82rem;line-height:1.3;text-align:left}
+.pin-tip .pt-ort{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.pin-tip a{display:block;color:var(--ink);text-decoration:none;padding:3px 0}
+.pin-tip a+a{border-top:1.5px dashed #C9D3E0}
+.pin-tip a b{font-weight:800}.pin-tip a b::after{content:" →"}
+.pin-tip a span{display:block;color:var(--muted);font-size:.78rem}
+.pin-tip a:hover b,.pin-tip a:focus-visible b{text-decoration:underline}
+.rb-hint{font-size:.85rem;color:var(--muted);margin:8px 0 0;text-align:center}
+/* Tabelle */
+.tw{overflow-x:auto;border:2.5px solid var(--ink);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:1020px;font-size:.84rem;line-height:1.4}
+th{background:var(--land);text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:8px;border-bottom:2.5px solid var(--ink)}
+td{padding:7px 8px;border-bottom:1px solid #D4D9E3;vertical-align:top;hyphens:auto;-webkit-hyphens:auto}
+td.ort{min-width:190px;font-weight:700}
+td.ort span{display:block;font-weight:400;font-size:.74rem;color:var(--muted)}
+td.app{min-width:210px}td.app span{display:block;color:var(--muted);font-size:.8rem}
+td.st{white-space:nowrap}
+tr.kat th{background:var(--ink);color:#fff;font-family:var(--f-comic);font-weight:400;font-size:1.25rem;letter-spacing:.06em;text-transform:none;padding:6px 10px 4px;border-bottom:0}
+tr.kat.ohne th{background:#4A5266}
+tr.kat th small{font:400 .78rem var(--f-body);letter-spacing:0;opacity:.85;margin-left:8px}
+tr.sel td{background:var(--narr)}
+.st i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);margin-right:6px;vertical-align:-1px}
+.zeig{font:inherit;font-size:.74rem;font-weight:800;margin-top:4px;padding:1px 8px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.zeig:hover{background:var(--narr)}
+.zahl{font-size:.88rem;color:var(--muted);margin:10px 0 0}
+@media print{body{background:#fff}.rb-tools,.lk-nav,.zeig,.rb-hint{display:none}.box{box-shadow:none}.tw{overflow:visible;border:0}table{min-width:0;font-size:.72rem}}
+</style>
+</head>
+<body>
+<div class="lk-wrap">
+
+  <header class="box">
+    <span class="tag">Prof. Geos Earth-Lab · Raumbeispiele</span>
+    <h1 class="logo">Raumbeispiele</h1>
+    <p class="lead">Wo auf der Erde spielen die Lernanwendungen? Globus und Weltkarte zeigen alle Raumbeispiele als Stecknadeln. Die Tabelle darunter ordnet sie nach Kontinenten, Ozeanen und Atmosphäre, führt erfundene Räume und weltweite Datensätze in eigenen Abschnitten und nennt Klassenstufe, geographiedidaktischen Ansatz und methodischen Ansatz.</p>
+    <p class="lk-nav"><a href="./">← Zur Startseite des Earth-Labs</a> · <a href="lehrkraefte/">Bereich für Lehrkräfte</a></p>
+  </header>
+
+  <section class="box" aria-labelledby="karte-h">
+    <h2 class="sec-h" id="karte-h">Globus und Weltkarte</h2>
+    <div class="rb-tools">
+      <div class="grp" role="group" aria-label="Darstellung"><span class="lbl">Ansicht</span><button type="button" class="go small" data-v="globe" aria-pressed="true">Globus</button><button type="button" class="go go-hell small" data-v="flat" aria-pressed="false">Weltkarte</button></div>
+      <div class="grp" role="group" aria-label="Nach Klassenstufe filtern" id="stufen"><span class="lbl">Stufe</span><button type="button" class="go go-hell small" data-g="0" aria-pressed="true">Alle</button><button type="button" class="go go-hell small" data-g="1" aria-pressed="false"><i style="background:#FFD23F"></i>Klasse 5 und 6</button><button type="button" class="go go-hell small" data-g="2" aria-pressed="false"><i style="background:#FF6B3D"></i>Klasse 7 bis 10</button><button type="button" class="go go-hell small" data-g="3" aria-pressed="false"><i style="background:#22B04B"></i>Oberstufe</button></div>
+      <div class="grp" id="drehGrp"><button type="button" class="go go-hell small" id="dreh" aria-pressed="true">Drehung an</button></div>
+    </div>
+    <div class="scene globe" id="sceneGlobe">
+      <svg id="globe" viewBox="0 0 560 300" role="img" aria-label="Drehbarer Globus mit farbigen Stecknadeln für die Raumbeispiele der Anwendungen">
+        <defs>
+          <radialGradient id="g-ocean" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#E6F5FF"/><stop offset=".6" stop-color="#C2E4FB"/><stop offset="1" stop-color="#93C9EE"/></radialGradient>
+          <radialGradient id="g-shade" cx="40%" cy="34%" r="72%"><stop offset=".55" stop-color="#1B1B2F" stop-opacity="0"/><stop offset="1" stop-color="#1B1B2F" stop-opacity=".2"/></radialGradient>
+        </defs>
+        <circle cx="287" cy="157" r="128" fill="#000" opacity=".45"/>
+        <circle class="atmo" cx="280" cy="150" r="139"/>
+        <circle cx="280" cy="150" r="128" fill="url(#g-ocean)"/>
+        <path id="gGrat" class="grat"/>
+        <path id="gLand" class="land"/>
+        <circle cx="280" cy="150" r="128" fill="url(#g-shade)"/>
+        <circle cx="280" cy="150" r="128" fill="none" stroke="#1B1B2F" stroke-width="3"/>
+        <g id="gPins"></g>
+      </svg>
+      <div class="pin-tip" id="gTip" hidden></div>
+    </div>
+    <div class="scene flat" id="sceneFlat" hidden>
+      <svg id="flat" viewBox="0 0 960 500" role="img" aria-label="Flache Weltkarte mit farbigen Stecknadeln für die Raumbeispiele der Anwendungen">
+        <path id="fSphere" class="sphere"/>
+        <path id="fGrat" class="grat"/>
+        <path id="fLand" class="land"/>
+        <path id="fRand" fill="none" stroke="#1B1B2F" stroke-width="2.5"/>
+        <g id="fPins"></g>
+      </svg>
+      <div class="pin-tip" id="fTip" hidden></div>
+    </div>
+    <p class="rb-hint" id="hint">Globus mit der Maus oder dem Finger drehen. Eine Stecknadel antippen, um die Anwendungen zu diesem Ort zu sehen.</p>
+  </section>
+
+  <section class="box" aria-labelledby="tab-h">
+    <h2 class="sec-h" id="tab-h">Raumbeispiele nach Kontinenten, Ozeanen und Atmosphäre</h2>
+    <p class="prose" style="margin:0 0 12px">Die Angaben zum geographiedidaktischen und zum methodischen Ansatz sind Kurzfassungen der Beschreibungen im <a href="lehrkraefte/#material">Bereich für Lehrkräfte</a>. „Zeigen“ dreht den Globus zum Ort oder markiert ihn auf der Weltkarte.</p>
+    <div class="tw"><table id="tab"><thead><tr><th>Raumbeispiel</th><th>Anwendung und Thema</th><th>Klassenstufe</th><th>Geographiedidaktischer Ansatz</th><th>Methodischer Ansatz</th></tr></thead><tbody></tbody></table></div>
+    <p class="zahl" id="zahl"></p>
+    <p class="zahl">Erfundene Räume und weltweite Datensätze stehen in zwei eigenen Abschnitten am Ende der Tabelle. Sie haben keine Stecknadel auf Globus und Weltkarte.</p>
+  </section>
+
+  <footer>
+    <p><a href="./">Zur Startseite des Earth-Labs</a> · <a href="lehrkraefte/">Für Lehrkräfte</a> · <a href="klimasimulation/impressum.html">Impressum und Datenschutz</a></p>
+    <p>© 2026 Andreas Bauer · Für Unterricht und nicht-kommerzielle Bildungszwecke mit Quellenangabe frei nutzbar · Diese Seite lädt keine Inhalte von fremden Servern.</p>
+  </footer>
+</div>
+
+<script src="assets/vendor/d3-array.min.js"></script>
+<script src="assets/vendor/d3-geo.min.js"></script>
+<script src="assets/land110.js"></script>
+<script src="assets/raumbeispiele.js"></script>
+<script>
+(function(){
+  'use strict';
+  const APPS=window.ERDLABOR_APPS||{}, PINS=window.ERDLABOR_PINS||[], ANSATZ=window.ERDLABOR_ANSATZ||{}, KATS=window.ERDLABOR_KATEGORIEN||[], OHNE=window.ERDLABOR_OHNE_PIN||[];
+  const LAND=window.ERDLABOR_LAND, grat=d3.geoGraticule10(), NS='http://www.w3.org/2000/svg';
+  const $=id=>document.getElementById(id);
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const GRADE=['','k56','k710','ost'], STUFE=['','Klasse 5 und 6','Klasse 7 bis 10','Oberstufe'], FARBE=['','#FFD23F','#FF6B3D','#22B04B'];
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
+  const data=PINS.filter(p=>p[3].every(a=>APPS[a[0]])).map((p,i)=>({i, ll:[p[0],p[1]], ort:p[2], apps:p[3], kat:p[4]||'Ohne Zuordnung', gr:[...new Set(p[3].map(a=>APPS[a[0]][1]))]}));
+  let filter=0, view='globe', sel=null;
+  const shows=d=>!filter || d.gr.includes(filter);
+  const NEEDLE=11.6, HEAD=4;
+  const set=(el,o)=>{ for(const k in o) el.setAttribute(k, typeof o[k]==='number'? o[k].toFixed(2) : o[k]); };
+
+  /* ---------- Stecknadeln für eine Ansicht anlegen ---------- */
+  function makePins(layer){
+    return data.map(d=>{
+      const g=document.createElementNS(NS,'g');
+      g.innerHTML='<ellipse class="shadow"/><line class="needle"/><circle class="head"/><circle class="shine"/><circle class="hit"/>';
+      g.setAttribute('tabindex','0'); g.setAttribute('role','button'); g.setAttribute('aria-label',d.ort+': '+d.apps.map(a=>APPS[a[0]][0]).join(', '));
+      g.style.display='none'; layer.appendChild(g);
+      const [sh,nd,hd,sn,ht]=g.children;
+      return {d, g, sh, nd, hd, sn, ht, tx:0, ty:0, hx:0, hy:0, ox:0, oy:0, s:1, vis:false};
+    });
+  }
+  function cls(p){ return 'pin '+GRADE[filter || Math.min(...p.d.gr)]+(sel===p.d.i?' on':''); }
+  function relax(shown, iter){
+    for(let it=0; it<iter; it++){
+      for(let i=0;i<shown.length;i++){ const a=shown[i];
+        for(let j=i+1;j<shown.length;j++){ const b=shown[j];
+          let dx=(b.tx+b.ox)-(a.tx+a.ox), dy=(b.ty-NEEDLE*b.s+b.oy)-(a.ty-NEEDLE*a.s+a.oy);
+          const min=HEAD*(a.s+b.s)*1.08+0.8, dd=dx*dx+dy*dy;
+          if(dd>=min*min) continue;
+          let dist=Math.sqrt(dd);
+          if(dist<0.01){ const w=(i*37+j*61)%360*Math.PI/180; dx=Math.cos(w); dy=Math.sin(w); dist=1; }
+          const push=(min-dist)*0.3, ux=dx/dist, uy=dy/dist;
+          a.ox-=ux*push; a.oy-=uy*push; b.ox+=ux*push; b.oy+=uy*push;
+        }
+      }
+    }
+  }
+  function place(shown){
+    for(const p of shown){
+      const k=p.s; p.hx=p.tx+p.ox; p.hy=p.ty-NEEDLE*k+p.oy;
+      set(p.sh,{cx:p.tx, cy:p.ty, rx:2.8*k, ry:1.1*k});
+      set(p.nd,{x1:p.tx, y1:p.ty, x2:p.hx, y2:p.hy});
+      set(p.hd,{cx:p.hx, cy:p.hy, r:HEAD*k});
+      set(p.sn,{cx:p.hx-1.4*k, cy:p.hy-1.4*k, r:1.15*k});
+      set(p.ht,{cx:p.hx, cy:p.hy, r:(HEAD+1.6)*k});
+      p.g.setAttribute('class', cls(p));
+    }
+  }
+
+  /* ---------- Globus (ohne Satellit) ---------- */
+  const CX=280, CY=150, R=128, DAY=60000;
+  const gProj=d3.geoOrthographic().scale(R).translate([CX,CY]).clipAngle(90).precision(.4), gPath=d3.geoPath(gProj);
+  const gPins=makePins($('gPins'));
+  let lam=-10, phi=18, spin=!still.matches, tipG=null;
+  function drawGlobe(){
+    gProj.rotate([lam, -phi, 0]);
+    $('gLand').setAttribute('d', gPath(LAND)||''); $('gGrat').setAttribute('d', gPath(grat)||'');
+    const center=[-lam, phi], shown=[];
+    for(const p of gPins){
+      const d=d3.geoDistance(p.d.ll, center), vis=d<1.5 && shows(p.d);
+      if(vis!==p.vis){ p.vis=vis; p.g.style.display=vis?'':'none'; p.ox=p.oy=0; if(!vis && tipG===p) hideTip(); }
+      if(!vis) continue;
+      const xy=gProj(p.d.ll); p.tx=xy[0]; p.ty=xy[1]; p.s=(0.6+0.5*Math.cos(d))*(sel===p.d.i?1.5:1); p.g.style.opacity=Math.min(1,(1.5-d)/0.25).toFixed(2);
+      p.ox*=0.92; p.oy*=0.92; shown.push(p);
+    }
+    relax(shown, spin ? 6 : 40); place(shown);
+    if(tipG && tipG.vis) placeTip(tipG, $('globe'), $('sceneGlobe'), $('gTip'), 560);
+  }
+
+  /* ---------- Flache Weltkarte ---------- */
+  const fProj=(d3.geoNaturalEarth1||d3.geoEquirectangular)().fitExtent([[8,30],[952,494]],{type:'Sphere'}), fPath=d3.geoPath(fProj);
+  const fPins=makePins($('fPins'));
+  let tipF=null;
+  $('fSphere').setAttribute('d', fPath({type:'Sphere'})); $('fRand').setAttribute('d', fPath({type:'Sphere'}));
+  $('fGrat').setAttribute('d', fPath(grat)); $('fLand').setAttribute('d', fPath(LAND));
+  function drawFlat(){
+    const shown=[];
+    for(const p of fPins){
+      const vis=shows(p.d); p.vis=vis; p.g.style.display=vis?'':'none'; if(!vis){ if(tipF===p) hideTip(); continue; }
+      const xy=fProj(p.d.ll); p.tx=xy[0]; p.ty=xy[1]; p.s=sel===p.d.i?2.1:1.35; p.ox=p.oy=0; shown.push(p);
+    }
+    relax(shown, 160); place(shown);
+    if(sel!=null){ const p=fPins.find(x=>x.d.i===sel); if(p && p.vis) $('fPins').appendChild(p.g); }
+  }
+
+  /* ---------- Infokasten ---------- */
+  function placeTip(p, svgEl, sceneEl, tip, vbw){
+    const r=svgEl.getBoundingClientRect(), sr=sceneEl.getBoundingClientRect(), k=r.width/vbw;
+    const hx=r.left-sr.left+p.hx*k, headY=r.top-sr.top+(p.hy-(HEAD+2)*p.s)*k, tipY=r.top-sr.top+(p.ty+3)*k;
+    tip.style.left='0px'; tip.style.top='0px'; tip.hidden=false;
+    const w=tip.offsetWidth, h=tip.offsetHeight, vw=document.documentElement.clientWidth;
+    const left=Math.max(8-sr.left, Math.min(vw-8-sr.left-w, hx-w/2));
+    const top=(sr.top+headY-h-6 < 8) ? tipY+6 : headY-h-6;
+    tip.style.left=left+'px'; tip.style.top=top+'px';
+  }
+  function showTip(p, flat){
+    hideTip();
+    const tip=flat?$('fTip'):$('gTip');
+    tip.innerHTML='<div class="pt-ort">'+esc(p.d.ort)+'</div>'+p.d.apps.filter(([h])=>!filter || APPS[h][1]===filter).map(([h,t])=>'<a href="'+esc(h)+'"><b>'+esc(APPS[h][0])+'</b><span>'+esc(t)+'</span></a>').join('');
+    if(flat){ tipF=p; placeTip(p, $('flat'), $('sceneFlat'), tip, 960); } else { tipG=p; placeTip(p, $('globe'), $('sceneGlobe'), tip, 560); }
+  }
+  function hideTip(){ tipG=null; tipF=null; $('gTip').hidden=true; $('fTip').hidden=true; }
+  function bind(pins, flat){
+    pins.forEach(p=>{
+      const open=()=>{ select(p.d.i, false); showTip(p, flat); };
+      p.g.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse' && !dragging) showTip(p, flat); });
+      p.g.addEventListener('click',e=>{ e.stopPropagation(); open(); });
+      p.g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+    });
+  }
+  bind(gPins,false); bind(fPins,true);
+  document.addEventListener('pointerdown',e=>{ if(!e.target.closest('.pin') && !e.target.closest('.pin-tip')) hideTip(); });
+  addEventListener('resize',()=>hideTip());
+
+  /* ---------- Globus drehen: von selbst und mit Maus oder Finger ---------- */
+  let dragging=false, drag=null, over=false, last=0, raf=0, goal=null;
+  const gSvg=$('globe');
+  gSvg.addEventListener('pointerdown',e=>{ if(e.target.closest('.pin')) return; drag={x:e.clientX, y:e.clientY, lam, phi}; dragging=false; gSvg.setPointerCapture(e.pointerId); });
+  gSvg.addEventListener('pointermove',e=>{ if(!drag) return; const k=560/gSvg.getBoundingClientRect().width, dx=(e.clientX-drag.x)*k, dy=(e.clientY-drag.y)*k;
+    if(!dragging && Math.abs(dx)+Math.abs(dy)<4) return; dragging=true; goal=null; gSvg.classList.add('drag'); setSpin(false);
+    lam=drag.lam+dx*0.45; phi=Math.max(-80, Math.min(80, drag.phi+dy*0.45)); drawGlobe(); });
+  const endDrag=()=>{ drag=null; gSvg.classList.remove('drag'); setTimeout(()=>{ dragging=false; },0); };
+  gSvg.addEventListener('pointerup',endDrag); gSvg.addEventListener('pointercancel',endDrag);
+  gSvg.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') over=true; }); $('sceneGlobe').addEventListener('pointerleave',()=>{ over=false; });
+  function setSpin(on){ spin=on; const b=$('dreh'); b.setAttribute('aria-pressed',String(on)); b.textContent=on?'Drehung an':'Drehung aus'; }
+  $('dreh').addEventListener('click',()=>{ goal=null; setSpin(!spin); });
+  function loop(now){
+    const dt=last?Math.min(now-last,100):0; last=now;
+    if(view==='globe'){
+      if(goal){ let dl=((goal[0]-lam+540)%360)-180, dp=goal[1]-phi; if(Math.abs(dl)<0.3 && Math.abs(dp)<0.3){ lam=goal[0]; phi=goal[1]; goal=null; } else { lam+=dl*Math.min(1,dt/180); phi+=dp*Math.min(1,dt/180); } drawGlobe(); }
+      else if(spin && !over && !tipG && !drag){ lam+=360*dt/DAY; drawGlobe(); }
+    }
+    raf=requestAnimationFrame(loop);
+  }
+
+  /* ---------- Ansicht, Filter, Auswahl ---------- */
+  function redraw(){ if(view==='globe') drawGlobe(); else drawFlat(); }
+  function setView(v){
+    view=v; hideTip();
+    $('sceneGlobe').hidden=v!=='globe'; $('sceneFlat').hidden=v!=='flat'; $('drehGrp').hidden=v!=='globe';
+    document.querySelectorAll('[data-v]').forEach(b=>{ const on=b.dataset.v===v; b.setAttribute('aria-pressed',String(on)); b.classList.toggle('go-hell',!on); });
+    $('hint').textContent=v==='globe' ? 'Globus mit der Maus oder dem Finger drehen. Eine Stecknadel antippen, um die Anwendungen zu diesem Ort zu sehen.' : 'Eine Stecknadel antippen, um die Anwendungen zu diesem Ort zu sehen. Dicht beieinanderliegende Nadeln weichen einander aus, die Spitze zeigt auf den Ort.';
+    redraw();
+  }
+  document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+  document.querySelectorAll('#stufen [data-g]').forEach(b=>b.addEventListener('click',()=>{
+    filter=+b.dataset.g; document.querySelectorAll('#stufen [data-g]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.g===filter)));
+    hideTip(); table(); redraw();
+  }));
+  function select(i, move){
+    sel=i;
+    document.querySelectorAll('#tab tbody tr').forEach(tr=>tr.classList.toggle('sel', tr.dataset.pin===String(i)));
+    if(move && view==='globe'){ const d=data[i]; setSpin(false); goal=[-d.ll[0], Math.max(-70, Math.min(70, d.ll[1]))]; if(still.matches){ lam=goal[0]; phi=goal[1]; goal=null; } }
+    redraw();
+  }
+
+  /* ---------- Tabelle ---------- */
+  const koord=ll=>{ const f=(v,p,n)=>Math.abs(v).toFixed(1).replace('.',',')+'° '+(v>=0?p:n); return f(ll[1],'N','S')+', '+f(ll[0],'O','W'); };
+  function table(){
+    const tb=document.querySelector('#tab tbody'); let h='', nOrte=0; const apps=new Set();
+    const kats=KATS.concat([...new Set(data.map(d=>d.kat))].filter(k=>!KATS.includes(k)));
+    kats.forEach(k=>{
+      const rows=data.filter(d=>d.kat===k && shows(d)).sort((a,b)=>a.ort.localeCompare(b.ort,'de'));
+      if(!rows.length) return;
+      h+='<tr class="kat"><th colspan="5" scope="colgroup">'+esc(k)+'<small>'+rows.length+(rows.length===1?' Raumbeispiel':' Raumbeispiele')+'</small></th></tr>';
+      rows.forEach(d=>{
+        const own=d.apps.filter(([p])=>!filter || APPS[p][1]===filter); nOrte++;
+        own.forEach(([p,t],j)=>{
+          const a=APPS[p], an=ANSATZ[p]||['–','–']; apps.add(p);
+          h+='<tr data-pin="'+d.i+'"'+(sel===d.i?' class="sel"':'')+'>'+(j===0?'<td class="ort" rowspan="'+own.length+'">'+esc(d.ort)+'<span>'+koord(d.ll)+'</span><button type="button" class="zeig" data-zeig="'+d.i+'">Zeigen</button></td>':'')+
+            '<td class="app"><a href="'+esc(p)+'"><b>'+esc(a[0])+'</b></a><span>'+esc(t)+'</span></td><td class="st"><i style="background:'+FARBE[a[1]]+'"></i>'+STUFE[a[1]]+'</td><td>'+esc(an[0])+'</td><td>'+esc(an[1])+'</td></tr>';
+        });
+      });
+    });
+    /* Abschnitte ohne Stecknadel: erfundene Räume und weltweite Datensätze */
+    const nOhne={};
+    [...new Set(OHNE.map(o=>o[0]))].sort((a,b)=>(KATS.indexOf(a)+1||99)-(KATS.indexOf(b)+1||99)).forEach(k=>{
+      const rows=OHNE.filter(o=>o[0]===k && o[2].every(a=>APPS[a[0]])).map(o=>({ort:o[1], own:o[2].filter(([p])=>!filter || APPS[p][1]===filter)})).filter(r=>r.own.length);
+      if(!rows.length) return; nOhne[k]=rows.length;
+      h+='<tr class="kat ohne"><th colspan="5" scope="colgroup">'+esc(k)+'<small>'+rows.length+(rows.length===1?' Eintrag':' Einträge')+', ohne Stecknadel</small></th></tr>';
+      rows.forEach(r=>r.own.forEach(([p,t],j)=>{
+        const a=APPS[p], an=ANSATZ[p]||['–','–']; apps.add(p);
+        h+='<tr>'+(j===0?'<td class="ort" rowspan="'+r.own.length+'">'+esc(r.ort)+'<span>'+(k.indexOf('Erfunden')===0?'erfundener Raum':'weltweit')+'</span></td>':'')+
+          '<td class="app"><a href="'+esc(p)+'"><b>'+esc(a[0])+'</b></a><span>'+esc(t)+'</span></td><td class="st"><i style="background:'+FARBE[a[1]]+'"></i>'+STUFE[a[1]]+'</td><td>'+esc(an[0])+'</td><td>'+esc(an[1])+'</td></tr>';
+      }));
+    });
+    tb.innerHTML=h;
+    const extra=Object.entries(nOhne).map(([k,n])=>n+' '+(k.indexOf('Erfunden')===0?(n===1?'erfundener Raum':'erfundene Räume'):(n===1?'weltweiter Datensatz':'weltweite Datensätze')));
+    $('zahl').textContent=nOrte+' verortete Raumbeispiele'+(extra.length?', dazu '+extra.join(' und '):'')+'; insgesamt '+apps.size+' Anwendungen'+(filter?' ('+STUFE[filter]+')':'')+'.';
+    tb.querySelectorAll('[data-zeig]').forEach(b=>b.addEventListener('click',()=>{ select(+b.dataset.zeig, true); $('karte-h').scrollIntoView({behavior:still.matches?'auto':'smooth', block:'start'}); }));
+  }
+
+  table(); setView('globe'); raf=requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
