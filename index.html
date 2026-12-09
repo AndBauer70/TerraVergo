@@ -45,7 +45,7 @@ a:focus-visible{outline:3px solid #FF6B3D;outline-offset:3px;border-radius:10px}
   .head .lead{font-size:.86rem;line-height:1.35}
   .head>.tag{grid-column:1 / -1;font-size:.68rem;letter-spacing:.08em;white-space:nowrap}
   .head .scene{grid-row:2 / span 2;width:118px}
-  .head .lk-link{grid-column:1 / -1;font-size:.78rem;padding:4px 10px 4px 8px;margin-top:8px}
+  .head .lk-link{font-size:.78rem;padding:4px 10px 4px 8px}
 }
 
 /* Link zum Bereich für Lehrkräfte */
@@ -76,7 +76,8 @@ a:focus-visible{outline:3px solid #FF6B3D;outline-offset:3px;border-radius:10px}
 .scene .pin.k710 .head{fill:#FF6B3D}
 .scene .pin.ost .head{fill:#22B04B}
 .scene .pin:hover .head,.scene .pin.on .head{stroke-width:2.4}
-.pin-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 6px;margin:4px 0 0}
+.pin-ctl{display:grid;gap:7px;width:fit-content;max-width:100%;margin:4px auto 0}
+.pin-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 6px;margin:0}
 .pin-legend button{font:700 .72rem var(--f-body);color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:3px 9px 3px 6px;cursor:pointer;line-height:1.2;box-shadow:2px 2px 0 var(--ink);transition:transform .12s ease,opacity .12s ease}
 .pin-legend button:hover{background:var(--narr)}
 .pin-legend button[aria-pressed="true"]{background:var(--ink);color:#fff;transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
@@ -93,10 +94,12 @@ a:focus-visible{outline:3px solid #FF6B3D;outline-offset:3px;border-radius:10px}
 .pin-tip a b::after{content:" →"}
 .pin-tip a span{display:block;color:var(--muted);font-size:.76rem}
 .pin-tip a:hover b,.pin-tip a:focus-visible b{text-decoration:underline}
-.rb-more{margin:7px 0 0;text-align:center;font-size:.8rem;font-weight:800}
-.rb-more a{color:var(--ink);text-underline-offset:3px}
-.rb-more a:hover{background:var(--narr)}
-@media (max-width:560px){.pin-legend,.rb-more{display:none}}
+.rb-more{margin:0}
+.rb-more a{display:block;text-align:center;font:800 .72rem var(--f-body);line-height:1.2;color:var(--ink);text-decoration:none;background:var(--action);border:2px solid var(--ink);border-radius:999px;padding:5px 10px;box-shadow:2px 2px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease}
+.rb-more a:hover{background:var(--narr);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.rb-more a:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+@media (max-width:560px){.pin-ctl{display:none}}
+@media (prefers-reduced-motion:reduce){.rb-more a{transition:none;transform:none}}
 
 /* Anwendungen */
 .sec-h{font-family:var(--f-comic);font-weight:400;font-size:1.75rem;letter-spacing:.04em;line-height:1;margin:0 0 4px}
@@ -153,16 +156,22 @@ footer a{color:var(--ink);font-weight:700}
 @media (prefers-reduced-motion:reduce){.t-track{animation:none}.t-view{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.t-track li[aria-hidden]{display:none}.t-pause,.t-lab i{display:none}}
 
 /* Wunsch-Block im Startblock: Prof. Geo und Frau Prof. Geo bitten um Ideen */
-.head>.wunsch.wunsch{grid-column:1 / -1;justify-self:stretch;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;align-items:center;margin-top:14px;padding:12px 16px;background:var(--narr);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink)}
+.head>.wunsch.wunsch{justify-self:start;max-width:100%;display:grid;grid-template-columns:auto auto;gap:8px 18px;align-items:center;margin-top:14px;padding:12px 16px;background:var(--narr);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink)}
 .wunsch .room{width:170px;height:auto;display:block;border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);background:#F6ECD6}
 .wunsch .room .blink{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-.wunsch h2{font-family:var(--f-comic);font-weight:400;font-size:1.6rem;letter-spacing:.04em;line-height:1.05;margin:0 0 4px}
+.wunsch>div{width:min-content}
+.wunsch h2{font-family:var(--f-comic);font-weight:400;font-size:1.6rem;letter-spacing:.04em;line-height:1.05;margin:0 0 4px;white-space:nowrap}
 .wunsch p{margin:0 0 10px;font-size:.95rem;max-width:62ch}
+.wunsch .w-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.wunsch .w-row .w-btn{padding:6px 13px;font-size:1.25rem}
+.wunsch .lk-link{margin-top:0;white-space:nowrap}
 .wunsch .w-btn{display:inline-block;background:var(--logo);color:#fff;text-decoration:none;font-family:var(--f-comic);font-size:1.3rem;letter-spacing:.05em;padding:6px 18px;border:3px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);-webkit-text-stroke:.6px var(--ink);transition:transform .15s ease,box-shadow .15s ease}
 .wunsch .w-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
 .wunsch .w-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .wunsch .w-btn:focus-visible{outline:3px solid #1E6FD0;outline-offset:3px}
+@media (max-width:1080px){.head>.wunsch.wunsch{grid-column:1 / -1}}
+@media (max-width:700px){.head>.wunsch.wunsch{justify-self:stretch;grid-template-columns:auto minmax(0,1fr)}.wunsch>div{width:auto}.wunsch h2{white-space:normal}}
 @media (max-width:560px){.head>.wunsch.wunsch{grid-template-columns:1fr;justify-items:start;padding:10px 12px}.wunsch .room{width:130px}.wunsch h2{font-size:1.35rem}}
 @media (prefers-reduced-motion:reduce){.wunsch .room .blink,.wunsch .w-btn{animation:none;transition:none}}
 </style>
@@ -174,7 +183,6 @@ footer a{color:var(--ink);font-weight:700}
     <span class="tag">Terra Vergo · Erdkunde interaktiv</span>
     <h1 class="logo">Prof. Geos Earth-Lab</h1>
     <p class="lead">Interaktive Lernanwendungen für den Erdkundeunterricht – direkt im Browser, ohne Installation und ohne Anmeldung.</p>
-    <a class="lk-link" href="lehrkraefte/"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="7.5" rx="1.5" fill="#FFD23F" stroke="#1B1B2F" stroke-width="1.6"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#1B1B2F" stroke-width="1.6"/></svg>Für Lehrkräfte</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <pattern id="tweed" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#8B5E3C"/><path d="M0 6L6 0M-1 1L1-1M5 7L7 5" stroke="#A3754D" stroke-width="1"/><circle cx="1.5" cy="4.5" r=".7" fill="#6E4A2F"/></pattern><pattern id="scarfdots" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#E0479A"/><circle cx="2" cy="2" r="1" fill="#7A3FC0"/><circle cx="5" cy="5" r=".8" fill="#FFFFFF"/></pattern><pattern id="cardi" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#2A8C83"/><path d="M0 3h6M3 0v6" stroke="#3FA79C" stroke-width="1"/></pattern><g id="p-geo" stroke="#1B1B2F" stroke-linejoin="round" stroke-linecap="round"><path d="M14 142c2-24 20-36 51-36s49 12 51 36Z" fill="url(#tweed)" stroke-width="3"/><path d="M52 106L65 138L78 106Z" fill="#FFFFFF" stroke-width="2.5"/><path d="M57 116L65 142L73 116L70 112H60Z" fill="#3E5B3A" stroke-width="2.5"/><path d="M51 106L40 118L57 134L55 113Z" fill="#6E4A2F" stroke-width="2.5"/><path d="M79 106L90 118L73 134L75 113Z" fill="#6E4A2F" stroke-width="2.5"/><rect x="55" y="88" width="20" height="18" fill="#EDB898" stroke-width="2.5"/><path d="M55 103l-5 8 9 3 6-5ZM75 103l5 8-9 3-6-5Z" fill="#FFFFFF" stroke-width="2.2"/><path d="M65 110l-10-6v12ZM65 110l10-6v12Z" fill="#C0392B" stroke-width="2.2"/><circle cx="65" cy="110" r="2.6" fill="#962D22" stroke-width="2"/><circle cx="65" cy="124" r="1.7" fill="#C9A227" stroke-width="1"/><circle cx="65" cy="132" r="1.7" fill="#C9A227" stroke-width="1"/><path d="M60 126q-4 6 2 9" fill="none" stroke="#C9A227" stroke-width="1.8"/><ellipse cx="39" cy="64" rx="5" ry="8" fill="#F0BFA2" stroke-width="2.5"/><ellipse cx="91" cy="64" rx="5" ry="8" fill="#F0BFA2" stroke-width="2.5"/>
           <path d="M40 58c0-18 10-30 25-30s25 12 25 30v8c0 18-11 30-25 30S40 84 40 66Z" fill="#F4C8AC" stroke-width="3"/>
@@ -224,7 +232,10 @@ footer a{color:var(--ink);font-weight:700}
       <div>
         <h2 id="wunsch-h">Euer Wunsch für eine Lernanwendung!</h2>
         <p>Prof. Geo und Frau Prof. Geo fragen: Welches Thema, welcher Raum oder welche geographische Methode fehlt euch im Erdkundeunterricht? Schreibt uns euren Wunsch – wir setzen ihn um.</p>
-        <a class="w-btn" href="feedback/">Wunsch schreiben →</a>
+        <div class="w-row">
+          <a class="w-btn" href="feedback/">Wunsch schreiben →</a>
+          <a class="lk-link" href="lehrkraefte/"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="7.5" rx="1.5" fill="#FFD23F" stroke="#1B1B2F" stroke-width="1.6"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#1B1B2F" stroke-width="1.6"/></svg>Für Lehrkräfte</a>
+        </div>
       </div>
     </aside>
     <div class="scene">
@@ -260,8 +271,10 @@ footer a{color:var(--ink);font-weight:700}
         </g>
         <g id="front"></g>
       </svg>
+      <div class="pin-ctl">
       <p class="pin-legend" id="pinFilter" role="group" aria-label="Stecknadeln nach Stufe anzeigen"><button type="button" data-g="1" aria-pressed="false"><i style="background:#FFD23F"></i>Klasse 5 und 6</button><button type="button" data-g="2" aria-pressed="false"><i style="background:#FF6B3D"></i>Klasse 7 bis 10</button><button type="button" data-g="3" aria-pressed="false"><i style="background:#22B04B"></i>Oberstufe</button></p>
       <p class="rb-more"><a href="raumbeispiele.html">Alle Raumbeispiele: Weltkarte und Tabelle →</a></p>
+      </div>
       <div class="pin-tip" id="pinTip" hidden></div>
     </div>
   </header>
