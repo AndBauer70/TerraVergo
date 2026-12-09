@@ -70,18 +70,18 @@ tr.sel td{background:var(--narr)}
   <header class="box">
     <span class="tag">Prof. Geos Earth-Lab · Raumbeispiele</span>
     <h1 class="logo">Raumbeispiele</h1>
-    <p class="lead">Wo auf der Erde spielen die Lernanwendungen? Globus und Weltkarte zeigen alle Raumbeispiele als Stecknadeln. Die Tabelle darunter ordnet sie nach Kontinenten, Ozeanen und Atmosphäre, führt erfundene Räume und weltweite Datensätze in eigenen Abschnitten und nennt Klassenstufe, geographiedidaktischen Ansatz und methodischen Ansatz.</p>
+    <p class="lead">Wo auf der Erde spielen die Lernanwendungen? Weltkarte und Globus zeigen alle Raumbeispiele als Stecknadeln. Die Tabelle darunter ordnet sie nach Kontinenten, Ozeanen und Atmosphäre, führt erfundene Räume und weltweite Datensätze in eigenen Abschnitten und nennt Klassenstufe, geographiedidaktischen Ansatz und methodischen Ansatz.</p>
     <p class="lk-nav"><a href="./">← Zur Startseite des Earth-Labs</a> · <a href="lehrkraefte/">Bereich für Lehrkräfte</a></p>
   </header>
 
   <section class="box" aria-labelledby="karte-h">
-    <h2 class="sec-h" id="karte-h">Globus und Weltkarte</h2>
+    <h2 class="sec-h" id="karte-h">Weltkarte und Globus</h2>
     <div class="rb-tools">
-      <div class="grp" role="group" aria-label="Darstellung"><span class="lbl">Ansicht</span><button type="button" class="go small" data-v="globe" aria-pressed="true">Globus</button><button type="button" class="go go-hell small" data-v="flat" aria-pressed="false">Weltkarte</button></div>
+      <div class="grp" role="group" aria-label="Darstellung"><span class="lbl">Ansicht</span><button type="button" class="go small" data-v="flat" aria-pressed="true">Weltkarte</button><button type="button" class="go go-hell small" data-v="globe" aria-pressed="false">Globus</button></div>
       <div class="grp" role="group" aria-label="Nach Klassenstufe filtern" id="stufen"><span class="lbl">Stufe</span><button type="button" class="go go-hell small" data-g="0" aria-pressed="true">Alle</button><button type="button" class="go go-hell small" data-g="1" aria-pressed="false"><i style="background:#FFD23F"></i>Klasse 5 und 6</button><button type="button" class="go go-hell small" data-g="2" aria-pressed="false"><i style="background:#FF6B3D"></i>Klasse 7 bis 10</button><button type="button" class="go go-hell small" data-g="3" aria-pressed="false"><i style="background:#22B04B"></i>Oberstufe</button></div>
-      <div class="grp" id="drehGrp"><button type="button" class="go go-hell small" id="dreh" aria-pressed="true">Drehung an</button></div>
+      <div class="grp" id="drehGrp" hidden><button type="button" class="go go-hell small" id="dreh" aria-pressed="true">Drehung an</button></div>
     </div>
-    <div class="scene globe" id="sceneGlobe">
+    <div class="scene globe" id="sceneGlobe" hidden>
       <svg id="globe" viewBox="0 0 560 300" role="img" aria-label="Drehbarer Globus mit farbigen Stecknadeln für die Raumbeispiele der Anwendungen">
         <defs>
           <radialGradient id="g-ocean" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#E6F5FF"/><stop offset=".6" stop-color="#C2E4FB"/><stop offset="1" stop-color="#93C9EE"/></radialGradient>
@@ -98,7 +98,7 @@ tr.sel td{background:var(--narr)}
       </svg>
       <div class="pin-tip" id="gTip" hidden></div>
     </div>
-    <div class="scene flat" id="sceneFlat" hidden>
+    <div class="scene flat" id="sceneFlat">
       <svg id="flat" viewBox="0 0 960 500" role="img" aria-label="Flache Weltkarte mit farbigen Stecknadeln für die Raumbeispiele der Anwendungen">
         <path id="fSphere" class="sphere"/>
         <path id="fGrat" class="grat"/>
@@ -108,7 +108,7 @@ tr.sel td{background:var(--narr)}
       </svg>
       <div class="pin-tip" id="fTip" hidden></div>
     </div>
-    <p class="rb-hint" id="hint">Globus mit der Maus oder dem Finger drehen. Eine Stecknadel antippen, um die Anwendungen zu diesem Ort zu sehen.</p>
+    <p class="rb-hint" id="hint">Eine Stecknadel antippen, um die Anwendungen zu diesem Ort zu sehen. Dicht beieinanderliegende Nadeln weichen einander aus, die Spitze zeigt auf den Ort.</p>
   </section>
 
   <section class="box" aria-labelledby="tab-h">
@@ -139,7 +139,7 @@ tr.sel td{background:var(--narr)}
   const GRADE=['','k56','k710','ost'], STUFE=['','Klasse 5 und 6','Klasse 7 bis 10','Oberstufe'], FARBE=['','#FFD23F','#FF6B3D','#22B04B'];
   const still=matchMedia('(prefers-reduced-motion: reduce)');
   const data=PINS.filter(p=>p[3].every(a=>APPS[a[0]])).map((p,i)=>({i, ll:[p[0],p[1]], ort:p[2], apps:p[3], kat:p[4]||'Ohne Zuordnung', gr:[...new Set(p[3].map(a=>APPS[a[0]][1]))]}));
-  let filter=0, view='globe', sel=null;
+  let filter=0, view='flat', sel=null;
   const shows=d=>!filter || d.gr.includes(filter);
   const NEEDLE=11.6, HEAD=4;
   const set=(el,o)=>{ for(const k in o) el.setAttribute(k, typeof o[k]==='number'? o[k].toFixed(2) : o[k]); };
@@ -326,7 +326,7 @@ tr.sel td{background:var(--narr)}
     tb.querySelectorAll('[data-zeig]').forEach(b=>b.addEventListener('click',()=>{ select(+b.dataset.zeig, true); $('karte-h').scrollIntoView({behavior:still.matches?'auto':'smooth', block:'start'}); }));
   }
 
-  table(); setView('globe'); raf=requestAnimationFrame(loop);
+  table(); setView('flat'); raf=requestAnimationFrame(loop);
 })();
 </script>
 </body>
