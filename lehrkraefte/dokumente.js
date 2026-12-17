@@ -1,5 +1,5 @@
-// Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-09. Nicht von Hand ändern.
-window.TV_LK={"salz":"+lyGr3yEvEy9A187yn0DVw==","iter":600000,"id":"a3764a15aa05","pruef":{"iv":"e2WqPf+73Z5hEJnR","ct":"xtOgxh87iUZtpKx0Z8AhcGRfBijzc/L5SqLyrkaVQbQjLqvdSfE="}};
+// Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-17. Nicht von Hand ändern.
+window.TV_LK={"salz":"Utyq/3AcdhzB6PYOCLOojQ==","iter":600000,"id":"5321aee1e9cc","pruef":{"iv":"0ia/HNKZI9KyOnKU","ct":"B4oARRCkEDZDSH48c/t8qJRIvtgYZ1fFgj8avl6Vpv14hHjEBd8="}};
 window.TV_DOKUMENTE=[
  {
   "id": "erdbeben",
@@ -224,6 +224,54 @@ window.TV_DOKUMENTE=[
     "href": "geomethode-verortung/begleitheft.html",
     "typ": "html",
     "kb": 163
+   }
+  ],
+  "offen": []
+ },
+ {
+  "id": "geomethoden-orts-detektiv",
+  "titel": "GeoMethoden: Orts-Detektiv (Jahrgang 5/6)",
+  "stufe": "Klasse 5 und 6",
+  "start": "../geomethoden/orts-detektiv/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft Orts-Detektiv",
+    "href": "geomethoden-orts-detektiv/begleitheft.html",
+    "typ": "html",
+    "kb": 5
+   }
+  ],
+  "offen": []
+ },
+ {
+  "id": "geomethoden-entfernungsfaden",
+  "titel": "GeoMethoden: Entfernungsfaden (Jahrgang 5/6)",
+  "stufe": "Klasse 5 und 6",
+  "start": "../geomethoden/entfernungsfaden/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft Entfernungsfaden",
+    "href": "geomethoden-entfernungsfaden/begleitheft.html",
+    "typ": "html",
+    "kb": 5
+   }
+  ],
+  "offen": []
+ },
+ {
+  "id": "geomethoden-sturmflut-ablauf",
+  "titel": "GeoMethoden: Sturmflut: Ablaufband (Jahrgang 5/6)",
+  "stufe": "Klasse 5 und 6",
+  "start": "../geomethoden/sturmflut-ablauf/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft Sturmflut: Ablaufband",
+    "href": "geomethoden-sturmflut-ablauf/begleitheft.html",
+    "typ": "html",
+    "kb": 5
    }
   ],
   "offen": []
@@ -668,6 +716,118 @@ window.TV_DOKUMENTE=[
   "offen": []
  },
  {
+  "id": "geomethoden-klimadiagramm-niamey",
+  "titel": "GeoMethoden: Klimadiagramm lesen (Jahrgang 7/8)",
+  "stufe": "Klasse 7 bis 10",
+  "start": "../geomethoden/klimadiagramm-niamey/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft Klimadiagramm lesen",
+    "href": "geomethoden-klimadiagramm-niamey/begleitheft.html",
+    "typ": "html",
+    "kb": 6
+   }
+  ],
+  "offen": []
+ },
+ {
+  "id": "geomethoden-halbmond-wirkungsgefuege",
+  "titel": "GeoMethoden: Halbmonde: Wirkungsgefüge (Jahrgang 7/8)",
+  "stufe": "Klasse 7 bis 10",
+  "start": "../geomethoden/halbmond-wirkungsgefuege/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft Halbmonde im Sahel: Wirkungsgefüge",
+    "href": "geomethoden-halbmond-wirkungsgefuege/begleitheft.html",
+    "typ": "html",
+    "kb": 6
+   }
+  ],
+  "offen": []
+ },
+ {
+  "id": "geomethoden-regen-oder-halbmond",
+  "titel": "GeoMethoden: Regen oder Halbmond? (Jahrgang 7/8)",
+  "stufe": "Klasse 7 bis 10",
+  "start": "../geomethoden/regen-oder-halbmond/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft Regen oder Halbmond?",
+    "href": "geomethoden-regen-oder-halbmond/begleitheft.html",
+    "typ": "html",
+    "kb": 6
+   }
+  ],
+  "offen": []
+ },
+ {
+  "id": "geomethoden-karte-oder-wahrheit",
+  "titel": "GeoMethoden: Karte oder Wahrheit? (Jahrgang 9/10)",
+  "stufe": "Klasse 7 bis 10",
+  "start": "../geomethoden/karte-oder-wahrheit/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft Karte oder Wahrheit?",
+    "href": "geomethoden-karte-oder-wahrheit/begleitheft.html",
+    "typ": "html",
+    "kb": 5
+   }
+  ],
+  "offen": []
+ },
+ {
+  "id": "geomethoden-vulkan-ebenen",
+  "titel": "GeoMethoden: Vulkan: Ebenen und Zeit (Jahrgang 9/10)",
+  "stufe": "Klasse 7 bis 10",
+  "start": "../geomethoden/vulkan-ebenen/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft Vulkan: Ebenen und Zeit",
+    "href": "geomethoden-vulkan-ebenen/begleitheft.html",
+    "typ": "html",
+    "kb": 5
+   }
+  ],
+  "offen": []
+ },
+ {
+  "id": "geomethoden-windpark-wertequadrat",
+  "titel": "GeoMethoden: Windpark: Wertequadrat (Jahrgang 9/10)",
+  "stufe": "Klasse 7 bis 10",
+  "start": "../geomethoden/windpark-wertequadrat/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft Windpark: Wertequadrat",
+    "href": "geomethoden-windpark-wertequadrat/begleitheft.html",
+    "typ": "html",
+    "kb": 4
+   }
+  ],
+  "offen": []
+ },
+ {
+  "id": "geomethoden-aerztehaus-nachhaltigkeit",
+  "titel": "GeoMethoden: Ärztehaus: Nachhaltigkeitsviereck (Jahrgang 9/10)",
+  "stufe": "Klasse 7 bis 10",
+  "start": "../geomethoden/aerztehaus-nachhaltigkeit/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft Ärztehaus: Nachhaltigkeitsviereck",
+    "href": "geomethoden-aerztehaus-nachhaltigkeit/begleitheft.html",
+    "typ": "html",
+    "kb": 4
+   }
+  ],
+  "offen": []
+ },
+ {
   "id": "schanze",
   "titel": "Wer macht die Schanze?",
   "stufe": "Oberstufe",
@@ -813,6 +973,38 @@ window.TV_DOKUMENTE=[
     "href": "syndrome/loesung-syndrome.html",
     "typ": "html",
     "kb": 98
+   }
+  ],
+  "offen": []
+ },
+ {
+  "id": "geomethoden-werbung-kompass",
+  "titel": "GeoMethoden: Werbung und Raumkompass (Jahrgang Q)",
+  "stufe": "Oberstufe",
+  "start": "../geomethoden/werbung-kompass/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft Werbung und Raumkompass",
+    "href": "geomethoden-werbung-kompass/begleitheft.html",
+    "typ": "html",
+    "kb": 5
+   }
+  ],
+  "offen": []
+ },
+ {
+  "id": "geomethoden-modellkritik",
+  "titel": "GeoMethoden: Modellkritik: Eis und Wärme (Jahrgang Q)",
+  "stufe": "Oberstufe",
+  "start": "../geomethoden/modellkritik/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft Modellkritik: Eis und Wärme",
+    "href": "geomethoden-modellkritik/begleitheft.html",
+    "typ": "html",
+    "kb": 5
    }
   ],
   "offen": []

@@ -11,6 +11,7 @@ window.ERDLABOR_APPS={
   'GeoMethode/wo-liegt-das/':['Wo liegt das?',1],
   'GeoMethode/lage-check/':['Lage-Check',2],
   'murenalarm/':['Murenalarm in Bergried',1],
+  'waldrevier/':['Waldrevier im Stress',2],
   'klimasimulation/mystery.html':['Das Rätsel vom Deich',2],
   'rungholt/rungholt.html':['Die Legende von Rungholt',2],
   'kaffee-lieferkette/':['Die Kaffee-Spur',2],
@@ -23,6 +24,18 @@ window.ERDLABOR_APPS={
   'GeoMethode/halbmonde-sahel/':['Grüne Halbmonde im Sahel',2],
   'GeoMethode/strukturwandel-ruhr/':['Kohle, Kumpel, Campus',2],
   'GeoMethode/aletschgletscher/':['Der schwindende Riese',2],
+  'geomethoden/orts-detektiv/':['Orts-Detektiv',1],
+  'geomethoden/entfernungsfaden/':['Entfernungsfaden',1],
+  'geomethoden/sturmflut-ablauf/':['Sturmflut: Ablaufband',1],
+  'geomethoden/klimadiagramm-niamey/':['Klimadiagramm lesen',2],
+  'geomethoden/halbmond-wirkungsgefuege/':['Halbmonde: Wirkungsgefüge',2],
+  'geomethoden/regen-oder-halbmond/':['Regen oder Halbmond?',2],
+  'geomethoden/karte-oder-wahrheit/':['Karte oder Wahrheit?',2],
+  'geomethoden/vulkan-ebenen/':['Vulkan: Ebenen und Zeit',2],
+  'geomethoden/windpark-wertequadrat/':['Windpark: Wertequadrat',2],
+  'geomethoden/aerztehaus-nachhaltigkeit/':['Ärztehaus: Nachhaltigkeitsviereck',2],
+  'geomethoden/werbung-kompass/':['Werbung und Raumkompass',3],
+  'geomethoden/modellkritik/':['Modellkritik: Eis und Wärme',3],
   'plastikmeer/':['Das Plastikmeer',2],
   'trassenstreit/':['Trassenstreit im Inntal',2],
   'zwei-inseln/':['Zwei Inseln, ein Sturm',2],
@@ -85,7 +98,9 @@ window.ERDLABOR_PINS=[
   [-72.34,18.54,'Port-au-Prince, Haiti',[['GeoMethode/lage-check/','Zwischen Sturm und Beben']],'Nord- und Mittelamerika'],
   [-88.78,14.77,'Copán, Honduras',[['kaffee-lieferkette/','Kaffeegarten (Markenkaffee)']],'Nord- und Mittelamerika'],
   [-1.5,14.5,'Sahel',[['kettenreaktion-klima/','Der Boden verschwindet']],'Afrika'],
-  [7.19,13.39,'Danja, Niger',[['GeoMethode/halbmonde-sahel/','Halbmonde im Satellitenbild'],['GeoMethode/wo-liegt-das/','Ein Dorf, das in keinem Atlas steht']],'Afrika'],
+  [2.17,13.48,'Niamey, Niger',[['geomethoden/klimadiagramm-niamey/','Klimadiagramm Niamey']],'Afrika'],
+  [-19.62,63.63,'Eyjafjallajökull, Island',[['geomethoden/vulkan-ebenen/','Ebenen und Zeit: Ausbruch 2010']],'Europa'],
+  [7.19,13.39,'Danja, Niger',[['GeoMethode/halbmonde-sahel/','Halbmonde im Satellitenbild'],['GeoMethode/wo-liegt-das/','Ein Dorf, das in keinem Atlas steht'],['geomethoden/halbmond-wirkungsgefuege/','Halbmonde als Wirkungsgefüge'],['geomethoden/regen-oder-halbmond/','Regen oder Halbmond? Satellitendaten']],'Afrika'],
   [108.04,12.67,'Đắk Lắk, Vietnam',[['kaffee-lieferkette/','Robusta-Garten (Discounterkaffee)']],'Asien'],
   [142.2,11.35,'Challenger-Tief, Marianengraben',[['DeepDive1/','Zum tiefsten Punkt der Erde']],'Pazifischer Ozean'],
   [35.7,8.2,'Illubabor, Äthiopien',[['kaffee-lieferkette/','Kaffeegärten im Bergland (Solino)']],'Afrika'],
@@ -104,6 +119,7 @@ window.ERDLABOR_PINS=[
 ];
 // Ohne Stecknadel: [Abschnitt, Raum, [[Anwendung, Thema], …]] für erfundene Räume und weltweite Datensätze (nur Tabelle)
 window.ERDLABOR_OHNE_PIN=[
+  ['Erfundene Raumbeispiele','Revier Hohenbuch',[['waldrevier/','Wald unter Stress: Verwundbarkeit überlagern, Waldumbau planen, Stresstest']]],
   ['Erfundene Raumbeispiele','Sogapalag',[['expedition-sogapalag/','Per Funk durch den Dschungel ins Basiscamp']]],
   ['Erfundene Raumbeispiele','Talbruck',[['stadtlabor/','Stadt und Umland, Straßenumbau im Planspiel']]],
   ['Erfundene Raumbeispiele','Christallers Land',[['christallers-land/','Zentrale Orte: Bäckereien, Arztpraxen und Gymnasien verteilen']]],
@@ -111,7 +127,15 @@ window.ERDLABOR_OHNE_PIN=[
   ['Erfundene Raumbeispiele','Fanggründe an Hochsee und Küste',[['volle-netze/','Wer bringt den größten Fang nach Hause?']]],
   ['Weltweite Datensätze','Erdbeben weltweit',[['Erdbeben/','Echte Erdbebendaten, Plattengrenzen und Tiefseegräben']]],
   ['Weltweite Datensätze','Klimasystem der Erde 2025 bis 2075',[['klimasimulation/klimasimulation.html','24 Kipp-Elemente auf Weltkarte und 3D-Globus']]],
-  ['Weltweite Datensätze','25 Hotspots des Klimawandels',[['klima-hotspots/','Hotspots in Atmosphäre, Hydrosphäre, Kryosphäre, Biosphäre und Pedosphäre']]]
+  ['Weltweite Datensätze','25 Hotspots des Klimawandels',[['klima-hotspots/','Hotspots in Atmosphäre, Hydrosphäre, Kryosphäre, Biosphäre und Pedosphäre']]],
+  ['Erfundene Raumbeispiele','Kuckucksinsel',[['geomethoden/orts-detektiv/','Orts-Detektiv']]],
+  ['Erfundene Raumbeispiele','Karte mit Hafen und Leuchtturm',[['geomethoden/entfernungsfaden/','Entfernungsfaden']]],
+  ['Erfundene Raumbeispiele','Küste (allgemein)',[['geomethoden/sturmflut-ablauf/','Sturmflut: Ablaufband']]],
+  ['Erfundene Raumbeispiele','Region Talbeck',[['geomethoden/karte-oder-wahrheit/','Karte oder Wahrheit?']]],
+  ['Erfundene Raumbeispiele','Gemeinde Hohenwind',[['geomethoden/windpark-wertequadrat/','Windpark: Wertequadrat']]],
+  ['Erfundene Raumbeispiele','Gemeinde Lindenau',[['geomethoden/aerztehaus-nachhaltigkeit/','Ärztehaus: Nachhaltigkeitsviereck']]],
+  ['Erfundene Raumbeispiele','Insel Palmeira',[['geomethoden/werbung-kompass/','Werbung und Raumkompass']]],
+  ['Weltweite Datensätze','Eis-Albedo-Rückkopplung (Modell)',[['geomethoden/modellkritik/','Modellkritik: Eis und Wärme']]]
 ];
 // Pfad -> [geographiedidaktischer Ansatz, methodischer Ansatz], kurz gefasst nach der Seite für Lehrkräfte
 window.ERDLABOR_ANSATZ={
@@ -141,6 +165,7 @@ window.ERDLABOR_ANSATZ={
   'schanze/':['Machtkritische Stadtgeographie','Stationenarbeit mit Raumbildern, Kartenkritik und Machtkarte der Akteure'],
   'mitteldeutscherevier/':['Systemkompetenz und Urteilsbildung im Strukturwandel','Materialarchiv, Zukunftsszenarien mit sechs Hebeln und Kriterien-Matrix'],
   'mosaic/':['Wissenschaftsorientierung mit Originaldaten und Systemkompetenz','Expeditionsglobus, Datenlabor, Gruppenpuzzle und Wirkungsgefüge'],
+  'waldrevier/':['Resilienz (Widerstand, Erholung, Anpassung) und GIS-Methoden am Wald','Ebenen lesen, gewichtete Überlagerung, Validierung am Satellitenbild, Waldumbau mit Stresstest'],
   'hitzestadt/':['Systemkompetenz, Problem- und Lösungsorientierung','Materialien, Wirkungsgefüge, Kartenebenen und Planspiel in drei Stufen'],
   'speckguertel/':['Systemkompetenz und Modellbildung','Datenwerkstatt, Phasendiagramm, Wirkungsgefüge und Kalibrieren eines Modells'],
   'syndrome/':['Systemkompetenz und Raumbeispiele im Muster','Merkmalskarten im Raster der neun Sphären anordnen, Wirkungsgefüge, Überlagern'],
@@ -150,6 +175,18 @@ window.ERDLABOR_ANSATZ={
   'christallers-land/':['Theoriegeleitete Siedlungsgeographie','Planspiel in fünf Leveln mit unmittelbarer Rückmeldung'],
   'planspiel-kartoffelhof/':['Mensch-Umwelt-System Landwirtschaft','Planspiel über zehn Jahre mit Wirkungsnetz'],
   'volle-netze/':['Systemkompetenz am Mensch-Umwelt-System Meer','Kybernetisches Rollenspiel für zwei bis sechs Crews nach der Spielidee von Fish Banks, Ltd.'],
+  'geomethoden/orts-detektiv/':['Räumliche Orientierung im sprachsensiblen Fachunterricht','Planquadrate, Kartenzeichen und Lagetext in drei Stationen'],
+  'geomethoden/entfernungsfaden/':['Maßstab als Umrechnungsschlüssel','Messen mit dem Faden, Rechenweg mit Antwortsatz'],
+  'geomethoden/sturmflut-ablauf/':['Naturgefahr als Prozess (Wirkungskette)','Kopfkino, Ablaufband und Wenn-dann-Sätze'],
+  'geomethoden/klimadiagramm-niamey/':['Methodenkompetenz Klimadiagramm','Lesetreppe Aufbau, Ablesen, Deuten und Klimasteckbrief'],
+  'geomethoden/halbmond-wirkungsgefuege/':['Mensch-Umwelt-System im Sahel','Beziehungen gleich- und gegensinnig bestimmen, Rückkopplung'],
+  'geomethoden/regen-oder-halbmond/':['Hypothesen mit echten Daten prüfen','NDVI- und Niederschlagsdaten, Fazit mit Grenzen'],
+  'geomethoden/karte-oder-wahrheit/':['Raumkonzept Konstruktion: Karten kritisch lesen','Klassengrenzen verändern und Interessen zuordnen'],
+  'geomethoden/vulkan-ebenen/':['Maßstabsebenen und Zeithorizonte','Matrix am Ausbruch des Eyjafjallajökull 2010'],
+  'geomethoden/windpark-wertequadrat/':['Nutzungskonflikt als Wertekonflikt','Wertequadrat und vermittelnder Vorschlag'],
+  'geomethoden/aerztehaus-nachhaltigkeit/':['Nachhaltigkeitsviereck als Bewertungsrahmen','Bewertungsmatrix, Zielkonflikt, Empfehlung'],
+  'geomethoden/werbung-kompass/':['Raumkonzepte als Analyseinstrument','Raumkonzeptekompass und Werbetextanalyse'],
+  'geomethoden/modellkritik/':['Modellkompetenz und Rückkopplung','Wirkungskreis bauen, Modellkritik'],
   'klimasimulation/klimasimulation.html':['Systemverhalten des Klimasystems','Kybernetische Simulation „Der Kontrollraum“ in Fünf-Jahres-Runden']
 };
 // Reihenfolge der Kategorien in der Tabelle
