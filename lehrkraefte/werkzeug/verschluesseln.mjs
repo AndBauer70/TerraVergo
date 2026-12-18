@@ -88,6 +88,7 @@ const APPS = [
   { id: 'hitzestadt', titel: 'Hitzehauptstadt Ludwigshafen?', stufe: 'Oberstufe', start: '' },
   { id: 'speckguertel', titel: 'Stadtregion Leipzig 1990 bis 2045', stufe: 'Oberstufe', start: '' },
   { id: 'syndrome', titel: 'Syndrome des Globalen Wandels', stufe: 'Oberstufe', start: '' },
+  { id: 'fundort-prognose', titel: 'Tiktaalik: Ein Fisch geht an Land', stufe: 'Oberstufe', start: '' },
   { id: 'geomethoden-werbung-kompass', pfad: 'geomethoden/werbung-kompass', titel: 'GeoMethoden: Werbung und Raumkompass (Jahrgang Q)', stufe: 'Oberstufe', start: '' },
   { id: 'geomethoden-modellkritik', pfad: 'geomethoden/modellkritik', titel: 'GeoMethoden: Modellkritik: Eis und Wärme (Jahrgang Q)', stufe: 'Oberstufe', start: '' },
 ];
