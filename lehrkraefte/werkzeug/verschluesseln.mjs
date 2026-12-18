@@ -65,6 +65,7 @@ const APPS = [
   { id: 'sensor-werkstatt', titel: 'Die Sensor-Werkstatt', stufe: 'Klasse 7 bis 10', start: '' },
   { id: 'laendlicher_raum', titel: 'Rura Viva', stufe: 'Klasse 7 bis 10', start: '' },
   { id: 'plastikmeer', titel: 'Das Plastikmeer', stufe: 'Klasse 7 bis 10', start: '' },
+  { id: 'winter-gurke', titel: 'Gurken im Winter – woher nehmen?', stufe: 'Klasse 7 bis 10', start: '' },
   { id: 'trassenstreit', titel: 'Trassenstreit im Inntal', stufe: 'Klasse 7 bis 10', start: '' },
   { id: 'zwei-inseln', titel: 'Zwei Inseln, ein Sturm', stufe: 'Klasse 7 bis 10', start: '' },
   { id: 'kettenreaktion-klima', titel: 'Kettenreaktion Klima', stufe: 'Klasse 7 bis 10', start: '' },

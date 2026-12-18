@@ -1,5 +1,5 @@
 // Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-18. Nicht von Hand ändern.
-window.TV_LK={"salz":"KCmlmDGsGiHN1PqadQjfgg==","iter":600000,"id":"4bf00616a3e7","pruef":{"iv":"iNWSXxPfu7JqZQIZ","ct":"lucICsIbaHVfOe2jEFABr6PyKIbATGSxpcUq3rof2tzjWffkTS0="}};
+window.TV_LK={"salz":"UQNTBD0AZPIKtF1ybTE+CA==","iter":600000,"id":"e0998452da77","pruef":{"iv":"0fEQ42pLpy7weT+8","ct":"tT3lojLW/KPbzN6EIhWbgPIWovbfEHWKy0ITPnAR8bVW4JkKfCM="}};
 window.TV_DOKUMENTE=[
  {
   "id": "erdbeben",
