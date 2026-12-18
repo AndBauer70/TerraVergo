@@ -1,5 +1,5 @@
-// Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-17. Nicht von Hand ändern.
-window.TV_LK={"salz":"Utyq/3AcdhzB6PYOCLOojQ==","iter":600000,"id":"5321aee1e9cc","pruef":{"iv":"0ia/HNKZI9KyOnKU","ct":"B4oARRCkEDZDSH48c/t8qJRIvtgYZ1fFgj8avl6Vpv14hHjEBd8="}};
+// Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-18. Nicht von Hand ändern.
+window.TV_LK={"salz":"KCmlmDGsGiHN1PqadQjfgg==","iter":600000,"id":"4bf00616a3e7","pruef":{"iv":"iNWSXxPfu7JqZQIZ","ct":"lucICsIbaHVfOe2jEFABr6PyKIbATGSxpcUq3rof2tzjWffkTS0="}};
 window.TV_DOKUMENTE=[
  {
   "id": "erdbeben",
@@ -115,19 +115,6 @@ window.TV_DOKUMENTE=[
   ]
  },
  {
-  "id": "sachtext-auswerten",
-  "titel": "GeoMethode Sachtexte auswerten",
-  "stufe": "Klasse 5 und 6",
-  "start": "../sachtext-auswerten/",
-  "dokumente": [],
-  "offen": [
-   {
-    "art": "Spickzettel für Schülerinnen und Schüler (Word)",
-    "href": "../sachtext-auswerten/Spickzettel_Sachtexte_auswerten.docx"
-   }
-  ]
- },
- {
   "id": "murenalarm",
   "titel": "Murenalarm in Bergried",
   "stufe": "Klasse 5 und 6",
@@ -172,6 +159,19 @@ window.TV_DOKUMENTE=[
    }
   ],
   "offen": []
+ },
+ {
+  "id": "sachtext-auswerten",
+  "titel": "GeoMethode Sachtexte auswerten",
+  "stufe": "Klasse 5 und 6",
+  "start": "../sachtext-auswerten/",
+  "dokumente": [],
+  "offen": [
+   {
+    "art": "Spickzettel für Schülerinnen und Schüler (Word)",
+    "href": "../sachtext-auswerten/Spickzettel_Sachtexte_auswerten.docx"
+   }
+  ]
  },
  {
   "id": "geomethode-brocken",
@@ -466,6 +466,29 @@ window.TV_DOKUMENTE=[
   "offen": []
  },
  {
+  "id": "sensor-werkstatt",
+  "titel": "Die Sensor-Werkstatt",
+  "stufe": "Klasse 7 bis 10",
+  "start": "../sensor-werkstatt/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft Die Sensor-Werkstatt",
+    "href": "sensor-werkstatt/begleitheft.html",
+    "typ": "html",
+    "kb": 137
+   },
+   {
+    "art": "Wissensbasis",
+    "titel": "Wissensbasis Die Sensor-Werkstatt",
+    "href": "sensor-werkstatt/wissensbasis.html",
+    "typ": "html",
+    "kb": 127
+   }
+  ],
+  "offen": []
+ },
+ {
   "id": "laendlicher_raum",
   "titel": "Rura Viva",
   "stufe": "Klasse 7 bis 10",
@@ -492,29 +515,6 @@ window.TV_DOKUMENTE=[
     "href": "../laendlicher_raum/materialien.html"
    }
   ]
- },
- {
-  "id": "sensor-werkstatt",
-  "titel": "Die Sensor-Werkstatt",
-  "stufe": "Klasse 7 bis 10",
-  "start": "../sensor-werkstatt/",
-  "dokumente": [
-   {
-    "art": "Begleitheft",
-    "titel": "Begleitheft Die Sensor-Werkstatt",
-    "href": "sensor-werkstatt/begleitheft.html",
-    "typ": "html",
-    "kb": 137
-   },
-   {
-    "art": "Wissensbasis",
-    "titel": "Wissensbasis Die Sensor-Werkstatt",
-    "href": "sensor-werkstatt/wissensbasis.html",
-    "typ": "html",
-    "kb": 127
-   }
-  ],
-  "offen": []
  },
  {
   "id": "plastikmeer",
@@ -624,6 +624,22 @@ window.TV_DOKUMENTE=[
     "art": "Begleitheft",
     "titel": "Begleitheft · Volle Netze",
     "href": "volle-netze/begleitheft.html",
+    "typ": "html",
+    "kb": 135
+   }
+  ],
+  "offen": []
+ },
+ {
+  "id": "waldrevier",
+  "titel": "Waldrevier im Stress",
+  "stufe": "Klasse 7 bis 10",
+  "start": "../waldrevier/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft · Waldrevier im Stress",
+    "href": "waldrevier/begleitheft.html",
     "typ": "html",
     "kb": 135
    }

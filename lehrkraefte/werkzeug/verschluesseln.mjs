@@ -38,16 +38,16 @@ const ITER = 600000;
 const MARKE_STUB = 'tv-lehrkraefte-weiterleitung';
 const MARKE_HUELLE = 'tv-lehrkraefte-verschluesselt';
 
-// Reihenfolge und Namen wie auf der Startseite
+// Reihenfolge und Namen wie auf der Startseite (je Stufe zuerst die Anwendungen, dann die GeoMethoden)
 const APPS = [
   { id: 'erdbeben', titel: 'Erdbeben-Globus', stufe: 'Klasse 5 und 6', start: '' },
   { id: 'klimazonen', titel: 'Klimazonen der Erde', stufe: 'Klasse 5 und 6', start: '' },
   { id: 'kompass-raetsel', titel: 'Das Kompass-Rätsel', stufe: 'Klasse 5 und 6', start: '' },
   { id: 'expedition-sogapalag', titel: 'Expedition Sogapalag', stufe: 'Klasse 5 und 6', start: '' },
   { id: 'orientierung-breitenkreise', titel: 'Die Breitenkreise', stufe: 'Klasse 5 und 6', start: '' },
-  { id: 'sachtext-auswerten', titel: 'GeoMethode Sachtexte auswerten', stufe: 'Klasse 5 und 6', start: '' },
   { id: 'murenalarm', titel: 'Murenalarm in Bergried', stufe: 'Klasse 5 und 6', start: '' },
   { id: 'stadtlabor', titel: 'Stadtlabor 2040', stufe: 'Klasse 5 und 6', start: '' },
+  { id: 'sachtext-auswerten', titel: 'GeoMethode Sachtexte auswerten', stufe: 'Klasse 5 und 6', start: '' },
   { id: 'geomethode-brocken', pfad: 'GeoMethode/brocken-expedition', titel: 'GeoMethode Kartenkompetenz: Die Brocken-Expedition (Jahrgang 5)', stufe: 'Klasse 5 und 6', start: '' },
   { id: 'geomethode-graphen', pfad: 'GeoMethode/graphen-lesen', titel: 'GeoMethode Graphen lesen und beschreiben (Jahrgang 5 bis 7)', stufe: 'Klasse 5 und 6', start: '' },
   { id: 'geomethode-verortung', pfad: 'GeoMethode/wo-liegt-das', titel: 'GeoMethode Verortung: Wo liegt das? (Jahrgang 5 und 6)', stufe: 'Klasse 5 und 6', start: '' },
@@ -62,8 +62,8 @@ const APPS = [
   { id: 'mangroven', titel: 'Mangroven – sensible Ökosysteme', stufe: 'Klasse 7 bis 10', start: '' },
   { id: 'fakt-oder-meinung', titel: 'Fakt oder Meinung?', stufe: 'Klasse 7 bis 10', start: '' },
   { id: 'DeepDive1', titel: 'DeepDive1', stufe: 'Klasse 7 bis 10', start: '' },
-  { id: 'laendlicher_raum', titel: 'Rura Viva', stufe: 'Klasse 7 bis 10', start: '' },
   { id: 'sensor-werkstatt', titel: 'Die Sensor-Werkstatt', stufe: 'Klasse 7 bis 10', start: '' },
+  { id: 'laendlicher_raum', titel: 'Rura Viva', stufe: 'Klasse 7 bis 10', start: '' },
   { id: 'plastikmeer', titel: 'Das Plastikmeer', stufe: 'Klasse 7 bis 10', start: '' },
   { id: 'trassenstreit', titel: 'Trassenstreit im Inntal', stufe: 'Klasse 7 bis 10', start: '' },
   { id: 'zwei-inseln', titel: 'Zwei Inseln, ein Sturm', stufe: 'Klasse 7 bis 10', start: '' },
