@@ -412,29 +412,43 @@ label>.hint{display:block;margin:.15rem 0 .35rem;font-weight:400}
 .usd .off{color:#B9B3A6}
 #budTxt .num{font-size:.8em;margin-left:.4em;color:var(--ink-soft,#4A5266);font-weight:600}
 
-/* Zeitleiste zum Anordnen */
-.tlpool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;border:2.5px dashed var(--ink);border-radius:12px;padding:8px;background:#fff;margin-bottom:10px;align-items:stretch}
-.tlcard{border:2.5px solid var(--ink);border-radius:10px;background:var(--narr);padding:6px 10px;font:600 .8rem/1.3 var(--f-body);text-align:left;cursor:pointer;box-shadow:2px 2px 0 var(--ink);max-width:270px;color:var(--ink)}
-.tlcard.target{background:#FFE9A8}
-.tlcard.sel{outline:4px solid var(--men);outline-offset:1px}
-.tlcard.ok{background:var(--good-t)}.tlcard.no{background:var(--bad-t)}
-.tlaxis{display:flex;justify-content:space-between;font-size:.74rem;font-weight:800;color:var(--muted);margin:0 2px 4px}
-.tlgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:2.5px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}
-.tlslot{border-left:2.5px solid var(--ink);display:flex;flex-direction:column;min-height:190px;min-width:0}
-.tlslot:first-child{border-left:0}
-.tlhead{border:0;border-bottom:2.5px solid var(--ink);padding:8px 6px;text-align:center;cursor:pointer;font:inherit;color:var(--ink);min-height:48px}
-.tlhead b{display:block;font-size:.84rem;line-height:1.15}
-.tlhead small{display:block;font-size:.68rem;font-weight:600;margin-top:2px}
-.tlhead:focus-visible{outline:4px solid var(--men);outline-offset:-4px}
-.tlbody{padding:6px;display:flex;flex-direction:column;gap:6px;flex:1;cursor:pointer}
-.tlbody .tlcard{max-width:none;font-size:.76rem}
-.tlslot.kw{border-left:6px solid #E0393B}
-.kwtag{font-style:normal;font-size:.68rem;font-weight:800;color:#B3261E;padding:4px 6px}
-.tlslot.win{background:#FFF8DC;box-shadow:inset 0 0 0 4px var(--action)}
-.wintag{font-style:normal;font-size:.72rem;font-weight:800;padding:4px 6px;color:var(--ink)}
-@media (max-width:820px){.tlgrid{grid-template-columns:minmax(0,1fr)}.tlslot{border-left:0;border-top:2.5px solid var(--ink);min-height:0}.tlslot:first-child{border-top:0}.tlslot.kw{border-left:6px solid #E0393B}.tlaxis{display:none}.tlbody{min-height:44px}}
 .grid2>*{min-width:0}
 .chip.open{white-space:normal;line-height:1.3;padding:2px 10px}
+
+/* Zeitachse mit Fossilreihe */
+.zcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.zcard{border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:8px 10px;display:grid;gap:5px;align-content:start;font-size:.8rem;line-height:1.3}
+.zcard header{display:flex;gap:6px;align-items:center}
+.zcard header b{font-size:.88rem}
+.zb{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);background:#7FC4EE;font-weight:800;font-size:.75rem;flex:none}
+.zcard.q{border-style:dashed;background:#FFF8DC}.zcard.q .zb{background:#F2C94C}
+.zcard p{margin:0}
+.zpic{display:flex;gap:6px;align-items:center}.zpic svg{height:auto;max-width:100%}
+.zwrap{overflow-x:auto}
+.zachse{width:100%;min-width:640px;height:auto;display:block;border:2.5px solid var(--ink);border-radius:12px;background:#fff}
+.zone{cursor:pointer}.zone rect{fill:#fff;stroke:#1B1B2F;stroke-width:2}
+.zone:hover rect{fill:#FFF3C4}
+.zone:focus{outline:none}.zone:focus-visible rect{stroke-width:4;stroke:var(--men)}
+.zone.sel rect{fill:#FFE9A8}.zone.ok rect{fill:var(--good-t)}.zone.no rect{fill:var(--bad-t)}
+@media (max-width:820px){.zcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ovmap{border:2.5px solid var(--ink);border-radius:12px;overflow:hidden;background:#BFE3F5;line-height:0}
+.ovmap svg{width:100%;height:auto;display:block}
+.ovmap .ovu{cursor:pointer;outline:none}
+.ovmap .ovu:hover{filter:brightness(1.07);stroke-width:1.6}
+.ovmap .ovu:focus-visible{stroke:var(--men);stroke-width:3}
+.ovmap .ovu.sel{stroke:var(--men);stroke-width:3.2}
+.ovmap .ovu.ok{stroke:#1E7A3A;stroke-width:3.2}
+.ovmap .ovu.no{stroke:#B3261E;stroke-width:3.2}
+.ovmap text{font-family:var(--f-body);pointer-events:none}
+.ovmap .gl{font-size:11px;font-weight:700;fill:#4A5266;paint-order:stroke;stroke:#BFE3F5;stroke-width:3px}
+.ovmap .gl.b{fill:#1B1B2F}
+.ovmap .isl{font-size:13px;font-weight:800;fill:#1B1B2F;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.ovmap .pl{font-size:12px;font-weight:800;fill:#1B1B2F;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.ovleg{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.8rem;line-height:1.3}
+.ovleg li{display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:start}
+.ovleg i{display:block;width:18px;height:18px;border:2px solid var(--ink);border-radius:4px;margin-top:2px}
+.hero{grid-template-areas:"owl title" "owl text"}
+@media (max-width:640px){.hero{grid-template-areas:"owl title" "text text"}}
 
 </style>
 </head>
@@ -496,12 +510,9 @@ label>.hint{display:block;margin:.15rem 0 .35rem;font-weight:400}
     <div class="htext">
       <div class="bubble" id="tip" aria-live="polite"></div>
     </div>
-    <div class="hbtns">
-      <a class="btn" href="#ergebnis">Bericht</a>
-    </div>
     <div class="tv-el-row" id="earthlab" hidden><a class="tv-el" href="../index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#7FC4EE"/><path d="M4 6c2-1 4 0 4 2s-2 2-1 4-2 3-3 1-1-6 0-7zM12 4c2 0 3 1 3 2s-2 1-1 3 0 3-1 2-2-3-2-4 0-3 1-3z" fill="#4FB24C" stroke="#1B1B2F" stroke-width=".8"/><circle cx="10" cy="10" r="8" fill="none" stroke="#1B1B2F" stroke-width="1.6"/></svg>Earth-Lab</a></div>
   </header>
-  <nav class="box chap" aria-label="Phasen" id="navList"><a href="#start" data-view="start"><span class="n">1</span>Suchfenster · 15′</a><a href="#karte" data-view="karte"><span class="n">2</span>Karte lesen · 15′</a><a href="#filter" data-view="filter"><span class="n">3</span>Filter · 15′</a><a href="#feld" data-view="feld"><span class="n">4</span>Feldsaison · 20′</a><a href="#rueckblick" data-view="rueckblick"><span class="n">5</span>Rückblick · 15′</a><a href="#ergebnis" data-view="ergebnis"><span class="n">✓</span>Bericht · 3′</a></nav>
+  <nav class="box chap" aria-label="Phasen" id="navList"><a href="#start" data-view="start"><span class="n">1</span>Übergangsform · 15′</a><a href="#karte" data-view="karte"><span class="n">2</span>Karte lesen · 20′</a><a href="#filter" data-view="filter"><span class="n">3</span>Filter · 15′</a><a href="#feld" data-view="feld"><span class="n">4</span>Feldsaison · 20′</a><a href="#rueckblick" data-view="rueckblick"><span class="n">5</span>Rückblick · 15′</a><a href="#ergebnis" data-view="ergebnis"><span class="n">✓</span>Bericht · 3′</a></nav>
 <main>
 
 <!-- 1 SUCHFENSTER -->
@@ -509,14 +520,13 @@ label>.hint{display:block;margin:.15rem 0 .35rem;font-weight:400}
   <div class="grid2">
     <div class="card" style="display:grid;gap:10px">
       <h2>Euer Auftrag <span class="chip min">Doppelstunde</span></h2>
-      <p>Ihr seid das <b>Grabungsteam im Sommer 2000</b>. Gesucht ist ein Fossil aus der Zeit, in der Wirbeltiere an Land gingen: ein Fleischflosser mit Hals und beweglicher Brustflosse, eine <b>Zwischenform</b> zwischen Fisch und Landwirbeltier (Tetrapode). Ihr kennt dieses Tier noch nicht: Es wird erst später als <b><i>Tiktaalik roseae</i></b> beschrieben (Name aus dem Inuktitut, vorgeschlagen vom Nunavut Council of Elders). Ein Jahr zuvor habt ihr auf Melville Island gesucht und nichts gefunden: Das Gestein dort war im Meer entstanden. Jetzt plant ihr die Suche auf der <b>südwestlichen Ellesmere-Insel</b> (Nunavut, Kanada). Das Geld reicht nur für <b>wenige Feldsaisons</b>. Wo grabt ihr?</p>
       <p class="lead"><b>Leitfrage:</b> Wo im Gestein lässt sich ein Fossil aus einer bestimmten Zeit finden, und wie sicher kann man sich sein?</p>
       <div class="row"><span class="chip open">Schwerpunkt Inhalt: Erdgeschichte und Gesteinsalter</span><span class="chip open">Schwerpunkt Methode: Prognose mit Geodaten</span></div>
     </div>
     <div class="card" style="display:grid;gap:8px;align-content:start">
       <h3>So arbeitet ihr</h3>
       <ol class="start-steps" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
-        <li><span class="n">1</span><a href="#start">Suchfenster</a><span class="small">Welche Zeit durchsucht ihr?</span></li>
+        <li><span class="n">1</span><a href="#start">Übergangsform</a><span class="small">Wann lebte sie?</span></li>
         <li><span class="n">2</span><a href="#karte">Karte lesen</a><span class="small">Gesteine, Alter, Milieu</span></li>
         <li><span class="n">3</span><a href="#filter">Filter</a><span class="small">Suchraum eingrenzen</span></li>
         <li><span class="n">4</span><a href="#feld">Feldsaison</a><span class="small">Graben mit Budget</span></li>
@@ -525,17 +535,17 @@ label>.hint{display:block;margin:.15rem 0 .35rem;font-weight:400}
       <p class="small">Ihr plant wie das echte Team. In Phase 5 seht ihr, wo es wirklich gefunden hat. Die Küste der Karte ist echt, die Gesteinsgürtel sind schematisch.</p>
     </div>
   </div>
-  <h2><span class="cn">1</span>Suchfenster: Welche Zeit durchsucht ihr? <span class="chip min">ca. 15 Min</span></h2>
+  <h2><span class="cn">1</span>Die Übergangsform suchen: Wann lebte sie? <span class="chip min">ca. 15 Min</span></h2>
   <p class="lead">Ein Fossil ist so alt wie das <b>Gestein</b>, in dem es liegt. Wer ein Fossil aus einer bestimmten Zeit sucht, braucht deshalb Gesteine der richtigen <b>Stufe</b> der Erdgeschichte. Das Devon (rund 419 bis 359 Mio. Jahre vor heute) heißt auch „Zeitalter der Fische“.</p>
   <div class="task" id="task-start"></div>
-  <h3 class="sub2">Aufgabe 1: Zeitleiste deuten</h3>
-  <p class="hint">Tippt eine Karte an und dann auf die Stufe, in die sie gehört. Die Karte „Das gesuchte Tier“ legt ihr dorthin, wo ein Tier mit diesen Merkmalen gelebt haben muss, wenn ihr die anderen Funde als Hinweise nutzt.</p>
-  <div class="tl" id="timeline"></div>
-  <div class="row"><button class="btn primary small" type="button" id="tlCheck">Zeitleiste prüfen</button></div>
+  <h3 class="sub2">Aufgabe 1: Die Übergangsform auf der Zeitachse einordnen</h3>
+  <p class="hint">Drei Fossilien sind bekannt: zwei Fische mit Flossenknochen und ein Landwirbeltier mit Fingern. Das gesuchte Tier steht dazwischen, sein Alter kennt ihr nicht. Tippt auf den Zeitabschnitt, in dem es gelebt haben muss, und prüft eure Wahl.</p>
+  <div class="zeit" id="timeline"></div>
+  <div class="row"><button class="btn primary small" type="button" id="tlCheck">Einordnung prüfen</button></div>
   <div class="verdict" id="tlVerdict" aria-live="polite"></div>
-  <label>Eure Deutung<span class="hint">In welchem Zeitraum muss das gesuchte Tier gelebt haben, und woraus folgt das?</span><textarea data-bind="zeit" placeholder="Das Tier muss im … gelebt haben, weil … vor ihm … und nach ihm …"></textarea></label>
+  <label>Eure Deutung<span class="hint">In welchem Zeitraum muss das gesuchte Tier gelebt haben, und woraus folgt das? Nutzt die Merkmale der Fossilien.</span><textarea data-bind="zeit" placeholder="Das Tier muss vor … bis … Mio. Jahren gelebt haben, weil es Merkmale von … und von … hat …"></textarea></label>
   <h3 class="sub2">Aufgabe 2: Suchfenster festlegen</h3>
-  <p class="hint">Ein Fossil ist so alt wie sein Gestein. Aus welchem Zeitraum müssen die Gesteine sein, die ihr durchsucht? Tippt die Stufe(n) an. Das Fenster bestimmt in Phase 3, welche Gesteine in Frage kommen.</p>
+  <p class="hint">Ein Fossil ist so alt wie sein Gestein. Euer Zeitraum aus Aufgabe 1 gilt für das Fossil, jetzt geht es um das Gestein. Welche Stufen der Erdgeschichte decken ihn ab? Tippt die Stufe(n) an. Das Fenster bestimmt in Phase 3, welche Gesteine in Frage kommen.</p>
   <div class="stagechips" id="winChips" role="group" aria-label="Stufen des Suchfensters"></div>
   <div class="row"><button class="btn primary small" type="button" id="winCheck">Suchfenster prüfen</button></div>
   <div class="verdict" id="winVerdict" aria-live="polite"></div>
@@ -550,9 +560,26 @@ label>.hint{display:block;margin:.15rem 0 .35rem;font-weight:400}
 
 <!-- 2 KARTE LESEN -->
 <section class="box view" id="v-karte" hidden>
-  <h2><span class="cn">2</span>Karte lesen: Gesteine, Alter und Milieu <span class="chip min">ca. 15 Min</span></h2>
-  <p class="lead">Die Karte zeigt ein Gebiet von 96 km × 64 km auf der <b>südwestlichen Ellesmere-Insel</b> am Bird Fiord. Jedes Feld ist 8 km × 8 km groß, also 64 km². Die Farbe zeigt, welches Gestein unter dem Boden liegt. Schaltet die Ebenen um und tippt auf Felder.</p>
+  <h2><span class="cn">2</span>Karte lesen: vom Archipel zur Fundregion <span class="chip min">ca. 20 Min</span></h2>
+  <p class="lead">Zuerst die große Karte, dann der Ausschnitt: Ihr sucht erst den passenden <b>Gesteinsgürtel</b> im Kanadischen Arktischen Archipel und lest danach die Detailkarte der Fundregion.</p>
   <div class="task" id="task-karte"></div>
+  <h3 class="sub2">Aufgabe 1: Der Archipel im Überblick</h3>
+  <p class="lead">Die Karte zeigt den mittleren Teil des Archipels von <b>Melville Island</b> im Westen bis zur <b>Ellesmere-Insel</b> im Osten. Jeder Gürtel hat ein anderes Alter und ein anderes Ablagerungsmilieu. Wählt den Gürtel, der zu eurem Suchfenster aus Phase 1 passt.</p>
+  <div class="mapwrap">
+    <div style="display:grid;gap:8px">
+      <div class="ovmap" id="mapOv"></div>
+      <p class="small">Küstenlinie: Natural Earth (gemeinfrei). <b>Die Gesteinsgürtel sind frei gezeichnet, schematisch nach Literatur, und nicht kartiergenau.</b> Echte Karten der Geological Survey of Canada zeigen viel mehr Einheiten und Störungen. Die gestrichelte Fläche ist der Ausschnitt der Detailkarte (ungefähre Lage).</p>
+    </div>
+    <div style="display:grid;gap:10px;align-content:start">
+      <div class="cellinfo" id="infoOv" aria-live="polite"></div>
+      <div class="card" style="display:grid;gap:6px"><h3>Legende</h3><ul class="ovleg" id="legOv"></ul></div>
+      <div class="row"><button class="btn" type="button" id="ovCheck">Gürtel prüfen</button></div>
+      <div class="verdict" id="ovVerdict" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+  <label>Eure Begründung<span class="hint">Welcher Gürtel passt zu eurem Suchfenster, und warum passen die anderen nicht? Nennt Alter und Milieu. Was fehlt euch noch, um im Gürtel einen Ort zu wählen?</span><textarea data-bind="ovbegr" placeholder="Wir suchen im Gürtel …, weil das Gestein … Die anderen Gürtel scheiden aus, denn …"></textarea></label>
+  <h3 class="sub2">Aufgabe 2: Die Fundregion im Detail</h3>
+  <p class="lead">Die Detailkarte zeigt ein Gebiet von 96 km × 64 km auf der <b>südwestlichen Ellesmere-Insel</b> am Bird Fiord. Jedes Feld ist 8 km × 8 km groß, also 64 km². Die Farbe zeigt, welches Gestein unter dem Boden liegt. Schaltet die Ebenen um und tippt auf Felder.</p>
   <div class="mapwrap">
     <div style="display:grid;gap:8px">
       <div class="layers" id="layersK" role="group" aria-label="Ebenen"></div>
@@ -1064,14 +1091,14 @@ const usd = (n, tot) => '<span class="usd" aria-hidden="true">' + '$'.repeat(n) 
 const rank = {o:0, s:1, b:2};
 
 /* ===================== Zustand ===================== */
-const fresh = () => ({txt:{}, tl:{}, tlChecked:false, win:[], winChecked:false, op:{v:50, n:50}, moved:{v:false, n:false}, sA:{}, sM:{}, auf:'s', acc:'g', sel:null, seasons:[], grenzen:{}, layK:'unit', layD:'unit', selK:null});
+const fresh = () => ({txt:{}, tl:{}, tlChecked:false, win:[], winChecked:false, op:{v:50, n:50}, moved:{v:false, n:false}, sA:{}, sM:{}, auf:'s', acc:'g', sel:null, seasons:[], grenzen:{}, layK:'unit', layD:'unit', selK:null, ovSel:null, ovChecked:false});
 const S = TV.store('fundort-prognose-v1', fresh);
 const save = () => S.save();
 
 /* ===================== Texte ===================== */
 const LEIT = 'Wo im Gestein lässt sich ein Fossil aus einer bestimmten Zeit finden, und wie sicher kann man sich sein?';
 const TIPS = {
-  start: 'Erst die Zeit, dann der Ort: Ein Fossil ist so alt wie sein Gestein. Die Zeitleiste verrät, wann das Tier gelebt haben muss.',
+  start: 'Ihr seid das Grabungsteam im Sommer 2000. Gesucht ist ein Fossil aus der Zeit, in der Wirbeltiere an Land gingen: ein Fleischflosser mit Hals und beweglicher Brustflosse, eine Zwischenform zwischen Fisch und Landwirbeltier (Tetrapode). Ihr kennt dieses Tier noch nicht: Es wird erst später als Tiktaalik roseae beschrieben (Name aus dem Inuktitut, vorgeschlagen vom Nunavut Council of Elders). Ein Jahr zuvor habt ihr auf Melville Island gesucht und nichts gefunden: Das Gestein dort war im Meer entstanden. Jetzt plant ihr die Suche auf der südwestlichen Ellesmere-Insel (Nunavut, Kanada). Das Geld reicht nur für wenige Feldsaisons. Wo grabt ihr?',
   karte: 'Schaltet die Ebenen um. Unten liegt das Älteste, oben das Jüngste: So findet man das Alter über die Schichtfolge.',
   filter: 'Jeder Filter macht den Suchraum kleiner. Zu strenge Filter schließen aber auch Treffer aus.',
   feld: 'Eine Prognose ist eine Wahrscheinlichkeit. Fragt euch vor jeder Saison, was schiefgehen kann.',
@@ -1080,11 +1107,12 @@ const TIPS = {
 };
 const TASKS = {
   start: [
-    {t:'**Ordnet** die Merkmale und Funde in der Zeitleiste an und **deutet**, in welchem Zeitraum das gesuchte Tier gelebt haben muss.', afb:2},
+    {t:'**Ordnet** das gesuchte Tier auf der Zeitachse zwischen den bekannten Fossilien ein und **deutet**, wann es gelebt haben muss.', afb:2},
     {t:'**Bestimmt** daraus das Gesteinsalter für die Suche (Suchfenster).', afb:2},
     {t:'**Formuliert** eine Vermutung, was ein Gestein für eine Grabung haben muss.', afb:2}
   ],
   karte: [
+    {t:'**Bestimmt** auf der Übersichtskarte den Gesteinsgürtel, der zu eurem Suchfenster passt, und **begründet** die Wahl mit Alter und Milieu.', afb:2},
     {t:'**Beschreibt** die Lage der Einheit F so, dass andere sie ohne Karte finden.', afb:1},
     {t:'**Begründet** mit der Schichtfolge, warum Einheit F ins Frasnium gehört und B, H und D nicht.', afb:2}
   ],
@@ -1109,13 +1137,14 @@ const SOURCES = [
   'Niedźwiedzki, G., Szrek, P., Narkiewicz, K., Narkiewicz, M. & Ahlberg, P. E. (2010). Tetrapod trackways from the early Middle Devonian period of Poland. Nature, 463, 43–48. https://doi.org/10.1038/nature08623',
   'Embry, A. & Klovan, J. E. (1976). The Middle–Upper Devonian clastic wedge of the Franklinian Geosyncline. Bulletin of Canadian Petroleum Geology, 24, 485–639 (nach Stewart u. a. 2022).',
   'Harvard Gazette (16.4.2009). Chance favored expedition leader in „missing link“ discovery. https://news.harvard.edu/gazette/story/2009/04/chance-favored-expedition-leader-in-missing-link-discovery/',
-  'Nautilus (9.2.2016). It’s a Fishapod! https://nautil.us/its-a-fishapod-235800 (Sekundärquelle für die Zeitleiste der Suche).',
+  'Nautilus (9.2.2016). It’s a Fishapod! https://nautil.us/its-a-fishapod-235800 (Sekundärquelle für die Zeitleiste der Suche und die Alter von Eusthenopteron, Panderichthys und Acanthostega, gerundet).',
   'The Canadian Encyclopedia. Tiktaalik (Stufengrenzen Givetium, Frasnium, Famennium). https://thecanadianencyclopedia.ca/en/article/tiktaalik',
   'GSA Annual Meeting 2007, Paper 8: Stratigraphic context of Tiktaalik roseae (Late Devonian). https://gsa.confex.com/gsa/2007AM/webprogram/Paper127321.html',
   'Smart, M. S. u. a. (2023). The expansion of land plants during the Late Devonian contributed to the marine mass extinction. Communications Earth & Environment. https://doi.org/10.1038/s43247-023-01087-8',
   'Morris, J. L. u. a. (2015). The timing of the Devonian plant hypothesis: palaeosols and forests. Palaeontology, 58, 787–801.',
   'Shubin, N. (2008). Your Inner Fish. Pantheon Books (deutsch: Der Fisch in uns).',
   'Geological Survey of Canada: Lexicon of Canadian Geological Names (WEBLEX): Fram Formation, Hell Gate Formation, Nordstrand Point Formation, Okse Bay Group, Bird Fiord Formation, Blue Fiord Formation. https://weblex.canada.ca/',
+  'Übersichtskarte: Gesteinsgürtel frei gezeichnet (schematisch, nicht kartiergenau) nach der Verbreitung der mittel- bis oberdevonischen Sedimentfolge (Embry & Klovan 1976: rund 200 000 km², bis 5000 m mächtig; Okse Bay Group: bis etwa 3000 m, WEBLEX) und dem Bau des Archipels (Parry-Islands-Faltengürtel, Sverdrup-Becken; Geological Survey of Canada, Bulletin 450 und Canadian Geoscience Map 33).',
   'Natural Earth (gemeinfrei): Land 1:10 m, bezogen über das npm-Paket world-atlas 2.0.2. https://www.naturalearthdata.com/ (Küstenlinie der Karte; Gesteinsgürtel, Aufschluss und Zugang sind Annahmen).',
   'CBC News (2006): Fish fossils found in Nunavut bridge evolution gap. https://www.cbc.ca/news/science/fish-fossils-found-in-nunavut-bridge-evolution-gap-1.598624',
   'Macmillan Learning: Biology 2e, Kapitel 16.3 (Suche nach Tiktaalik). https://digfir-published.macmillanusa.com/sabiology2e/sabiology2e_ch16_3.html',
@@ -1131,44 +1160,65 @@ function renderTasks(){
 }
 
 /* ===================== 1 Suchfenster ===================== */
-const TLC = [
-  {id:'m1', s:'Elpistostegiden', t:'Elpistostegiden (Panderichthys, Elpistostege): fischartig, aber mit einem Kopf wie bei Landwirbeltieren', ok:['giv', 'fra'], why:'Elpistostegiden leben vom späten Givetium bis zum frühen Frasnium (The Canadian Encyclopedia).'},
-  {id:'m2', s:'Älteste Tetrapoden-Skelette', t:'Die ältesten bekannten Skelette von Landwirbeltieren (Tetrapoden), z. B. aus Ostgrönland: Gliedmaßen statt Flossen', ok:['fam'], why:'Die ältesten Skelette archaischer Tetrapoden stammen aus dem Famennium.'},
-  {id:'m3', s:'Erste Wälder', t:'Die ersten Wälder mit Archaeopteris-Bäumen (vor etwa 385 Mio. Jahren)', ok:['giv'], why:'385 Mio. Jahre liegen zwischen 387,7 und 382,7 Mio. Jahren, also im Givetium.'},
-  {id:'tk', s:'Tiktaalik', target:true, t:'Das gesuchte Tier: Hals und kräftige Brustflosse wie bei Landwirbeltieren, aber Kiefer, Flossen und Schuppen wie bei Fischen', ok:['fra'], why:'Eine Zwischenform muss nach den fischartigen Vorläufern (Elpistostegiden) und vor den ersten Landwirbeltier-Skeletten leben, also im Frasnium. Das ist die Deutung nach dem Wissen von 2000. Spätere Funde wie die Trittsiegel von Zachełmie (Polen, rund 395 Mio. Jahre) zeigen, dass diese Logik ein Arbeitsmodell ist.'}
+/* ===================== Phase 1: Zeitachse mit Fossilreihe ===================== */
+const ZX = ma => 70 + (395 - ma) * 20;
+const ZONES = [
+  {id:'z1', a:395, b:385, t:'älter als 385', why:'Ein Tier mit Hals und beweglicher Brustflosse zeigt mehr Landmerkmale als Eusthenopteron und Panderichthys. Verlief die Entwicklung schrittweise, lebte es später als sie, nicht früher.'},
+  {id:'z2', a:385, b:380, t:'385 bis 380', why:'Das gesuchte Tier hat mehr Landmerkmale als Eusthenopteron und Panderichthys. Verlief die Entwicklung schrittweise, lebte es später als beide, nicht zur selben Zeit.'},
+  {id:'z3', a:380, b:365, t:'380 bis 365', ok:true},
+  {id:'z4', a:365, b:357, t:'jünger als 365', why:'Nach Acanthostega wäre es kein Übergang mehr: Acanthostega hat schon Gliedmaßen mit Fingern.'}
 ];
-let tlSel = null;
-function timeline(){
-  const T = S.st.tl = S.st.tl || {}, chk = !!S.st.tlChecked;
-  const allOk = chk && TLC.every(x => T[x.id] && x.ok.includes(T[x.id]));
-  const act = document.activeElement, keep = act && $('#timeline').contains(act) ? (act.dataset.c ? '[data-c="' + act.dataset.c + '"]' : act.dataset.s ? '.tlhead[data-s="' + act.dataset.s + '"]' : '') : '';
-  const card = x => { const p = T[x.id]; const st = chk && p ? (x.ok.includes(p) ? ' ok' : ' no') : ''; return `<button type="button" class="tlcard${x.target ? ' target' : ''}${tlSel === x.id ? ' sel' : ''}${st}" data-c="${x.id}" aria-pressed="${tlSel === x.id}">${x.target ? '<b>Gesucht: </b>' : ''}${esc(x.t)}</button>`; };
-  const pool = TLC.filter(x => !T[x.id]);
-  let h = `<div class="tlpool" id="tlPool" aria-label="Karten, die noch nicht gelegt sind">${pool.length ? pool.map(card).join('') : '<span class="small">Alle Karten liegen auf der Zeitleiste. Tippt eine Karte an und dann auf eine Stufe, um sie zu verschieben. Tippt auf dieses Feld, um sie zurückzulegen.</span>'}</div>`;
-  h += `<div class="tlaxis" aria-hidden="true"><span>← älter</span><span>Millionen Jahre vor heute</span><span>jünger →</span></div>`;
-  h += `<div class="tlgrid" role="group" aria-label="Zeitleiste vom ältesten zum jüngsten Zeitabschnitt">` + STAGES.map(g => `<div class="tlslot${g.id === 'fam' ? ' kw' : ''}${allOk && g.id === 'fra' ? ' win' : ''}"><button type="button" class="tlhead" data-s="${g.id}" style="background:${g.col}"><b>${esc(g.n)}</b><small>${esc(g.ma)}</small></button><div class="tlbody" data-s="${g.id}">${TLC.filter(x => T[x.id] === g.id).map(card).join('')}</div>${g.id === 'fam' ? '<em class="kwtag">Massenaussterben (Kellwasser) an der Grenze zum Frasnium</em>' : ''}${allOk && g.id === 'fra' ? '<em class="wintag">Hier liegen die gesuchten Gesteine</em>' : ''}</div>`).join('') + `</div>`;
-  h += `<p class="small" id="tlMsg" aria-live="polite">${tlSel ? 'Ausgewählt: „' + esc(tlOf(tlSel).s) + '“. Tippt jetzt auf die Stufe, in die die Karte gehört.' : 'Tippt eine Karte an und dann auf die Stufe, in die sie gehört.'}</p>`;
-  $('#timeline').innerHTML = h;
+const bodyE = '<path d="M6 26 Q14 12 40 13 Q75 12 100 22 L100 30 Q75 40 40 39 Q14 40 6 26Z" fill="#CDE6F5"/><path d="M100 22 L124 10 L118 26 L124 42 L100 30Z" fill="#CDE6F5"/><path d="M44 13 L52 3 L62 13Z M70 15 L78 6 L86 16Z M30 36 L26 47 L42 38Z" fill="#CDE6F5"/><circle cx="14" cy="24" r="1.8" fill="#1B1B2F" stroke="none"/>';
+const bodyP = '<path d="M4 27 Q8 20 28 20 Q70 18 104 25 L104 29 Q70 34 28 33 Q8 33 4 27Z" fill="#CDE6F5"/><path d="M104 25 L122 22 L120 27 L122 32 L104 29Z" fill="#CDE6F5"/><path d="M28 32 L24 42 L40 34Z" fill="#CDE6F5"/><circle cx="12" cy="24.5" r="1.6" fill="#1B1B2F" stroke="none"/>';
+const bodyA = '<path d="M6 26 Q14 14 40 15 Q76 14 100 24 L100 30 Q76 38 40 38 Q14 38 6 26Z" fill="#D6EBC8"/><path d="M100 24 L124 20 L124 36 L100 30Z" fill="#D6EBC8"/><path d="M34 36 L28 46 L36 47 L42 38Z M72 36 L68 46 L76 47 L80 37Z" fill="#D6EBC8"/><circle cx="14" cy="23" r="1.8" fill="#1B1B2F" stroke="none"/>';
+const bodyQ = '<path d="M6 26 Q14 14 40 15 Q76 14 100 24 L100 30 Q76 38 40 38 Q14 38 6 26Z" fill="#FFF3C4" stroke-dasharray="4 3"/><text x="52" y="33" text-anchor="middle" font-size="22" font-weight="800" fill="#1B1B2F" stroke="none">?</text>';
+const ico = (inner, vb, w) => `<svg viewBox="${vb}" width="${w}" aria-hidden="true" fill="none" stroke="#1B1B2F" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${inner}</svg>`;
+const bones = '<path d="M6 42 L24 26" stroke-width="5"/><path d="M24 26 L40 16 M24 26 L42 29" stroke-width="3.5"/>';
+const finFish = bones + '<path d="M42 16 L66 7 M42 16 L68 17 M42 29 L68 28 M42 29 L66 39" stroke-width="1.2"/>';
+const finTet = bones + '<circle cx="43" cy="16" r="2.4" fill="#fff"/><circle cx="45" cy="29" r="2.4" fill="#fff"/>' + [6, 11, 16, 21, 26, 31, 36, 41].map(y => `<path d="M47 22 L66 ${y}" stroke-width="1.6"/>`).join('');
+const finQ = bones + '<text x="54" y="30" font-size="22" font-weight="800" fill="#1B1B2F" stroke="none" text-anchor="middle">?</text>';
+function zeitachse(){
+  const T = S.st.tl = S.st.tl || {}, chk = !!S.st.tlChecked, z = T.zone;
+  const card = (b, nm, body, fin, txt, q) => `<article class="zcard${q ? ' q' : ''}"><header><span class="zb">${b}</span><b>${nm}</b></header><div class="zpic">${ico(body, '0 0 130 50', 92)}${ico(fin, '0 0 70 50', 52)}</div><p>${txt}</p></article>`;
+  let h = `<div class="zcards">` +
+    card('E', '<i>Eusthenopteron</i>', bodyE, finFish, '<b>≈ 385 bis 380 Mio. Jahre.</b> Fleischflosser. Flosse mit einem Oberarm- und zwei Unterarmknochen, aber ohne Handgelenk und Finger.') +
+    card('P', '<i>Panderichthys</i>', bodyP, finFish, '<b>≈ 385 bis 380 Mio. Jahre.</b> Flacher Kopf wie bei Landwirbeltieren, Flosse im Aufbau wie bei E: noch ohne Handgelenk und Finger.') +
+    card('?', 'Das gesuchte Tier', bodyQ, finQ, '<b>Alter: ?</b> Hals und bewegliche Brustflosse wie bei Landwirbeltieren, aber Kiefer, Flossen und Schuppen wie bei Fischen.', true) +
+    card('A', '<i>Acanthostega</i>', bodyA, finTet, '<b>≈ 365 Mio. Jahre.</b> Landwirbeltier (Tetrapode): Gliedmaßen mit Handgelenk und acht Fingern.') +
+    `</div>`;
+  let s = `<svg viewBox="0 0 900 196" class="zachse" role="group" aria-label="Zeitachse von 395 bis 357 Millionen Jahren vor heute, links älter. Bekannt sind Eusthenopteron und Panderichthys bei 385 bis 380 und Acanthostega bei 365.">`;
+  [['eif', 395, 387.7], ['giv', 387.7, 382.7], ['fra', 382.7, 372.2], ['fam', 372.2, 358.9], ['tou', 358.9, 357]].forEach(([id, a, b]) => {
+    const g = STG[id], x = ZX(a), w = ZX(b) - ZX(a);
+    s += `<rect x="${x}" y="6" width="${w}" height="30" fill="${g.col}" stroke="#1B1B2F" stroke-width="1.6"/>`;
+    if (w > 60) s += `<text x="${x + w / 2}" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#1B1B2F">${id === 'eif' ? 'Eifelium' : esc(g.n)}</text>`;
+  });
+  s += `<line x1="70" y1="70" x2="838" y2="70" stroke="#1B1B2F" stroke-width="3"/><path d="M838 63 L850 70 L838 77Z" fill="#1B1B2F"/>`;
+  for (let m = 395; m >= 360; m -= 5) s += `<line x1="${ZX(m)}" y1="62" x2="${ZX(m)}" y2="78" stroke="#1B1B2F" stroke-width="2"/><text x="${ZX(m)}" y="98" text-anchor="middle" font-size="12" fill="#4A5266">${m}</text>`;
+  s += `<text x="70" y="114" font-size="11" font-weight="700" fill="#4A5266">← älter</text><text x="450" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#4A5266">Millionen Jahre vor heute</text><text x="838" y="114" text-anchor="end" font-size="11" font-weight="700" fill="#4A5266">jünger →</text>`;
+  if (chk && z === 'z3') s += `<line x1="${ZX(380)}" y1="70" x2="${ZX(365)}" y2="70" stroke="#1E7A3A" stroke-width="7" stroke-linecap="round"/>`;
+  s += `<rect x="${ZX(385)}" y="55" width="${ZX(380) - ZX(385)}" height="30" rx="7" fill="#7FC4EE" stroke="#1B1B2F" stroke-width="2.2"/><text x="${(ZX(385) + ZX(380)) / 2}" y="75" text-anchor="middle" font-size="14" font-weight="800" fill="#1B1B2F">E · P</text>`;
+  s += `<circle cx="${ZX(365)}" cy="70" r="15" fill="#7FC4EE" stroke="#1B1B2F" stroke-width="2.2"/><text x="${ZX(365)}" y="75" text-anchor="middle" font-size="14" font-weight="800" fill="#1B1B2F">A</text>`;
+  s += `<text x="${(ZX(380) + ZX(365)) / 2}" y="60" text-anchor="middle" font-size="22" font-weight="800" fill="#4A5266" letter-spacing="8">? ? ? ?</text>`;
+  ZONES.forEach(zn => {
+    const x = ZX(zn.a), w = ZX(zn.b) - ZX(zn.a), st = chk && z === zn.id ? (zn.ok ? ' ok' : ' no') : (z === zn.id ? ' sel' : '');
+    s += `<g class="zone${st}" data-z="${zn.id}" role="button" tabindex="0" aria-pressed="${z === zn.id}" aria-label="Zeitabschnitt ${esc(zn.t)} Millionen Jahre"><rect x="${x + 2}" y="124" width="${w - 4}" height="66" rx="8"/><text x="${x + w / 2}" y="150" text-anchor="middle" font-size="14" font-weight="800" fill="#1B1B2F">${esc(zn.t)}</text>` + (z === zn.id ? `<text x="${x + w / 2}" y="172" text-anchor="middle" font-size="12" font-weight="800" fill="#1B1B2F">Gesuchtes Tier</text>` : `<text x="${x + w / 2}" y="172" text-anchor="middle" font-size="11" fill="#4A5266">hier ablegen</text>`) + `</g>`;
+  });
+  s += `</svg>`;
+  const act = document.activeElement, keep = act && act.dataset && act.dataset.z && $('#timeline').contains(act) ? '.zone[data-z="' + act.dataset.z + '"]' : '';
+  $('#timeline').innerHTML = h + `<div class="zwrap">${s}</div><p class="small">Alter gerundet nach Nautilus (2016). Stufen nach der Zeitskala. Die Zeichnungen sind vereinfacht und nicht maßstäblich.</p>`;
   if (keep) { const e = $('#timeline').querySelector(keep); if (e) e.focus(); }
 }
-const tlOf = id => TLC.find(x => x.id === id);
-function tlChanged(){ S.st.tlChecked = false; const v = $('#tlVerdict'); v.textContent = ''; v.className = 'verdict'; save(); timeline(); R.updateNav(); }
-$('#timeline').addEventListener('click', e => {
-  const T = S.st.tl = S.st.tl || {};
-  const cd = e.target.closest('.tlcard');
-  if (cd) { tlSel = tlSel === cd.dataset.c ? null : cd.dataset.c; timeline(); return; }
-  const sl = e.target.closest('[data-s]');
-  if (sl && tlSel) { T[tlSel] = sl.dataset.s; tlSel = null; tlChanged(); return; }
-  if (e.target.closest('#tlPool') && tlSel && T[tlSel]) { delete T[tlSel]; tlSel = null; tlChanged(); }
-});
+function zeitChanged(){ S.st.tlChecked = false; const v = $('#tlVerdict'); v.textContent = ''; v.className = 'verdict'; save(); zeitachse(); R.updateNav(); }
+$('#timeline').addEventListener('click', e => { const g = e.target.closest('.zone'); if (g) { S.st.tl.zone = g.dataset.z; zeitChanged(); } });
+$('#timeline').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const g = e.target.closest && e.target.closest('.zone'); if (g) { e.preventDefault(); S.st.tl.zone = g.dataset.z; zeitChanged(); } });
 $('#tlCheck').addEventListener('click', () => {
   const T = S.st.tl || {}, v = $('#tlVerdict');
-  if (!TLC.every(x => T[x.id])) { v.className = 'verdict no'; v.textContent = 'Legt zuerst alle Karten auf die Zeitleiste.'; return; }
+  if (!T.zone) { v.className = 'verdict no'; v.textContent = 'Tippt zuerst auf den Zeitabschnitt, in dem das gesuchte Tier gelebt haben muss.'; return; }
   S.st.tlChecked = true; save();
-  const bad = TLC.filter(x => !x.ok.includes(T[x.id]));
-  if (!bad.length) { v.className = 'verdict ok'; v.textContent = 'Gut gedeutet: Eine Zwischenform lebt nach den fischartigen Elpistostegiden und vor den ersten Landwirbeltier-Skeletten, also im Frasnium (382,7 bis 372,2 Mio. Jahre). Gesteine dieses Alters kommen für die Suche in Frage.'; }
-  else { v.className = 'verdict no'; v.innerHTML = 'Das passt noch nicht:<ul>' + bad.map(x => `<li><b>${esc(x.s)}</b> liegt bei ${esc(STG[T[x.id]].n)}. ${esc(x.why)}</li>`).join('') + '</ul>'; }
-  timeline();
+  const zn = ZONES.find(x => x.id === T.zone);
+  if (zn.ok) { v.className = 'verdict ok'; v.textContent = 'Gut gedeutet: Das gesuchte Tier hat Merkmale von Fischen und von Landwirbeltieren. Es passt in die Lücke zwischen Panderichthys (≈ 385 bis 380 Mio. Jahre) und Acanthostega (≈ 365 Mio. Jahre), also in die Zeit von etwa 380 bis 365 Mio. Jahren. Gesucht sind Gesteine dieses Alters. Das gilt, wenn die Entwicklung schrittweise verlief; spätere Funde wie die Trittsiegel von Zachełmie (Polen, rund 395 Mio. Jahre) zeigen, dass dies ein Arbeitsmodell ist.'; }
+  else { v.className = 'verdict no'; v.textContent = 'Das passt noch nicht: ' + zn.why; }
+  zeitachse();
 });
 function winChips(){
   $('#winChips').innerHTML = STAGES.map(s => `<button type="button" data-id="${s.id}" aria-pressed="${S.st.win.includes(s.id)}">${esc(s.n)}<small>${esc(s.ma)}</small></button>`).join('');
@@ -1183,11 +1233,11 @@ $('#winCheck').addEventListener('click', () => {
   const w = S.st.win, v = $('#winVerdict');
   S.st.winChecked = true; save();
   if (!w.length) { v.className = 'verdict no'; v.textContent = 'Noch keine Stufe gewählt.'; return; }
-  const tk = (S.st.tl || {}).tk, pre = tk && !w.includes(tk) ? `Ihr habt das gesuchte Tier in der Zeitleiste bei ${STG[tk].n} eingeordnet, euer Suchfenster enthält diese Stufe nicht. ` : '';
   const fra = w.includes('fra'), fam = w.includes('fam'), giv = w.includes('giv'), other = w.some(x => x === 'eif' || x === 'tou');
-  if (fra && !fam && !giv && !other) { v.className = 'verdict ok'; v.textContent = pre + 'Gut: Das Frasnium (382,7 bis 372,2 Mio. Jahre) liegt zwischen den Elpistostegiden und den ersten Tetrapoden-Skeletten. Hier ist der Übergang zu erwarten.'; }
-  else if (fra) { v.className = 'verdict ok'; v.textContent = pre + 'Das Frasnium ist dabei. Jede weitere Stufe vergrößert den Suchraum, aber nicht die Chance: Das Givetium ist für den Übergang meist zu früh, das Famennium zu spät (dort gibt es schon Landwirbeltiere), Eifelium und Karbon passen gar nicht.'; }
-  else { v.className = 'verdict no'; v.textContent = pre + 'Das Frasnium fehlt. Prüft noch einmal: Elpistostegiden leben bis ins frühe Frasnium, die ersten Tetrapoden-Skelette erst im Famennium. Wo liegt der Übergang?'; }
+  if (fra && fam && !giv && !other) { v.className = 'verdict ok'; v.textContent = 'Gut: Die Lücke von 380 bis 365 Mio. Jahren liegt im jüngeren Teil des Frasnium (bis 372,2) und im Beginn des Famennium (ab 372,2). Beide Stufen kommen in Frage. In Phase 3 prüft ihr, welche Gesteinseinheiten der Karte dazugehören.'; }
+  else if (fra && !fam && !giv && !other) { v.className = 'verdict ok'; v.textContent = 'Gut: Etwa die Hälfte der Lücke (380 bis 372,2 Mio. Jahre) liegt im Frasnium. Die andere Hälfte (372,2 bis 365) liegt schon im Famennium, dort leben bald die ersten Landwirbeltiere. Mit nur dem Frasnium schließt ihr den späteren Teil bewusst aus. Begründet das in Phase 3.'; }
+  else if (fra || fam) { v.className = 'verdict ok'; v.textContent = (fra && fam ? 'Frasnium und Famennium sind dabei. ' : (fam ? 'Das Famennium liegt nur mit seinem Anfang (372,2 bis 365) in der Lücke, der ältere Teil (380 bis 372,2) liegt im Frasnium. ' : 'Das Frasnium ist dabei. ')) + 'Jede weitere Stufe vergrößert den Suchraum, aber nicht die Chance: Das Givetium ist meist zu früh (dort leben die Fische E und P bis 385 bis 380 Mio. Jahre), Eifelium und Karbon passen gar nicht.'; }
+  else { v.className = 'verdict no'; v.textContent = 'Weder Frasnium noch Famennium gewählt. Die Lücke liegt zwischen 380 und 365 Mio. Jahren. Welche Stufen decken diesen Zeitraum ab? Die Mio.-Jahre-Angaben stehen in den Knöpfen.'; }
 });
 TV.opline($('#op1'), {key:'v', data:S.st.op, save, left:'reiner Zufall', right:'fast sicher', aria:'Wie sicher lässt sich ein Fossilfund vorhersagen? Vorher'});
 $('#op1 input').addEventListener('input', () => { S.st.moved.v = true; save(); });
@@ -1269,6 +1319,58 @@ function bindMap(host, onPick){
   host.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('.cell'); if (g) { e.preventDefault(); onPick(+g.dataset.i); } } });
 }
 
+/* ===================== 2a Übersichtskarte des Archipels (schematisch) ===================== */
+/* Küstenlinie: Natural Earth 1:10 m (gemeinfrei). Gesteinsgürtel frei gezeichnet nach Literatur (Embry & Klovan 1976; GSC WEBLEX Okse Bay Group; Daeschler u. a. 2006): schematisch, nicht kartiergenau. */
+const OV = {W:900, H:446.6, scale200:160.6, frame:[634.3, 132.5, 77.1, 51.4],
+  pts:{resolute:[501.2, 375.1], grise:[753.9, 221.5], bird:[660.7, 163.4]},
+  names:{"Melville-Insel": [169.4, 299.2], "Bathurst-Insel": [381.2, 281.3], "Cornwallis-Insel": [506.1, 343.9], "Devon-Insel": [656.5, 303.7], "Ellesmere-Insel": [772.9, 116.1], "Axel Heiberg": [561.2, -8.9]},
+  grid:{"lat": [[74, 437.7], [75, 348.3], [76, 259.0], [77, 169.7], [78, 80.4]], "lon": [[-115, 74.1], [-110, 180.0], [-105, 285.9], [-100, 391.8], [-95, 497.6], [-90, 603.5], [-85, 709.4], [-80, 815.3]]},
+  d:{"sv": "M19.8 319.6L27.5 305.5L52.1 305.0L61.7 295.8L68.5 294.6L68.8 290.4L74.1 286.0L73.0 285.0L66.2 289.3L59.4 290.7L50.5 296.7L26.7 296.3L26.9 291.7L34.2 277.9L57.2 273.8L58.0 271.4L61.9 273.8L77.7 269.7L77.1 267.0L58.0 268.4L48.6 270.8L38.0 268.1L37.3 264.6L39.9 261.1L43.1 261.0L42.5 256.6L39.0 257.2L38.1 255.4L39.6 248.3L41.8 244.7L49.5 240.8L59.9 242.9L64.6 242.3L77.7 245.7L81.2 244.4L74.6 243.2L73.3 240.5L68.2 237.9L57.6 237.7L54.5 233.4L56.1 230.2L54.8 227.8L63.3 218.3L73.6 216.2L76.8 212.6L80.5 212.6L79.1 215.0L85.8 214.2L91.9 218.0L93.4 224.2L91.5 227.2L95.6 236.1L93.9 239.6L96.0 242.0L101.4 240.8L108.9 235.2L113.1 236.4L116.6 234.6L121.7 240.8L124.6 240.6L127.8 242.9L126.5 248.2L128.8 254.5L142.5 263.7L143.5 266.4L136.1 270.2L133.7 272.6L134.7 273.8L133.5 276.2L136.9 273.2L138.7 276.2L140.5 274.2L149.3 273.5L148.3 275.6L146.2 275.6L149.1 277.8ZM178.8 268.2L186.7 263.7L192.0 258.7L191.9 256.0L195.4 254.2L192.9 253.0L194.3 248.8L189.7 242.1L186.4 241.7L186.5 239.0L182.7 237.6L181.9 241.5L176.9 234.3L171.9 232.2L173.0 228.5L171.9 220.6L177.6 218.4L179.8 215.6L184.9 214.4L186.2 212.0L183.2 211.4L184.6 205.8L187.4 206.4L187.1 204.0L189.4 202.8L190.7 194.5L194.1 191.1L194.3 188.6L197.3 185.6L203.2 186.2L205.9 181.8L208.6 186.3L207.7 190.1L211.1 190.5L212.8 193.6L210.2 201.3L206.8 201.6L210.9 208.8L209.0 212.6L211.2 213.2L209.9 215.9L212.1 218.0L209.3 221.2L215.6 223.6L220.6 233.4L217.4 236.4L220.5 239.0L219.8 240.3L214.4 243.5L212.7 249.8L214.3 251.2L211.8 255.4L225.4 253.2ZM13.2 274.4L12.0 282.7L4.9 293.3L6.3 294.6L0.0 300.8L0.0 264.1L3.8 261.4L6.9 261.4L8.8 255.8L17.8 247.7L21.9 251.2L19.4 261.0ZM295.9 215.9L292.7 205.2L299.6 199.7L306.5 199.1L308.7 201.9L305.8 208.3L309.5 207.4L311.4 203.4L313.9 207.4L316.4 208.3L315.7 211.4L317.7 213.1L297.7 223.0L298.3 216.2L297.2 214.5ZM86.1 180.1L98.6 178.8L105.7 184.4L106.9 189.9L102.7 196.0L98.9 194.2L86.4 193.9L76.9 190.8L77.1 187.4L81.9 182.1ZM12.0 136.6L14.9 136.4L16.0 139.1L18.7 140.3L21.7 139.7L22.1 141.5L26.9 144.2L31.5 142.7L29.7 139.0L28.0 139.3L28.5 137.2L35.7 141.4L35.7 139.1L39.2 134.9L37.1 133.8L35.4 135.5L34.9 133.5L31.9 134.0L28.5 128.7L30.4 126.9L30.6 128.4L33.2 127.7L36.9 123.9L33.8 121.8L44.4 119.5L45.3 122.5L47.7 122.7L51.6 126.3L51.1 128.6L57.7 131.3L64.6 138.5L65.8 142.1L54.5 150.7L47.7 152.2L46.6 156.5L44.4 157.5L46.8 159.8L48.2 166.0L58.6 174.3L54.9 178.9L47.5 175.0L45.2 175.8L49.2 183.9L52.1 185.0L55.2 196.6L53.0 198.1L51.2 202.8L46.0 207.1L36.8 207.9L35.1 210.8L31.6 209.7L30.1 212.6L33.2 227.2L28.9 233.1L24.3 235.8L19.7 234.7L17.4 229.9L13.6 229.5L9.4 222.4L10.4 213.9L12.6 211.4L11.1 205.2L12.7 201.6L12.3 197.0L16.1 189.3L14.4 185.4L10.4 190.5L3.4 190.1L4.0 195.5L0.1 194.8L3.2 201.4L4.2 208.3L3.6 209.8L0.4 210.3L0.0 212.7L0.0 137.3L6.8 137.5L13.7 134.9ZM290.3 159.9L285.8 154.0L281.1 155.0L280.0 150.4L278.3 150.7L277.5 150.1L279.2 149.5L276.0 145.1L277.3 144.1L274.5 142.6L274.4 136.6L271.8 135.5L271.9 130.4L269.7 128.1L271.5 123.6L267.7 120.7L268.0 114.2L262.8 105.8L263.1 103.7L266.7 101.1L272.2 102.3L275.2 105.3L285.9 121.8L286.9 126.1L285.6 132.6L291.2 132.3L292.1 135.5L298.1 142.1L297.0 144.1L299.2 148.8L297.5 156.2ZM186.6 83.0L175.3 89.5L162.2 92.1L160.8 93.6L164.7 101.3L172.7 99.6L177.7 100.4L179.1 112.1L176.6 116.0L178.0 120.1L175.0 124.6L167.9 129.0L163.3 129.9L161.4 132.9L152.8 131.1L150.3 133.7L135.3 140.6L127.7 136.6L124.2 128.3L121.2 129.6L118.0 128.3L116.6 124.0L112.2 122.5L111.4 117.7L114.6 114.1L111.1 109.7L112.5 103.7L109.6 97.5L111.4 88.9L113.5 87.2L116.9 89.5L118.1 86.6L131.9 79.1L138.7 78.5L141.4 75.6L143.8 77.7L152.9 72.3L158.6 71.7L159.2 73.8L161.8 74.3L165.0 71.1L186.4 71.7L188.8 75.6ZM91.9 106.5L85.1 102.6L82.2 102.2L82.1 100.5L84.4 101.7L83.9 99.8L77.1 93.0L71.6 83.9L74.8 84.2L78.4 82.0L80.9 77.3L88.3 73.2L89.3 74.9L87.9 77.3L89.9 81.4L92.8 80.3L96.3 87.7L101.6 90.2L104.3 96.9L101.2 101.0ZM332.8 61.9L327.3 69.0L322.5 67.9L323.0 63.0L327.7 56.3L331.8 56.6ZM195.7 37.2L192.2 52.8L183.7 54.1L179.8 51.0L173.0 54.8L162.2 52.2L161.2 49.5L155.6 45.5L152.2 47.4L153.8 50.3L152.9 51.6L150.1 50.9L149.9 55.7L142.3 56.3L139.5 50.4L133.9 46.7L121.7 51.2L121.4 54.1L119.8 53.0L115.2 55.9L111.2 55.0L109.4 50.3L111.8 47.9L111.9 44.1L123.2 36.0L134.5 30.7L141.6 31.4L149.9 26.2L150.9 24.6L149.6 22.8L152.2 22.5L155.4 18.0L164.3 12.7L171.0 12.0L177.1 18.0L182.4 20.0L183.4 23.6L192.6 30.5ZM285.8 8.4L285.6 4.9L288.8 0.0L296.0 0.0L290.4 8.2ZM490.4 127.0L476.8 126.9L469.5 115.3L471.5 106.7L478.7 101.7L484.1 100.7L486.9 97.3L488.2 97.2L490.1 103.7L491.4 101.0L493.4 103.1L498.7 99.0L511.3 100.5L511.0 101.7L517.5 100.7L520.1 103.8L522.5 103.7L523.1 101.4L527.2 99.9L534.9 104.3L537.6 109.9ZM340.7 101.7L338.2 95.1L341.0 90.2L355.2 88.7L366.1 94.6L372.0 103.2L367.4 105.5L358.8 104.4L357.5 107.1L353.9 109.0L345.6 107.6L339.9 104.3ZM453.4 97.8L452.7 91.3L455.4 87.1L448.0 84.1L446.1 80.9L438.9 76.7L441.5 75.5L441.4 71.7L456.6 73.2L458.1 68.1L447.0 61.4L435.8 60.7L435.8 58.6L438.0 59.5L439.0 58.3L432.7 52.8L433.4 44.9L429.5 43.3L426.0 38.8L426.9 31.9L432.6 32.6L433.6 31.0L431.2 26.6L428.9 25.8L426.3 15.4L426.6 11.2L431.0 7.3L445.7 9.3L456.2 14.8L457.6 17.6L463.8 18.5L469.8 24.9L473.0 24.6L470.7 32.6L478.4 36.9L482.8 33.4L487.9 34.7L495.1 39.7L501.3 47.9L500.2 50.4L489.1 59.5L495.4 63.3L500.0 70.6L500.0 74.9L496.4 82.9L495.2 83.9L489.7 82.9L488.1 85.3L480.5 89.0L468.8 92.7L467.8 89.5L465.9 88.7L460.8 91.9L463.4 93.6L466.0 91.3L464.3 93.1L465.3 94.2L461.1 94.9L458.2 99.3ZM338.9 0.2L369.3 0.0L366.1 7.0L367.2 8.8L369.8 8.7L372.6 11.2L383.3 6.2L386.0 11.4L392.0 14.7L394.1 18.0L390.4 23.4L393.1 24.6L395.3 23.3L396.9 26.5L401.1 26.9L398.5 37.2L394.5 41.2L396.8 44.2L396.6 54.1L401.6 54.7L403.8 61.4L414.1 74.3L413.6 80.0L410.7 83.5L412.6 90.4L409.1 94.3L396.0 96.6L393.1 99.8L378.9 92.5L374.2 79.1L375.6 72.9L371.3 69.3L369.4 62.0L365.0 63.9L360.1 59.2L346.0 54.7L336.9 58.6L332.5 54.7L332.5 51.0L335.3 47.9L333.7 46.4L314.3 51.6L308.9 55.9L308.2 58.7L297.2 55.9L290.1 48.8L284.9 35.4L289.7 28.7L293.5 28.3L306.2 33.8L312.9 33.5L317.7 35.2L317.7 29.8L320.2 27.7L319.8 25.2L306.2 24.0L309.0 20.7L318.0 20.4L317.0 17.3L321.3 15.4L320.1 11.2L317.7 10.0L315.9 13.6L315.2 11.4L310.9 14.2L312.9 8.4L311.0 9.3L309.4 8.1L307.2 12.7L302.3 10.0L310.6 0.0L336.2 0.0L336.7 2.0ZM656.1 68.5L657.8 63.7L665.1 61.9L661.2 59.3L658.2 61.1L656.0 59.5L656.2 41.5L663.7 31.3L670.0 31.4L669.1 28.3L665.9 29.6L664.5 27.4L668.3 16.6L675.3 8.1L677.5 8.8L687.9 5.5L693.4 6.1L702.7 0.0L711.6 0.0L715.6 2.6L726.5 4.1L682.9 47.7L659.8 66.2ZM640.7 57.1L637.9 58.4L637.4 53.4L638.7 50.3L641.6 48.5L641.2 41.7L644.3 39.4L644.9 42.6ZM641.1 8.5L642.5 19.8L638.3 21.6L644.5 21.2L647.3 25.2L647.8 31.0L645.0 37.6L641.1 39.0L634.0 25.8L628.9 25.8L634.4 43.2L628.7 65.7L623.7 64.2L603.4 25.5L601.4 30.2L603.8 40.3L608.0 44.9L615.1 65.7L611.7 65.8L610.0 60.4L604.8 59.9L604.5 56.5L600.6 51.3L588.6 50.4L588.6 53.1L596.6 55.9L595.6 58.9L597.4 65.4L596.1 67.5L584.8 67.5L569.5 63.4L564.1 58.6L559.8 61.1L556.9 55.1L554.2 54.7L557.4 52.2L556.5 50.7L552.9 52.8L550.5 52.4L548.0 47.7L541.0 41.4L540.7 36.7L542.5 35.0L549.3 36.3L550.8 34.4L549.6 33.2L564.5 31.3L568.5 33.1L568.6 29.9L547.3 25.7L544.0 23.4L540.5 26.5L534.0 27.2L530.0 22.2L532.1 18.9L528.6 19.8L522.8 11.8L523.5 10.5L528.0 10.2L536.5 14.2L538.6 14.1L539.2 11.8L528.4 5.5L521.4 5.9L518.0 0.0L641.9 0.0ZM660.5 8.1L653.3 23.0L648.2 17.3L645.9 7.9L646.8 0.0L667.5 0.0Z", "ob": "M34.5 429.8L0.0 433.2L0.0 415.8L9.2 412.5L22.9 416.9ZM309.9 342.6L301.6 346.6L294.4 343.9L287.4 335.8L292.5 324.5L290.8 323.4L292.2 318.6L298.5 309.7L304.3 309.4L310.9 315.6L312.4 327.0L315.8 332.5ZM277.6 289.5L274.9 298.8L271.3 301.2L271.8 303.1L270.0 304.4L273.3 306.8L270.9 310.9L271.8 316.6L266.0 329.1L268.1 332.0L263.2 338.9L264.5 343.3L248.6 348.0L243.4 355.1L238.6 355.5L232.7 353.4L229.0 350.0L228.8 341.5L227.2 339.3L227.2 345.3L222.5 347.2L223.4 350.9L222.0 352.8L223.5 354.0L213.5 355.7L210.3 351.9L205.3 349.7L211.5 350.3L209.7 344.8L204.9 342.0L202.4 344.2L202.5 347.8L193.6 353.1L192.9 356.9L189.9 360.2L182.5 359.9L178.5 364.1L178.2 362.6L176.7 363.7L173.5 361.6L171.3 363.7L172.7 366.5L165.9 367.0L166.9 374.7L159.9 380.0L158.8 382.5L154.0 384.6L152.4 387.4L150.1 386.8L144.9 392.9L132.6 397.6L128.4 400.8L115.9 402.3L101.8 397.9L87.0 380.6L86.4 374.8L90.3 369.9L100.5 363.1L109.4 360.7L111.8 362.2L112.4 360.7L109.5 358.9L112.5 357.7L114.1 353.6L120.7 349.7L136.3 347.7L142.4 349.7L146.4 347.7L148.6 344.2L146.6 342.9L150.3 342.7L152.7 340.5L151.1 338.6L153.1 338.6L156.7 334.7L158.6 328.8L160.5 327.6L159.9 325.8L156.7 323.9L153.7 324.5L150.9 331.6L148.5 333.7L145.6 333.7L146.9 335.0L144.5 335.0L142.9 331.3L139.3 336.1L136.4 335.0L130.4 337.4L127.6 335.0L131.0 331.0L129.4 329.4L130.5 328.2L129.1 326.4L128.1 332.0L125.2 332.0L125.0 326.0L123.3 323.4L122.0 330.1L122.8 335.6L119.5 338.5L115.3 339.7L113.6 335.0L112.1 340.5L97.7 343.2L96.2 341.7L96.6 335.9L102.8 331.3L98.1 333.2L96.6 332.0L99.2 319.3L99.9 318.0L103.7 315.7L109.6 311.0L109.6 310.4L106.7 310.9L106.4 309.2L97.4 314.8L93.8 305.9L94.3 315.6L91.2 328.2L84.5 320.1L82.2 323.0L86.3 325.2L88.9 332.2L86.0 342.3L72.9 351.3L70.0 348.1L70.4 339.4L68.5 332.0L65.6 339.1L60.0 335.0L62.7 344.8L61.7 348.8L59.0 351.0L47.6 342.9L52.0 336.8L46.4 339.1L47.5 329.4L41.9 331.4L38.4 337.4L36.7 337.4L32.8 333.8L31.4 335.0L21.0 330.4L17.2 325.1L18.0 321.0L19.8 319.6L149.1 277.8L151.2 284.5L150.1 293.3L153.5 301.7L169.2 297.2L171.1 300.2L178.5 299.4L200.6 303.8L203.1 305.6L202.7 300.9L200.5 298.8L201.3 297.6L204.2 298.2L204.7 292.6L202.5 287.8L204.8 286.6L199.7 284.1L199.0 281.3L192.6 278.8L191.3 277.4L192.6 276.8L186.5 276.2L187.8 273.8L186.2 272.6L186.3 269.7L182.3 272.3L178.9 268.3L225.4 253.2L230.0 259.9L226.7 265.2L227.9 266.4L223.5 270.0L221.8 278.0L224.0 277.7L228.2 269.3L235.8 266.3L239.0 266.6L242.6 269.0L241.3 273.2L244.5 277.4L242.8 279.2L244.6 281.2L244.3 285.0L246.1 290.4L246.0 280.0L248.7 277.3L251.7 276.8L245.9 273.5L245.8 264.3L251.3 253.7L257.5 253.6L269.8 259.9L276.0 271.7ZM309.4 268.1L307.6 264.0L310.9 263.7L312.9 261.0L317.7 260.5L325.8 254.5L340.0 251.0L342.4 253.1L341.9 257.8L313.6 269.0ZM299.3 252.2L296.9 245.9L300.4 240.0L310.1 236.1L315.8 235.9L334.1 230.8L335.6 232.8L337.9 238.4L337.0 242.6L338.2 245.0L336.2 245.0L331.7 251.8L323.2 254.8L311.0 256.0L308.2 255.4L309.7 254.2ZM320.0 214.7L322.9 213.8L323.3 216.8L326.7 217.5L328.0 221.2L321.1 229.5L299.1 230.1L300.0 226.0L297.7 223.0L317.7 213.1ZM439.9 297.2L439.4 299.4L437.1 299.4L438.9 302.7L437.4 303.5L435.3 302.1L433.7 305.5L382.9 333.1L380.4 331.1L381.4 328.1L392.1 327.0L384.3 325.4L383.2 323.9L386.5 320.2L381.1 322.2L375.9 317.5L375.6 315.9L378.0 314.1L379.0 314.8L376.9 316.0L378.6 317.1L382.8 314.2L379.7 310.1L376.5 309.2L390.9 307.4L391.6 306.2L385.2 305.6L390.9 305.5L392.8 303.8L385.8 301.2L395.3 299.4L390.8 298.2L398.0 295.2L398.9 293.3L394.7 293.3L395.5 289.8L413.8 287.2L414.4 284.5L380.0 290.2L362.9 296.7L361.0 294.0L348.1 299.4L340.9 300.0L335.3 303.4L334.9 300.3L333.0 299.6L334.0 297.0L330.8 293.1L332.0 291.4L336.0 293.3L334.5 291.6L334.8 287.8L338.2 286.0L337.5 283.6L344.2 283.6L347.2 286.0L349.2 285.4L347.5 285.6L346.9 282.4L344.4 281.8L346.9 277.0L342.1 278.0L343.9 270.6L353.3 267.6L354.0 270.3L361.0 275.6L361.1 280.1L364.8 281.8L367.4 278.3L370.9 277.7L372.4 275.6L363.0 278.6L362.7 272.3L358.9 270.6L358.1 265.8L364.2 257.2L355.6 259.9L352.7 256.6L351.4 249.5L354.9 242.6L362.4 236.4L354.0 239.6L347.2 239.3L345.9 237.6L348.2 234.0L345.3 232.8L348.3 230.2L347.3 227.8L350.4 226.0L348.7 222.2L353.4 218.0L361.8 220.0L364.1 222.4L369.4 229.8L367.8 237.1L371.4 238.4L376.6 243.5L378.5 248.0L376.1 250.4L382.8 248.0L378.5 251.8L384.3 253.1L388.2 262.3L390.2 263.4L388.6 266.4L391.8 265.5L392.9 270.2L400.8 262.0L403.6 261.4L402.5 260.5L394.7 264.6L394.5 261.0L391.0 257.8L391.9 255.4L390.5 255.2L387.1 246.8L389.2 246.8L390.0 244.7L398.5 248.0L404.1 244.4L398.1 246.3L392.4 240.9L388.2 242.0L381.6 238.2L382.4 233.7L390.2 234.6L387.2 231.6L388.0 230.7L390.4 233.4L395.0 233.4L391.8 232.3L393.3 230.2L390.4 229.8L388.0 226.6L388.9 224.8L387.0 226.0L385.0 224.3L377.4 224.9L370.9 213.8L376.3 211.5L376.4 208.9L384.8 201.4L394.9 204.6L399.4 202.2L401.3 204.6L398.4 205.2L401.8 206.2L406.8 214.1L409.5 213.2L407.9 219.0L411.4 223.0L410.4 217.5L412.0 218.3L413.4 216.8L414.4 219.8L416.1 220.0L415.6 216.2L411.7 210.8L412.3 205.2L416.5 203.4L418.2 207.0L418.6 204.0L422.5 204.1L423.8 201.0L422.2 199.6L417.7 201.0L416.0 198.5L425.1 198.5L425.2 203.2L431.0 206.4L428.2 207.1L425.5 205.8L426.3 208.0L430.2 210.1L430.8 208.9L432.0 211.1L438.2 212.9L441.2 215.6L438.6 230.2L444.6 242.0L441.4 261.3L443.2 271.1L441.2 276.7L435.4 281.8L446.3 286.0L447.4 289.5L446.6 298.5L442.5 300.7ZM321.6 276.2L322.8 274.2L327.1 273.8L325.4 272.3L327.3 267.5L339.0 261.7L344.9 259.6L349.8 263.4L347.5 266.6L341.1 268.8L338.7 277.0L335.3 280.0L333.9 278.8L334.0 280.4L332.5 279.2L330.5 281.3L321.3 281.3L320.0 280.0L322.5 277.6L322.9 276.2ZM501.3 270.3L499.6 264.6L507.6 259.2L509.2 266.3ZM366.5 200.5L371.2 193.3L378.4 191.1L386.5 193.0L363.4 208.9L356.0 206.4L361.4 201.7ZM529.9 119.8L529.9 126.1L527.7 130.4L522.2 128.7L523.4 130.7L519.7 130.5L519.3 128.6L516.9 129.5L511.8 127.0L490.4 127.0L537.6 109.9L532.0 113.0L532.0 117.1ZM468.5 170.6L470.8 170.8L471.3 169.1L468.2 166.7L481.3 162.8L488.7 164.2L493.6 169.3L499.1 171.5L508.1 172.3L509.2 176.8L512.3 176.7L513.9 179.5L516.4 179.7L519.6 175.3L525.8 177.3L534.6 192.2L535.9 191.8L536.2 194.8L533.6 209.4L526.1 219.2L528.2 223.7L530.3 222.4L527.7 220.6L532.3 216.9L538.3 202.9L541.0 202.8L546.5 205.8L550.1 203.5L553.4 205.5L557.9 203.7L561.1 199.7L573.0 197.0L584.0 201.6L586.5 206.5L592.3 209.8L593.6 215.6L593.1 217.2L589.7 218.3L584.0 215.6L582.3 212.6L580.8 216.0L575.0 212.9L570.4 214.4L573.9 218.0L582.6 218.7L590.0 221.8L591.3 224.0L594.0 222.2L598.5 224.0L572.4 236.6L569.4 235.2L572.0 236.8L547.5 248.3L544.2 239.9L541.6 237.9L538.5 231.7L538.7 227.8L535.6 225.5L527.5 232.3L525.8 232.2L526.9 231.0L525.6 229.8L523.8 233.4L526.6 235.8L525.1 236.5L522.1 234.9L517.4 235.8L514.9 233.7L506.0 234.6L504.7 231.0L503.0 231.0L496.4 239.0L489.3 237.6L490.0 231.7L491.5 233.2L495.5 231.6L497.0 229.2L500.2 229.2L500.6 231.6L501.8 229.8L495.0 226.1L493.9 227.8L491.9 225.2L488.5 226.9L489.7 223.6L485.9 224.8L480.2 223.4L477.0 220.1L474.7 212.7L481.6 212.0L485.2 204.6L481.0 209.5L480.1 208.2L475.9 209.4L476.6 207.1L473.5 206.8L471.7 202.2L468.6 202.0L465.9 196.9L462.1 195.5L458.0 196.3L456.0 193.0L458.6 189.9L458.1 186.3L462.1 191.4L465.1 190.2L469.1 192.4L469.9 191.1L464.1 189.9L465.6 186.8L467.0 188.1L469.8 186.8L459.1 181.2L458.2 177.1L462.5 174.0L458.9 172.1L459.5 170.9L466.3 172.1L466.5 173.4ZM607.4 199.4L607.3 209.8L610.4 213.8L607.2 215.6L605.2 213.0L604.0 216.3L599.2 212.3L591.5 195.1L592.3 188.3L596.5 185.4L603.9 183.8L610.4 193.6L610.0 197.2ZM601.6 151.5L594.9 151.5L595.3 148.9L584.0 142.3L578.5 134.4L578.5 115.3L584.9 110.9L597.1 113.5L609.6 128.7L610.8 140.8ZM635.9 205.2L635.1 185.4L630.8 195.4L633.5 202.2L631.9 205.2L633.4 206.5L631.9 207.3L630.8 205.3L630.1 208.3L615.9 215.1L614.9 207.6L613.2 210.6L610.3 207.7L612.0 202.9L615.2 200.2L615.1 194.3L616.5 193.6L613.3 182.6L624.7 173.7L624.9 171.4L630.6 168.4L634.6 163.1L637.0 162.6L637.5 160.5L634.3 160.5L635.4 159.5L639.7 157.5L643.0 158.1L643.1 159.9L652.7 157.4L654.6 161.0L659.9 159.3L657.3 158.1L659.4 153.9L665.3 152.8L670.8 158.1L669.3 154.5L675.4 153.7L673.9 152.4L670.7 153.6L664.2 150.6L662.9 151.5L664.4 147.9L668.9 145.9L667.2 144.5L663.5 145.1L661.8 142.1L670.3 137.2L664.5 136.7L659.7 139.9L652.6 138.2L650.5 130.5L653.3 126.3L652.2 121.5L649.7 120.4L649.6 117.7L641.9 112.6L641.2 110.3L642.7 103.4L640.9 100.5L643.6 96.9L641.2 92.7L645.0 96.3L663.0 88.9L670.3 90.2L683.7 98.8L688.8 105.9L694.2 127.4L692.6 131.7L698.6 126.9L698.2 130.1L700.9 133.8L709.4 135.5L716.6 141.5L697.4 161.9L681.7 175.1L656.0 193.3ZM718.7 139.1L718.4 133.4L722.3 134.5ZM802.4 0.0L740.6 108.5L728.8 124.2L723.5 122.1L714.5 123.3L712.3 120.1L712.9 116.9L716.8 114.1L720.6 107.9L721.4 104.6L720.4 102.5L719.0 109.0L710.6 115.9L703.4 110.8L703.7 105.9L702.0 103.7L704.9 101.9L705.9 97.6L708.2 98.1L710.6 95.7L709.2 94.3L702.5 97.9L700.9 95.4L704.1 90.6L708.7 91.3L712.2 89.5L711.7 94.9L716.2 88.6L723.9 89.5L719.0 86.8L704.4 88.4L699.0 91.8L699.1 88.3L695.6 87.7L695.0 86.2L708.1 74.7L715.6 77.3L719.2 73.7L724.5 73.1L718.1 73.2L712.6 75.2L707.4 71.2L709.5 66.3L708.7 64.5L712.7 65.4L717.4 62.2L726.1 66.1L730.0 64.5L721.6 61.3L714.6 60.8L712.2 62.6L710.1 61.3L713.5 51.2L718.4 48.8L717.9 47.1L714.5 49.7L712.1 47.3L713.9 35.0L716.9 26.9L710.0 42.7L708.8 54.7L699.0 70.9L699.1 69.9L683.4 74.9L682.1 72.9L682.8 66.3L686.2 64.6L689.5 59.2L691.2 45.9L687.0 53.4L686.5 57.8L683.2 62.0L682.1 63.0L677.5 61.1L671.9 69.6L656.1 68.5L682.9 47.7L726.5 4.1L736.0 5.5L740.2 9.6L745.0 11.4L748.3 15.7L756.2 18.5L760.7 26.2L765.7 29.6L767.8 26.5L760.3 17.3L762.8 14.8L767.7 16.0L767.4 13.3L755.9 14.5L749.7 8.7L746.9 8.4L747.3 4.4L764.4 6.4L772.6 2.9L777.7 3.1L777.0 4.7L778.1 5.0L779.8 0.0ZM704.3 122.1L697.9 121.5L702.1 117.2L709.1 117.5L713.3 125.1L708.4 128.7L706.0 128.7L706.2 123.9ZM765.7 0.0L761.6 1.3L760.2 0.0Z", "bf": "M34.6 429.9L44.8 446.6L0.0 446.6L0.0 433.2ZM473.1 321.6L475.9 319.0L478.1 313.5L477.8 317.2L481.1 314.2L474.9 312.3L473.2 314.7L473.2 312.0L476.2 311.0L476.8 309.2L479.8 312.6L482.7 312.4L483.1 310.6L479.8 306.8L480.9 303.7L488.1 297.2L489.7 298.8L491.3 294.5L494.5 295.4L499.8 290.7L510.5 294.3L514.8 301.2ZM463.3 312.4L458.0 316.5L455.6 312.9L456.4 311.3L454.1 303.8L461.5 297.6L462.3 298.8L467.2 295.8L468.5 289.3L473.7 293.9L475.9 294.0L478.4 298.2L472.1 307.4L467.8 301.7L468.8 296.9L467.5 296.4L465.0 300.6L465.8 307.1L462.1 309.4ZM444.8 309.2L445.1 304.4L442.5 300.7L446.6 298.5L446.7 306.2L448.9 313.0ZM439.0 302.9L439.5 305.9L438.6 307.4L437.4 303.5ZM433.8 305.6L435.3 306.2L432.9 307.4L433.7 308.2L435.4 307.7L438.9 310.4L433.4 311.2L432.8 312.4L436.7 315.0L434.2 316.6L434.4 315.4L432.4 316.6L432.1 315.0L430.6 318.4L432.2 318.1L431.3 320.2L432.9 322.7L434.7 318.6L436.4 319.0L434.1 323.4L436.0 324.5L436.3 321.0L439.8 329.4L438.3 330.7L443.1 334.1L441.7 337.0L438.1 338.2L433.8 334.1L433.7 329.4L431.9 328.2L431.0 333.1L434.7 338.3L435.3 342.2L425.0 347.9L418.2 349.4L415.0 342.4L413.9 347.5L405.0 349.4L406.5 336.5L402.4 345.4L403.9 349.1L399.2 350.4L384.0 346.3L382.9 333.1ZM509.2 266.3L512.1 275.2L512.1 280.1L504.9 281.6L502.0 278.5L501.3 270.3ZM598.5 224.0L618.4 232.2L620.3 239.0L616.7 242.6L593.9 243.2L594.5 244.5L601.5 245.6L601.6 247.9L578.9 241.4L572.4 236.6ZM572.4 237.4L576.9 241.1L573.7 245.6L577.2 244.4L588.9 248.0L585.2 253.0L588.3 254.0L591.8 250.4L599.5 253.0L597.4 256.1L580.1 256.0L578.9 257.2L583.6 258.4L580.8 259.6L583.5 264.1L579.2 267.6L579.8 270.6L557.4 281.2L558.5 270.3L550.0 261.7L547.8 257.2L547.5 248.3ZM581.2 269.4L586.6 259.2L588.8 259.9L588.7 262.9L591.8 260.2L594.5 261.4L592.6 264.4ZM601.9 259.9L603.4 257.4L605.0 258.3ZM613.8 216.5L616.1 220.0L611.4 218.7ZM683.6 211.1L676.0 201.7L674.8 202.2L681.8 212.0L665.0 224.9L663.9 218.9L657.9 217.4L658.7 213.5L656.5 210.1L657.3 206.4L655.2 203.7L654.5 211.1L656.5 214.1L655.5 218.9L657.9 221.2L656.5 224.8L658.0 227.8L655.2 225.8L655.0 227.8L652.1 228.7L649.4 221.8L647.6 226.4L636.7 223.0L638.3 220.0L636.6 217.4L638.4 212.7L635.9 205.2L664.9 187.4L689.7 168.6L716.6 141.5L720.7 142.7L718.7 139.1L722.3 134.5L729.3 133.5L741.9 138.5L741.5 134.7L734.8 131.4L734.1 128.7L743.5 123.7L752.4 108.6L761.5 87.1L760.3 78.5L762.7 76.4L765.1 76.7L766.2 73.1L760.6 74.0L802.4 0.0L823.6 0.0L747.4 134.9L733.8 156.5L704.9 192.1ZM633.7 206.5L635.6 213.8L632.7 220.0L633.2 222.4L631.8 223.1L632.9 215.6L631.5 212.3L631.9 207.3ZM630.0 208.6L628.2 214.4L629.2 218.0L626.9 222.1L624.3 221.8L623.8 218.7L621.8 221.2L620.3 220.7L616.1 215.3ZM756.3 81.7L757.4 86.8L753.1 91.0L742.8 115.4L732.3 125.7L732.6 123.9L730.1 124.1Z", "pk": "M436.1 446.3L438.9 444.8L439.8 445.7L439.4 446.6ZM391.8 442.1L396.0 443.3L395.3 446.6L386.2 446.6ZM412.7 439.8L417.8 434.9L422.9 434.7L430.4 429.0L439.9 426.7L441.4 428.5L440.6 434.7L432.6 446.6L403.8 446.6L404.7 444.5L410.9 441.5L413.0 442.1ZM438.5 393.7L445.6 381.3L449.8 384.2L447.3 391.9L440.9 396.9ZM479.8 387.2L480.4 384.3L482.1 385.3L482.6 381.2L485.7 380.3L488.7 382.7L492.2 391.3L490.3 393.4L482.5 390.1ZM530.9 351.3L530.3 370.6L528.0 371.1L530.3 373.5L527.2 379.2L514.7 380.9L512.8 378.9L509.2 381.5L503.5 381.2L501.2 376.5L499.3 378.3L496.2 376.8L496.5 372.3L490.9 365.5L488.3 368.7L489.6 365.5L487.9 365.8L488.1 371.1L486.8 371.2L486.8 364.9L483.3 364.4L482.4 362.0L482.0 364.3L478.7 363.8L479.2 361.3L473.9 355.7L473.6 354.0L475.8 352.8L475.3 350.7L473.4 352.1L475.1 346.2L473.3 346.6L470.8 356.4L469.1 356.4L467.9 354.0L469.5 348.0L463.4 349.1L466.7 330.7L468.2 332.3L469.0 328.2L474.8 327.2L476.8 325.8L474.6 325.5L474.9 323.7L478.5 322.2L473.0 322.1L514.8 301.2L523.3 315.0L525.7 316.0L526.2 319.0L523.0 320.9L529.4 324.5L527.7 330.1L530.2 336.2L529.6 341.7L526.4 344.8L528.7 344.4ZM435.3 342.2L434.6 347.1L433.4 346.0L425.0 347.9ZM490.9 446.6L492.4 436.8L500.6 432.6L503.5 428.5L509.0 429.0L510.9 425.8L520.5 425.1L524.0 430.8L524.6 423.3L534.2 421.7L544.2 425.8L545.4 430.0L547.6 428.4L552.1 432.0L555.4 438.3L554.1 442.7L558.4 442.1L558.9 438.3L565.1 435.0L565.9 436.2L570.2 434.7L582.5 437.1L599.4 446.3ZM579.8 270.6L579.6 273.6L581.0 270.0L592.6 264.4L592.6 268.1L598.2 261.7L601.1 264.6L601.9 259.9L605.0 258.3L604.4 261.1L606.8 261.9L610.1 267.6L608.5 277.7L612.8 273.0L612.0 271.2L621.1 278.3L619.3 291.6L616.1 293.3L611.0 292.8L608.6 296.4L612.0 295.4L613.2 297.0L610.6 297.5L610.4 299.3L613.2 298.8L615.9 295.8L620.3 296.0L622.5 304.7L626.4 309.8L629.7 309.2L626.8 294.0L629.8 290.7L630.6 287.1L641.1 299.6L641.7 302.0L639.5 303.8L641.1 306.2L646.5 299.4L651.2 296.4L656.5 304.4L654.2 308.0L657.1 307.6L658.1 303.7L656.3 298.2L659.4 293.3L661.4 292.6L671.8 305.8L676.0 305.6L680.5 309.8L675.1 315.4L688.4 310.6L698.4 312.4L685.9 305.0L685.0 302.9L694.3 298.5L698.2 294.6L697.9 297.6L704.6 298.2L702.6 297.0L703.1 294.6L709.1 290.8L708.4 289.8L713.6 289.8L717.6 292.2L676.4 342.9L641.4 394.1L634.9 392.9L634.3 391.1L636.7 369.3L639.6 368.7L635.6 366.9L636.4 363.1L634.4 356.9L634.1 362.5L632.7 364.3L632.2 361.0L627.9 378.3L626.4 367.5L622.6 362.6L624.5 367.5L623.4 373.2L618.9 369.9L622.6 376.4L620.5 385.1L616.6 385.1L615.5 388.3L612.1 387.8L605.2 390.5L603.3 384.9L601.2 388.1L595.6 383.9L596.9 381.5L591.6 383.3L588.1 378.5L588.2 371.7L585.6 372.9L584.3 376.4L581.8 374.7L587.5 363.1L586.9 358.3L580.2 370.5L578.8 369.9L577.5 371.7L580.2 381.5L576.3 380.9L575.3 373.3L574.0 380.3L568.9 378.3L568.3 372.7L565.1 372.9L565.0 375.0L563.7 374.1L565.3 371.7L559.9 365.9L560.9 356.4L556.4 345.4L556.4 341.1L560.9 339.3L558.7 336.2L560.0 334.6L555.2 335.8L550.5 328.8L552.1 317.8L554.2 314.8L551.4 314.8L553.1 307.6L556.7 299.1L561.1 294.6L559.5 292.2L560.9 289.0L557.4 281.2ZM717.4 290.8L716.5 286.6L723.5 284.9L718.7 290.8ZM728.6 213.2L732.5 216.9L730.8 221.0L728.0 218.7ZM808.6 142.8L798.8 139.7L793.5 133.5L787.8 130.7L785.7 126.0L781.8 123.6L781.6 120.1L779.9 118.9L780.6 116.2L776.7 113.9L774.7 108.0L774.5 113.5L779.9 123.0L778.5 130.8L783.9 136.1L789.7 136.2L790.5 140.0L776.1 143.8L769.7 141.5L768.8 142.7L774.7 147.1L775.9 154.5L778.2 154.8L791.9 144.1L806.2 148.7L788.4 186.3L772.9 213.8L771.2 212.0L773.2 206.8L771.6 204.0L776.5 200.5L777.5 197.5L769.2 202.8L767.1 202.3L760.4 189.0L757.5 185.7L756.6 186.3L761.2 194.3L762.1 199.9L771.2 208.3L768.5 210.6L770.1 218.4L767.2 223.1L755.9 224.2L749.6 217.4L749.3 206.4L743.5 198.5L743.7 191.0L740.8 194.5L740.8 197.2L746.4 207.4L747.9 214.7L747.0 222.2L737.0 220.6L729.5 209.5L728.4 202.3L724.4 199.7L723.6 201.0L726.4 203.8L725.6 219.0L717.1 219.8L713.7 216.3L712.7 211.2L709.7 206.7L708.5 208.6L710.3 220.7L722.1 228.7L721.9 231.4L705.1 233.7L704.1 230.8L700.2 231.6L694.1 227.3L683.6 225.5L679.6 222.7L679.6 215.9L712.3 184.1L740.6 146.0L823.6 0.0L844.9 0.0L827.0 86.0L816.3 122.0ZM674.8 217.8L672.9 227.9L665.0 224.9L673.4 218.9Z", "sh": "M718.4 292.6L727.2 280.0L730.2 279.4L732.3 275.6L731.4 274.6L736.2 274.5L735.8 276.2L737.3 277.6L740.8 277.0L743.4 281.5L748.1 280.9L749.8 282.2L759.7 275.0L765.9 273.0L791.7 278.8L788.8 289.9L793.8 291.4L804.7 289.2L813.0 295.2L813.4 299.4L816.3 300.0L807.3 306.8L823.9 307.3L822.0 309.2L826.1 314.2L823.4 321.2L823.9 322.5L827.1 322.7L823.2 332.2L819.0 332.6L815.9 339.7L805.9 344.8L811.5 349.7L809.8 350.4L810.0 352.5L813.0 350.7L814.3 351.6L820.0 345.4L823.9 346.5L825.8 348.5L824.6 349.1L827.1 355.2L829.4 356.9L828.1 359.5L817.2 364.9L811.7 360.5L811.1 353.4L810.2 359.3L808.7 353.6L806.9 356.0L807.8 359.9L813.1 363.7L813.1 366.9L810.1 369.9L812.6 373.5L811.0 375.3L812.0 380.7L810.7 385.3L805.8 385.3L803.8 387.4L791.7 386.0L787.4 387.5L777.4 396.7L764.0 391.3L764.0 386.5L760.7 391.6L757.2 391.0L753.4 388.4L750.0 380.6L749.1 373.3L751.0 368.4L749.7 363.7L747.8 364.0L744.2 361.1L741.4 356.4L739.9 358.0L740.7 362.2L745.0 369.6L741.3 386.0L738.6 388.9L729.6 389.2L725.1 392.3L717.6 392.8L715.8 390.7L712.7 392.6L711.2 391.9L709.7 386.3L710.4 376.8L709.2 374.7L707.8 380.3L708.7 389.5L705.5 393.5L701.8 392.5L698.1 376.1L699.2 388.9L696.6 393.2L685.6 394.5L686.6 388.6L684.4 382.1L682.1 392.3L678.9 393.8L674.2 389.6L671.2 382.1L671.2 388.6L675.4 395.5L669.0 396.1L666.7 391.7L666.0 395.1L661.6 395.8L659.2 390.7L660.8 388.9L658.5 389.6L657.2 394.5L653.4 396.7L651.4 395.2L651.0 391.3L648.5 394.6L643.5 394.3L642.8 392.8L649.0 382.1L670.4 350.9L695.7 318.4ZM832.9 261.7L833.3 265.7L839.1 272.0L835.4 273.2L835.5 270.0L829.5 270.5L827.4 272.6L829.3 274.2L827.2 277.3L826.4 275.0L823.9 275.0L824.0 271.4L821.1 271.4L820.5 269.4L823.7 267.6L824.1 263.7L830.9 256.0L835.0 247.9L838.7 248.0L840.4 250.1L840.2 253.4ZM788.7 241.5L789.8 242.6L787.2 245.6L784.3 244.4ZM854.4 92.5L858.9 101.7L856.6 104.3L857.9 107.0L856.0 109.1L859.5 109.4L860.8 113.2L863.7 115.3L858.2 119.7L858.9 123.9L857.3 127.5L851.8 131.1L852.8 133.5L851.5 135.9L847.0 137.2L841.4 142.0L839.8 141.5L842.3 136.1L840.3 135.5L833.6 143.6L822.8 140.9L818.6 141.8L815.9 144.7L808.6 142.8L827.0 86.0L844.9 0.0L855.9 0.0L851.3 9.3L852.8 11.4L858.8 0.0L893.8 0.0L890.7 2.6L890.8 4.7L894.5 1.9L900.0 1.8L900.0 32.8L889.4 31.4L885.4 34.6L894.0 34.0L896.8 35.0L900.0 39.4L900.0 59.7L895.9 58.3L892.4 59.6L887.2 57.5L880.6 61.9L887.1 65.7L900.0 68.4L900.0 81.7L895.1 78.5L890.2 81.2L888.6 85.3L881.4 88.9L877.5 88.0L875.6 85.0L860.2 85.6L853.1 80.1L851.9 82.1L853.8 83.5L848.6 88.3L850.9 91.9ZM806.2 148.7L812.9 151.3L807.3 160.7L807.4 163.1L814.7 152.8L821.3 148.0L827.3 148.5L835.3 154.6L835.9 161.6L828.1 174.9L828.5 176.4L838.5 175.6L837.2 183.8L842.4 185.1L842.3 180.1L845.7 178.9L846.4 173.8L849.4 172.1L849.5 169.3L855.7 167.6L860.0 174.3L861.2 179.4L859.9 181.3L863.7 185.6L862.1 189.6L862.5 199.7L860.0 202.5L857.0 202.5L853.6 208.9L854.7 212.0L850.1 214.5L849.9 217.4L845.7 216.9L844.5 214.4L845.7 208.3L841.3 207.4L837.1 220.1L832.9 222.4L830.3 232.0L824.8 230.7L813.3 238.7L810.2 237.1L805.9 241.4L802.4 241.4L801.2 244.4L796.5 243.6L792.6 247.6L792.7 244.4L795.0 241.4L792.1 239.6L798.4 225.8L798.9 221.5L794.1 215.6L789.5 214.4L789.7 208.6L785.6 215.9L782.7 216.8L772.9 213.8L788.4 186.3ZM770.1 218.4L769.3 221.2L767.2 223.1ZM860.8 100.1L858.6 95.1L866.2 92.5L866.2 96.7Z"}};
+const OV_U = {
+  sv:{n:'Sverdrup-Becken', alter:'Karbon bis Tertiär (jünger als 359 Mio. J.)', g:'Sandstein, Schiefer, Kohle; teils marin, teils Land', col:'#A58E7C', ok:false, why:'Zu jung: Diese Schichten liegen mit einer Lücke über dem Devon. Das gesuchte Tier ist längst ausgestorben, als sie entstehen.'},
+  ob:{n:'Devon-Flussablagerungen (Okse Bay Group)', alter:'Mittel- bis Oberdevon, Givetium bis Famennium', g:'Sandstein, Siltstein und Schiefer aus Flussebenen und Deltas, bis etwa 3000 m mächtig', col:'#F2C94C', ok:true, why:'Das Frasnium liegt in dieser Gesteinsfolge (Okse Bay Group, im Detailgebiet die Fram-Formation), und sie entstand aus Flüssen und Deltas. Alter und Milieu passen.'},
+  bf:{n:'Marine Karbonate des Unter- bis Mitteldevon', alter:'Unterdevon bis Eifelium (älter als 387,7 Mio. J.)', g:'Kalkstein, Schiefer (Blue-Fiord- und Bird-Fiord-Formation); Flachmeer', col:'#9FD0DC', ok:false, why:'Zu alt und marin: Diese Schichten liegen unter der Okse Bay Group. Ein Fleischflosser des Flusses liegt hier kaum.'},
+  pk:{n:'Karbonate des Altpaläozoikums', alter:'Kambrium bis Silur (älter als 419 Mio. J.)', g:'Kalkstein und Dolomit eines Flachmeers; Schiefer in tieferem Wasser', col:'#A9C4B5', ok:false, why:'Viel zu alt: Diese Meeresgesteine entstanden, lange bevor Wirbeltiere an Land gingen.'},
+  sh:{n:'Kanadischer Schild', alter:'Präkambrium (älter als 539 Mio. J.)', g:'Kristallingestein (Granit, Gneis), kein Ablagerungsgestein', col:'#CDB9A0', ok:false, why:'Viel zu alt, und es ist Kristallingestein: Fossilien von Wirbeltieren gibt es hier nicht.'}
+};
+const OV_ORDER = ['sv', 'ob', 'bf', 'pk', 'sh'];
+function ovSvg(sel, chk){
+  let s = `<svg viewBox="0 0 ${OV.W} ${OV.H}" role="group" aria-label="Schematische geologische Übersichtskarte des Kanadischen Arktischen Archipels, 74 bis 79 Grad Nord, 118 bis 76 Grad West. Fünf Gesteinsgürtel zum Antippen.">`;
+  s += `<rect width="${OV.W}" height="${OV.H}" fill="${SEA}"/>`;
+  OV.grid.lat.forEach(([la, y]) => { s += `<line x1="0" y1="${y}" x2="${OV.W}" y2="${y}" stroke="#fff" stroke-opacity=".7" stroke-width="1" stroke-dasharray="4 4"/><text class="gl" x="6" y="${y - 4}">${la}° N</text>`; });
+  OV.grid.lon.forEach(([lo, x]) => { s += `<line x1="${x}" y1="0" x2="${x}" y2="${OV.H}" stroke="#fff" stroke-opacity=".7" stroke-width="1" stroke-dasharray="4 4"/><text class="gl" x="${x + 4}" y="13">${-lo}° W</text>`; });
+  OV_ORDER.forEach(k => {
+    const u = OV_U[k], st = sel === k ? (chk ? (u.ok ? ' ok' : ' no') : ' sel') : '';
+    s += `<path class="ovu${st}" data-u="${k}" d="${OV.d[k]}" fill="${u.col}" stroke="#1B1B2F" stroke-width=".7" stroke-linejoin="round" role="button" tabindex="0" aria-pressed="${sel === k}" aria-label="${esc(u.n)}, ${esc(u.alter)}"/>`;
+  });
+  s += `<rect x="${OV.frame[0]}" y="${OV.frame[1]}" width="${OV.frame[2]}" height="${OV.frame[3]}" fill="none" stroke="#1B1B2F" stroke-width="2" stroke-dasharray="5 3" pointer-events="none"/><text class="gl b" x="${OV.frame[0] - 4}" y="${OV.frame[1] - 5}" text-anchor="end">Detailkarte (Aufgabe 2)</text>`;
+  Object.keys(OV.names).forEach(k => { const p = OV.names[k]; s += `<text class="isl" x="${p[0]}" y="${p[1]}">${esc(k)}</text>`; });
+  [['resolute', 'Resolute Bay'], ['grise', 'Grise Fiord'], ['bird', 'Bird Fiord']].forEach(([k, n]) => { const p = OV.pts[k]; s += `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#fff" stroke="#1B1B2F" stroke-width="2" pointer-events="none"/><text class="pl" x="${p[0] + 8}" y="${p[1] + 4}">${n}</text>`; });
+  s += `<g transform="translate(${OV.W - OV.scale200 - 16} ${OV.H - 34})"><path d="M0 0V8H${OV.scale200}V0" fill="none" stroke="#1B1B2F" stroke-width="2"/><text class="gl b" x="${OV.scale200 / 2}" y="22" text-anchor="middle">200 km</text></g>`;
+  return s + '</svg>';
+}
+function ovLegend(){
+  return OV_ORDER.map(k => { const u = OV_U[k]; return `<li><i style="background:${u.col}"></i><span><b>${esc(u.n)}</b><br>${esc(u.alter)}. ${esc(u.g)}.</span></li>`; }).join('');
+}
+function ovDraw(){
+  const sel = S.st.ovSel || null, chk = !!S.st.ovChecked;
+  $('#mapOv').innerHTML = ovSvg(sel, chk);
+  $('#legOv').innerHTML = ovLegend();
+  const u = sel ? OV_U[sel] : null;
+  $('#infoOv').innerHTML = u ? `<h3>${esc(u.n)}</h3><p class="small"><b>Alter:</b> ${esc(u.alter)}<br><b>Gestein:</b> ${esc(u.g)}</p>` : '<p class="small">Tippt auf einen Gesteinsgürtel der Karte.</p>';
+}
+function ovPick(k){ if (!OV_U[k]) return; S.st.ovSel = k; S.st.ovChecked = false; const v = $('#ovVerdict'); v.textContent = ''; v.className = 'verdict'; save(); ovDraw(); R.updateNav(); const e = $('#mapOv').querySelector('[data-u="' + k + '"]'); if (e) e.focus(); }
+$('#mapOv').addEventListener('click', e => { const p = e.target.closest('.ovu'); if (p) ovPick(p.dataset.u); });
+$('#mapOv').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const p = e.target.closest && e.target.closest('.ovu'); if (p) { e.preventDefault(); ovPick(p.dataset.u); } });
+$('#ovCheck').addEventListener('click', () => {
+  const v = $('#ovVerdict'), k = S.st.ovSel;
+  if (!k) { v.className = 'verdict no'; v.textContent = 'Tippt zuerst auf den Gesteinsgürtel, in dem ihr suchen wollt.'; return; }
+  S.st.ovChecked = true; save(); const u = OV_U[k];
+  if (u.ok) { v.className = 'verdict ok'; v.textContent = 'Gut gewählt: ' + u.why + ' Der Gürtel zieht sich aber über mehrere Inseln. Wo darin sucht ihr zuerst? Das klärt ihr in Aufgabe 2 und in den Filtern.'; }
+  else { v.className = 'verdict no'; v.textContent = 'Das passt noch nicht: ' + u.why + ' Vergleicht Alter und Milieu in der Legende mit eurem Suchfenster.'; }
+  ovDraw(); R.updateNav();
+});
+
 /* ===================== 2 Karte lesen ===================== */
 function facies(){
   const rows = [['Y', 'Jüngere Gesteine (Karbon bis Tertiär)', 'Schichtlücke darunter', '#A58E7C'], ['D', 'Hell-Gate-Formation, darüber Nordstrand Point', 'jünger als Fram (Famennium)', '#F2994A'], ['F', 'Fram-Formation', 'Frasnium (nach Pollen und Sporen)', '#F2C94C'], ['H', 'Hecla-Bay-Formation (mit Strathcona Fiord)', 'Givetium', '#D9A38A'], ['B', 'Bird-Fiord- und Blue-Fiord-Formation', 'Eifelium und älter, marin', '#9FD0DC']];
@@ -1290,7 +1392,7 @@ bindMap($('#mapK'), i => { S.st.selK = i; save(); redrawK(); });
 /* ===================== 3 Filter ===================== */
 const UORDER = ['B', 'H', 'F', 'D', 'Y'];
 const A_ITEMS = UORDER.map(k => ({id:k, who:'Einheit ' + k, text:`${UNITS[k].n}: ${STG[UNITS[k].st].n} (${STG[UNITS[k].st].ma}). ${UNITS[k].ageWhy[0].toUpperCase() + UNITS[k].ageWhy.slice(1)}.`, cat:UNITS[k].st === 'fra' ? 'ja' : 'nein',
-  why:UNITS[k].st === 'fra' ? 'Frasnium: im Zielfenster des Übergangs.' : (UNITS[k].st === 'giv' ? 'Givetium: für den Übergang meist zu früh (nur die Vorläufer).' : (UNITS[k].st === 'fam' ? 'Famennium: zu jung, dort gibt es schon Landwirbeltiere.' : (UNITS[k].st === 'eif' ? 'Eifelium und älter: viel zu alt.' : 'Karbon und jünger: kein Devon mehr.')))}));
+  why:UNITS[k].st === 'fra' ? 'Frasnium: im Zielfenster des Übergangs.' : (UNITS[k].st === 'giv' ? 'Givetium: für den Übergang meist zu früh (nur die Vorläufer).' : (UNITS[k].st === 'fam' ? 'Famennium: liegt nur mit seinem Anfang in der Lücke, dort leben schon Landwirbeltiere. Im Modell unwahrscheinlich.' : (UNITS[k].st === 'eif' ? 'Eifelium und älter: viel zu alt.' : 'Karbon und jünger: kein Devon mehr.')))}));
 const M_ITEMS = UORDER.map(k => ({id:k, who:'Einheit ' + k, text:`${UNITS[k].n}: ${UNITS[k].g}. Milieu: ${MILIEUS[UNITS[k].mil].n}.`, cat:UNITS[k].mil === 'fluss' ? 'ja' : 'nein',
   why:UNITS[k].mil === 'fluss' ? 'Flussebene: hier lebten und starben Tiere der Süßwasser-Flusslandschaft, und Überflutungen bettetten sie ein.' : (UNITS[k].mil === 'meer' ? 'Marin: ein Fleischflosser des Flusses liegt hier kaum. Marine Schichten gleichen Alters waren auch das Problem der Suche auf Melville Island 1999.' : 'Küstenebene mit Sümpfen und Kohle: kein Fluss-Milieu, im Modell unwahrscheinlich.')}));
 const JN = [{id:'ja', label:'passt'}, {id:'nein', label:'passt nicht'}];
@@ -1335,7 +1437,7 @@ function dugMap(){ const d = {}; S.st.seasons.forEach((s, k) => { (d[s.cell] = d
 function whyNot(x){
   const U = UNITS[x.u], f = factors(x);
   const list = [
-    {v:f.alt, t:U.st === 'fam' ? 'Das Gestein ist zu jung (Famennium): Dort gibt es schon Landwirbeltiere, nicht den Übergang.' : (U.st === 'giv' ? 'Das Gestein ist zu alt (Givetium): Dort liegen höchstens die Vorläufer.' : (U.st === 'eif' ? 'Das Gestein ist viel zu alt (Eifelium und älter).' : U.st === 'tou' ? 'Das Gestein ist viel zu jung (Karbon und jünger).' : `Das Gestein stammt aus dem ${STG[U.st].n} und liegt nicht im Zielfenster.`))},
+    {v:f.alt, t:U.st === 'fam' ? 'Das Gestein liegt am Ende der Lücke (Famennium): Dort gibt es schon Landwirbeltiere, der Übergang liegt eher früher.' : (U.st === 'giv' ? 'Das Gestein ist zu alt (Givetium): Dort liegen höchstens die Vorläufer.' : (U.st === 'eif' ? 'Das Gestein ist viel zu alt (Eifelium und älter).' : U.st === 'tou' ? 'Das Gestein ist viel zu jung (Karbon und jünger).' : `Das Gestein stammt aus dem ${STG[U.st].n} und liegt nicht im Zielfenster.`))},
     {v:f.mil, t:`Das Milieu passt nicht (${MILIEUS[U.mil].n}): Tiere der Flussebene wurden hier kaum eingebettet.`},
     {v:f.auf, t:x.cov === 'b' ? 'Boden und Tundra bedecken das Gestein: Man kommt kaum an die Schichten.' : 'Schutt bedeckt einen Teil der Schichten.'},
     {v:f.acc, t:'Der weite Weg kostet Zeit und Punkte.'}
@@ -1450,8 +1552,8 @@ function buildReport(){
   const st = funnel(), t = [];
   const g = GRENZEN.filter(x => S.st.grenzen[x.id]).map(x => `${S.st.grenzen[x.id] === x.cat ? '✓' : '✗'} „${x.text}“ → eure Antwort: ${S.st.grenzen[x.id] === 'ja' ? 'stimmt' : 'stimmt nicht'}`);
   t.push('BERICHT · Tiktaalik: Ein Fisch geht an Land (Südwest-Ellesmere-Insel)', 'Team: ' + q('gruppe'), 'Kurs und Datum: ' + q('kurs'), '', 'Leitfrage: ' + LEIT, '');
-  t.push('1 SUCHFENSTER', 'Zeitleiste: ' + TLC.map(x => x.s + ' → ' + (((S.st.tl || {})[x.id]) ? STG[S.st.tl[x.id]].n : 'nicht gelegt')).join('; '), 'Deutung: ' + q('zeit'), 'Gewählte Stufen (Gesteinsalter): ' + winText(), 'Vermutung: ' + q('verm'), `Sicherheit der Vorhersage (0 bis 100): vorher ${S.st.moved.v ? S.st.op.v : 'nicht eingestellt'}, nachher ${S.st.moved.n ? S.st.op.n : 'nicht eingestellt'}`, '');
-  t.push('2 KARTE LESEN', 'Lage der Einheit F: ' + q('lage'), 'Alter über die Schichtfolge: ' + q('vgl'), '');
+  t.push('1 SUCHFENSTER', 'Zeitachse: gesuchtes Tier eingeordnet bei ' + (((S.st.tl || {}).zone) ? ZONES.find(x => x.id === S.st.tl.zone).t + ' Mio. Jahre' : 'nicht eingeordnet'), 'Deutung: ' + q('zeit'), 'Gewählte Stufen (Gesteinsalter): ' + winText(), 'Vermutung: ' + q('verm'), `Sicherheit der Vorhersage (0 bis 100): vorher ${S.st.moved.v ? S.st.op.v : 'nicht eingestellt'}, nachher ${S.st.moved.n ? S.st.op.n : 'nicht eingestellt'}`, '');
+  t.push('2 KARTE LESEN', 'Übersichtskarte (schematisch): gewählter Gesteinsgürtel ' + (S.st.ovSel ? OV_U[S.st.ovSel].n + (OV_U[S.st.ovSel].ok ? ' (passt)' : ' (passt nicht)') : 'nicht gewählt'), 'Begründung: ' + q('ovbegr'), 'Lage der Einheit F: ' + q('lage'), 'Alter über die Schichtfolge: ' + q('vgl'), '');
   t.push('3 FILTER', st.map(s => `${s.l}: ${s.n} Felder`).join('; '), `Aufschluss: ${S.st.auf === 'o' ? 'nur offener Fels' : (S.st.auf === 's' ? 'Fels und Schutt' : 'auch Boden und Tundra')}; Zugang: ${S.st.acc === 'g' ? 'nur gut erreichbar' : 'auch weit entfernt'}`, 'Begründung: ' + q('filter'), '');
   t.push('4 FELDSAISON (Modellrechnung, keine Prognose der Wirklichkeit)', ...seasonLines(), `Budget verbraucht: ${'$'.repeat(spent())} (${spent()} von ${BUDGET} Punkten)`, 'Plan und Erwartung: ' + q('plan'), '');
   t.push('5 RÜCKBLICK', 'Grenzen der Methode (geprüft):', ...(g.length ? g : ['–']), 'Modellkritik: ' + q('kritik'));
@@ -1465,15 +1567,15 @@ $('#resetAll').addEventListener('click', () => { if (confirm('Wirklich alle Eing
 const VIEWS = ['start', 'karte', 'filter', 'feld', 'rueckblick', 'ergebnis'];
 const R = TV.router({views:VIEWS, tips:TIPS,
   done: () => ({
-    start: S.st.win.length > 0 && TLC.every(x => (S.st.tl || {})[x.id]) && !!TV.txt(S, 'zeit') && !!TV.txt(S, 'verm'),
-    karte: !!TV.txt(S, 'lage') && !!TV.txt(S, 'vgl'),
+    start: S.st.win.length > 0 && !!(S.st.tl || {}).zone && !!TV.txt(S, 'zeit') && !!TV.txt(S, 'verm'),
+    karte: !!S.st.ovChecked && S.st.ovSel === 'ob' && !!TV.txt(S, 'lage') && !!TV.txt(S, 'vgl'),
     filter: (S.st.candN || 0) > 0 && !!TV.txt(S, 'filter'),
     feld: S.st.seasons.length > 0 && !!TV.txt(S, 'plan'),
     rueckblick: Object.keys(S.st.grenzen).filter(k => k[0] === 'g').length >= GRENZEN.length && !!TV.txt(S, 'kritik'),
     ergebnis: !!TV.txt(S, 'gruppe')
   }),
   onView: v => {
-    if (v === 'karte') redrawK();
+    if (v === 'karte') { ovDraw(); redrawK(); }
     if (v === 'filter') renderFunnel();
     if (v === 'feld') { renderFunnel(); redrawD(); }
     if (v === 'rueckblick') { renderOpCmp(); renderRMap(); }
@@ -1481,7 +1583,7 @@ const R = TV.router({views:VIEWS, tips:TIPS,
   }});
 let navT; document.addEventListener('input', () => { clearTimeout(navT); navT = setTimeout(R.updateNav, 300); });
 TV.bindFields(S);
-renderTasks(); timeline(); winChips(); facies(); renderFacts(); renderCmp();
+renderTasks(); ovDraw(); zeitachse(); winChips(); facies(); renderFacts(); renderCmp();
 renderFunnel();
 R.route();
 })();

@@ -8,8 +8,8 @@ Die Karte zeigt ein Gebiet von 96 km × 64 km auf der **südwestlichen Ellesmere
 
 | Phase | Min. | Inhalt |
 |---|---|---|
-| 1 Suchfenster | 15 | vier Karten (Elpistostegiden, älteste Tetrapoden-Skelette, erste Wälder, das gesuchte Tier mit seinen Merkmalen) auf der Zeitleiste anordnen und daraus deuten, wann das Tier gelebt haben muss, daraus das Gesteinsalter als Suchfenster ableiten, Vermutung und Regler „Wie sicher ist die Vorhersage?“ |
-| 2 Karte lesen | 15 | Fünf Ebenen (Gestein, Alter, Milieu, Aufschluss, Zugang), Feldinfo, Schichtfolge (unten älter, oben jünger), Stolpersteine |
+| 1 Übergangsform | 15 | Fossilreihe auf der Zeitachse (Eusthenopteron und Panderichthys bei etwa 385 bis 380, Acanthostega bei etwa 365 Mio. Jahren): das gesuchte Tier in die Lücke einordnen und begründen, daraus das Gesteinsalter als Suchfenster ableiten, Vermutung und Regler „Wie sicher ist die Vorhersage?“ |
+| 2 Karte lesen | 20 | Aufgabe 1: schematische Übersichtskarte des Archipels (fünf Gesteinsgürtel, Gürtel zum Suchfenster wählen; frei gezeichnet, nicht kartiergenau). Aufgabe 2: Detailkarte mit fünf Ebenen (Gestein, Alter, Milieu, Aufschluss, Zugang), Feldinfo, Schichtfolge (unten älter, oben jünger), Stolpersteine |
 | 3 Filter | 15 | Milieu und Alter je Einheit beurteilen, Aufschluss und Zugang einstellen, Trichter von 79 Landfeldern zu den Kandidaten |
 | 4 Feldsaison | 20 | Sechs Punkte Budget, Prognose-Modell (Basis × Alter × Milieu × Aufschluss × Zugang), feste Zufallswerte für alle Teams, Feldbuch |
 | 5 Rückblick | 15 | Vier Faktenkacheln zum echten Fall, Karte mit euren Feldern und der echten Fundstelle, Vergleich Modell und Wirklichkeit, sechs Aussagen zu den Grenzen, Regler vorher und nachher, Modellkritik |

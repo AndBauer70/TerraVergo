@@ -175,7 +175,7 @@ window.ERDLABOR_ANSATZ={
   'hitzestadt/':['Systemkompetenz, Problem- und Lösungsorientierung','Materialien, Wirkungsgefüge, Kartenebenen und Planspiel in drei Stufen'],
   'speckguertel/':['Systemkompetenz und Modellbildung','Datenwerkstatt, Phasendiagramm, Wirkungsgefüge und Kalibrieren eines Modells'],
   'syndrome/':['Systemkompetenz und Raumbeispiele im Muster','Merkmalskarten im Raster der neun Sphären anordnen, Wirkungsgefüge, Überlagern'],
-  'fundort-prognose/':['Wissenschaftsorientierung: Prognose aus Geodaten und ihre Grenzen (Modellkritik)','Zeitleiste deuten, Kartenebenen lesen, Filtertrichter, Feldsaison mit Budget, Vergleich mit dem echten Fund, Modellkritik'],
+  'fundort-prognose/':['Wissenschaftsorientierung: Prognose aus Geodaten und ihre Grenzen (Modellkritik)','Fossilreihe auf der Zeitachse deuten, Gesteinsgürtel auf der Archipelkarte wählen, Kartenebenen lesen, Filtertrichter, Feldsaison mit Budget, Vergleich mit dem echten Fund, Modellkritik'],
   'Erdbeben/':['Physisch-geographischer Zugang zur Plattentektonik über echte, tagesaktuelle Geodaten','Datengestützte Kartenanalyse auf Weltkarte und 3D-Globus'],
   'expedition-sogapalag/':['Orientierung im simulierten Realraum','Kooperatives Problemlösen im Wechsel von Anweisung und Rückmeldung'],
   'stadtlabor/':['Stadt und Umland als verflochtener Raum','Karten aus dem Gedächtnis und Planen in Stufen nach Thinking Through Geography'],
