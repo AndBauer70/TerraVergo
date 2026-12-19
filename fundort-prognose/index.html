@@ -416,21 +416,6 @@ label>.hint{display:block;margin:.15rem 0 .35rem;font-weight:400}
 .chip.open{white-space:normal;line-height:1.3;padding:2px 10px}
 
 /* Zeitachse mit Fossilreihe */
-.zcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
-.zcard{border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:8px 10px;display:grid;gap:5px;align-content:start;font-size:.8rem;line-height:1.3}
-.zcard header{display:flex;gap:6px;align-items:center}
-.zcard header b{font-size:.88rem}
-.zb{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);background:#7FC4EE;font-weight:800;font-size:.75rem;flex:none}
-.zcard.q{border-style:dashed;background:#FFF8DC}.zcard.q .zb{background:#F2C94C}
-.zcard p{margin:0}
-.zpic{display:flex;gap:6px;align-items:center}.zpic svg{height:auto;max-width:100%}
-.zwrap{overflow-x:auto}
-.zachse{width:100%;min-width:640px;height:auto;display:block;border:2.5px solid var(--ink);border-radius:12px;background:#fff}
-.zone{cursor:pointer}.zone rect{fill:#fff;stroke:#1B1B2F;stroke-width:2}
-.zone:hover rect{fill:#FFF3C4}
-.zone:focus{outline:none}.zone:focus-visible rect{stroke-width:4;stroke:var(--men)}
-.zone.sel rect{fill:#FFE9A8}.zone.ok rect{fill:var(--good-t)}.zone.no rect{fill:var(--bad-t)}
-@media (max-width:820px){.zcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ovmap{border:2.5px solid var(--ink);border-radius:12px;overflow:hidden;background:#BFE3F5;line-height:0}
 .ovmap svg{width:100%;height:auto;display:block}
 .ovmap .ovu{cursor:pointer;outline:none}
@@ -449,6 +434,63 @@ label>.hint{display:block;margin:.15rem 0 .35rem;font-weight:400}
 .ovleg i{display:block;width:18px;height:18px;border:2px solid var(--ink);border-radius:4px;margin-top:2px}
 .hero{grid-template-areas:"owl title" "owl text"}
 @media (max-width:640px){.hero{grid-template-areas:"owl title" "text text"}}
+
+/* Navigation: Unterzeilen nur auf Seite 1 */
+.chap a{align-items:center}
+.chap .nt{display:grid;line-height:1.15}.chap small.sub{display:none;font-weight:600;font-size:.72rem;color:#4A5266}
+.chap.big{position:static;flex-wrap:wrap;overflow:visible;gap:8px;padding:10px}
+.chap.big a{flex:1 1 150px;border-radius:14px;padding:8px 10px 8px 8px;white-space:normal;align-items:flex-start;gap:8px}
+.chap.big .n{width:30px;height:30px;font-size:1.1rem;flex:none}
+.chap.big small.sub{display:block;margin-top:2px}
+/* Zeitleiste */
+.zcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.zcard{all:unset;box-sizing:border-box;cursor:pointer;border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:8px 10px;display:grid;gap:5px;align-content:start;font-size:.8rem;line-height:1.3;box-shadow:2px 2px 0 var(--ink)}
+.zcard:hover{background:#FFFBEA}
+.zcard:focus-visible,.pchip:focus-visible,.sbtn:focus-visible{outline:3px solid var(--men);outline-offset:2px}
+.zcard.q{border-style:dashed;background:#FFF8DC}
+.zcard.pick{background:#FFE9A8;box-shadow:0 0 0 3px var(--men)}
+.zcard.placed .zs{color:#1E7A3A}
+.zh{display:flex;gap:6px;align-items:center}.zh b{font-size:.88rem}
+.zb{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);background:#7FC4EE;font-weight:800;font-size:.78rem}
+.zcard.q .zb,.pchip.q .zb{background:#F2C94C}
+.zpic{display:flex;gap:6px;align-items:center}.zpic svg{height:auto;max-width:100%}
+.za{font-weight:800}.zs{font-size:.74rem;color:#4A5266;font-weight:700}
+.zhint{margin:10px 2px 8px;font-weight:600;font-size:.9rem;min-height:1.3em}
+.tlrail{border:2.5px solid var(--ink);border-radius:14px;background:#fff;padding:10px 10px 8px;display:grid;gap:0}
+.tlstages{position:relative;height:30px;margin-bottom:6px}
+.tls{position:absolute;top:0;bottom:0;border:2px solid var(--ink);display:grid;place-items:center;font-size:.75rem;overflow:hidden;white-space:nowrap}
+.tls+.tls{margin-left:-2px}
+.tlslots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:2.5px solid var(--ink);border-radius:10px;overflow:hidden;background:#FFFDF6}
+.slot{position:relative;min-height:120px;border-left:2px dashed #9AA3B5}.slot:first-child{border-left:0}
+.sbtn{all:unset;box-sizing:border-box;position:absolute;inset:0;cursor:pointer;display:block}
+.slot.armed .sbtn:hover,.slot.armed .sbtn:focus-visible{background:#FFF3C4}
+.slot.armed{background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(242,201,76,.16) 8px 16px)}
+.sl{position:absolute;left:0;right:0;top:4px;text-align:center;font-weight:800;font-size:.74rem;color:#4A5266;pointer-events:none}
+.sl small{display:none}
+.schips{position:absolute;left:3px;right:3px;top:30px;display:grid;gap:4px;pointer-events:none}
+.pchip{all:unset;box-sizing:border-box;pointer-events:auto;cursor:pointer;display:flex;gap:4px;align-items:center;border:2px solid var(--ink);border-radius:10px;background:#CDE6F5;padding:2px 4px 2px 2px;font-size:.64rem;font-weight:800;line-height:1.1;min-width:0}
+.pchip .zb{width:18px;height:18px;font-size:.66rem;border-width:1.5px}
+.pchip.q{background:#FFF3C4;border-style:dashed}
+.pchip .pn{overflow-wrap:anywhere}
+.pchip.pick{box-shadow:0 0 0 3px var(--men)}
+.pchip.ok{background:var(--good-t);border-color:#1E7A3A}.pchip.no{background:var(--bad-t);border-color:#B3261E}
+.tlaxis{position:relative;height:30px;margin:0 0 0 0}
+.tlline{position:absolute;left:0;right:0;top:5px;height:3px;background:var(--ink)}
+.tlt{position:absolute;top:10px;transform:translateX(-50%);font-size:.72rem;font-weight:700;color:#4A5266}
+.tlt::before{content:"";position:absolute;left:50%;top:-8px;width:2px;height:8px;background:var(--ink);transform:translateX(-50%)}
+.tlt:first-child{transform:none}.tlt:last-child{transform:translateX(-100%)}
+.tlcap{display:flex;justify-content:space-between;font-size:.72rem;font-weight:700;color:#4A5266}
+@media (max-width:820px){.zcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){
+  .tlstages,.tlaxis,.tlcap{display:none}
+  .tlslots{grid-template-columns:1fr}
+  .slot{min-height:54px;border-left:0;border-top:2px dashed #9AA3B5;display:grid;grid-template-columns:minmax(0,9.5em) 1fr;align-items:center}.slot:first-child{border-top:0}
+  .sl{position:static;text-align:left;padding:6px 8px;font-size:.8rem}.sl small{display:block;font-weight:600;font-size:.68rem}
+  .schips{position:static;display:flex;flex-wrap:wrap;padding:4px 6px 4px 0;gap:4px}
+  .sbtn{inset:0}
+  .pchip{font-size:.78rem}.pchip .zb{width:22px;height:22px;font-size:.78rem;border-width:2px}
+}
+.tlstages,.tlaxis{margin-left:2.5px;margin-right:2.5px}@media (max-width:700px){.tlstages,.tlaxis{margin:0}}
 
 </style>
 </head>
@@ -512,48 +554,26 @@ label>.hint{display:block;margin:.15rem 0 .35rem;font-weight:400}
     </div>
     <div class="tv-el-row" id="earthlab" hidden><a class="tv-el" href="../index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#7FC4EE"/><path d="M4 6c2-1 4 0 4 2s-2 2-1 4-2 3-3 1-1-6 0-7zM12 4c2 0 3 1 3 2s-2 1-1 3 0 3-1 2-2-3-2-4 0-3 1-3z" fill="#4FB24C" stroke="#1B1B2F" stroke-width=".8"/><circle cx="10" cy="10" r="8" fill="none" stroke="#1B1B2F" stroke-width="1.6"/></svg>Earth-Lab</a></div>
   </header>
-  <nav class="box chap" aria-label="Phasen" id="navList"><a href="#start" data-view="start"><span class="n">1</span>Übergangsform · 15′</a><a href="#karte" data-view="karte"><span class="n">2</span>Karte lesen · 20′</a><a href="#filter" data-view="filter"><span class="n">3</span>Filter · 15′</a><a href="#feld" data-view="feld"><span class="n">4</span>Feldsaison · 20′</a><a href="#rueckblick" data-view="rueckblick"><span class="n">5</span>Rückblick · 15′</a><a href="#ergebnis" data-view="ergebnis"><span class="n">✓</span>Bericht · 3′</a></nav>
+  <nav class="box chap" aria-label="Phasen" id="navList"><a href="#start" data-view="start"><span class="n">1</span><span class="nt">Übergangsform<small class="sub">Wann lebte sie?</small></span></a><a href="#karte" data-view="karte"><span class="n">2</span><span class="nt">Karte lesen<small class="sub">Gesteine, Alter, Milieu</small></span></a><a href="#filter" data-view="filter"><span class="n">3</span><span class="nt">Filter<small class="sub">Suchraum eingrenzen</small></span></a><a href="#feld" data-view="feld"><span class="n">4</span><span class="nt">Feldsaison<small class="sub">Graben mit Budget</small></span></a><a href="#rueckblick" data-view="rueckblick"><span class="n">5</span><span class="nt">Rückblick<small class="sub">Der echte Fall</small></span></a><a href="#ergebnis" data-view="ergebnis"><span class="n">✓</span><span class="nt">Bericht<small class="sub">Text kopieren oder drucken</small></span></a></nav>
 <main>
 
 <!-- 1 SUCHFENSTER -->
 <section class="box view" id="v-start">
-  <div class="grid2">
-    <div class="card" style="display:grid;gap:10px">
+  <div class="card" style="display:grid;gap:10px">
       <h2>Euer Auftrag <span class="chip min">Doppelstunde</span></h2>
       <p class="lead"><b>Leitfrage:</b> Wo im Gestein lässt sich ein Fossil aus einer bestimmten Zeit finden, und wie sicher kann man sich sein?</p>
       <div class="row"><span class="chip open">Schwerpunkt Inhalt: Erdgeschichte und Gesteinsalter</span><span class="chip open">Schwerpunkt Methode: Prognose mit Geodaten</span></div>
-    </div>
-    <div class="card" style="display:grid;gap:8px;align-content:start">
-      <h3>So arbeitet ihr</h3>
-      <ol class="start-steps" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
-        <li><span class="n">1</span><a href="#start">Übergangsform</a><span class="small">Wann lebte sie?</span></li>
-        <li><span class="n">2</span><a href="#karte">Karte lesen</a><span class="small">Gesteine, Alter, Milieu</span></li>
-        <li><span class="n">3</span><a href="#filter">Filter</a><span class="small">Suchraum eingrenzen</span></li>
-        <li><span class="n">4</span><a href="#feld">Feldsaison</a><span class="small">Graben mit Budget</span></li>
-        <li><span class="n">5</span><a href="#rueckblick">Rückblick</a><span class="small">Der echte Fall</span></li>
-      </ol>
-      <p class="small">Ihr plant wie das echte Team. In Phase 5 seht ihr, wo es wirklich gefunden hat. Die Küste der Karte ist echt, die Gesteinsgürtel sind schematisch.</p>
-    </div>
+      <p class="small">Ihr plant wie das echte Team. Die Phasen seht ihr oben: Dort steht, was euch jeweils erwartet. In Phase 5 seht ihr, wo das Team wirklich gefunden hat. Die Küste der Karte ist echt, die Gesteinsgürtel sind schematisch.</p>
   </div>
   <h2><span class="cn">1</span>Die Übergangsform suchen: Wann lebte sie? <span class="chip min">ca. 15 Min</span></h2>
   <p class="lead">Ein Fossil ist so alt wie das <b>Gestein</b>, in dem es liegt. Wer ein Fossil aus einer bestimmten Zeit sucht, braucht deshalb Gesteine der richtigen <b>Stufe</b> der Erdgeschichte. Das Devon (rund 419 bis 359 Mio. Jahre vor heute) heißt auch „Zeitalter der Fische“.</p>
   <div class="task" id="task-start"></div>
-  <h3 class="sub2">Aufgabe 1: Die Übergangsform auf der Zeitachse einordnen</h3>
-  <p class="hint">Drei Fossilien sind bekannt: zwei Fische mit Flossenknochen und ein Landwirbeltier mit Fingern. Das gesuchte Tier steht dazwischen, sein Alter kennt ihr nicht. Tippt auf den Zeitabschnitt, in dem es gelebt haben muss, und prüft eure Wahl.</p>
+  <h3 class="sub2">Die Zeitleiste: Fossilien einordnen</h3>
+  <p class="hint">Drei Fossilien sind bekannt: zwei Fische mit Flossenknochen und ein Landwirbeltier mit Fingern. Dazu kommt das gesuchte Tier, dessen Alter ihr nicht kennt. Tippt eine Karte an und dann das Zeitfach, in dem das Tier gelebt hat. Für das gesuchte Tier müsst ihr seine Merkmale deuten.</p>
   <div class="zeit" id="timeline"></div>
   <div class="row"><button class="btn primary small" type="button" id="tlCheck">Einordnung prüfen</button></div>
   <div class="verdict" id="tlVerdict" aria-live="polite"></div>
-  <label>Eure Deutung<span class="hint">In welchem Zeitraum muss das gesuchte Tier gelebt haben, und woraus folgt das? Nutzt die Merkmale der Fossilien.</span><textarea data-bind="zeit" placeholder="Das Tier muss vor … bis … Mio. Jahren gelebt haben, weil es Merkmale von … und von … hat …"></textarea></label>
-  <h3 class="sub2">Aufgabe 2: Suchfenster festlegen</h3>
-  <p class="hint">Ein Fossil ist so alt wie sein Gestein. Euer Zeitraum aus Aufgabe 1 gilt für das Fossil, jetzt geht es um das Gestein. Welche Stufen der Erdgeschichte decken ihn ab? Tippt die Stufe(n) an. Das Fenster bestimmt in Phase 3, welche Gesteine in Frage kommen.</p>
-  <div class="stagechips" id="winChips" role="group" aria-label="Stufen des Suchfensters"></div>
-  <div class="row"><button class="btn primary small" type="button" id="winCheck">Suchfenster prüfen</button></div>
-  <div class="verdict" id="winVerdict" aria-live="polite"></div>
-  <h3 class="sub2">Aufgabe 3: Vermutung</h3>
-  <div class="grid2">
-    <div class="card" style="display:grid;gap:8px"><b>Wie sicher lässt sich ein Fossilfund vorhersagen?</b><div id="op1"></div><p class="hint">Stellt den Regler ein, bevor ihr weiterarbeitet. Am Ende vergleicht ihr.</p></div>
-    <label>Eure Vermutung<span class="hint">Was muss ein Gestein haben, damit sich eine Grabung lohnt? Nennt mindestens zwei Eigenschaften.</span><textarea data-bind="verm" placeholder="Wir vermuten, dass man dort graben muss, wo … Außerdem muss das Gestein …"></textarea></label>
-  </div>
+  <label>Eure Deutung<span class="hint">In welchem Zeitraum muss das gesuchte Tier gelebt haben, und woraus folgt das? Nutzt die Merkmale der Fossilien. Welches Gesteinsalter ergibt sich daraus für die Suche?</span><textarea data-bind="zeit" placeholder="Das Tier muss vor … bis … Mio. Jahren gelebt haben, weil es Merkmale von … und von … hat. Gesucht sind deshalb Gesteine aus dem …"></textarea></label>
   <div class="row"><span class="spacer"></span><button class="btn small" type="button" id="resetAll">Alles zurücksetzen</button></div>
   <div class="next"><a class="btn" href="#karte">Weiter →</a></div>
 </section>
@@ -671,11 +691,8 @@ label>.hint{display:block;margin:.15rem 0 .35rem;font-weight:400}
   <div class="tblscroll"><table class="cmpt" id="cmpT"></table></div>
   <h3 class="sub2">Grenzen der Methode</h3>
   <div id="grenzen"></div>
-  <h3 class="sub2">Vermutung und Urteil</h3>
-  <div class="grid2">
-    <div class="card" style="display:grid;gap:8px"><b>Wie sicher lässt sich ein Fossilfund vorhersagen?</b><div id="op2"></div><div id="opCmp" class="small" aria-live="polite"></div></div>
-    <label>Modellkritik<span class="hint">Was zeigt unser Modell, und wo stößt es an Grenzen? Nennt zwei Grenzen und eine Verbesserung.</span><textarea data-bind="kritik" placeholder="Das Modell zeigt, dass … Eine Grenze ist …, weil … Realistischer wäre es, wenn …"></textarea></label>
-  </div>
+  <h3 class="sub2">Modellkritik</h3>
+  <label>Modellkritik<span class="hint">Was zeigt unser Modell, und wo stößt es an Grenzen? Nennt zwei Grenzen und eine Verbesserung.</span><textarea data-bind="kritik" placeholder="Das Modell zeigt, dass … Eine Grenze ist …, weil … Realistischer wäre es, wenn …"></textarea></label>
   <div class="next"><a class="btn" href="#ergebnis">Zum Bericht →</a></div>
 </section>
 
@@ -1091,7 +1108,7 @@ const usd = (n, tot) => '<span class="usd" aria-hidden="true">' + '$'.repeat(n) 
 const rank = {o:0, s:1, b:2};
 
 /* ===================== Zustand ===================== */
-const fresh = () => ({txt:{}, tl:{}, tlChecked:false, win:[], winChecked:false, op:{v:50, n:50}, moved:{v:false, n:false}, sA:{}, sM:{}, auf:'s', acc:'g', sel:null, seasons:[], grenzen:{}, layK:'unit', layD:'unit', selK:null, ovSel:null, ovChecked:false});
+const fresh = () => ({txt:{}, tl:{pl:{}}, tlChecked:false, win:[], sA:{}, sM:{}, auf:'s', acc:'g', sel:null, seasons:[], grenzen:{}, layK:'unit', layD:'unit', selK:null, ovSel:null, ovChecked:false});
 const S = TV.store('fundort-prognose-v1', fresh);
 const save = () => S.save();
 
@@ -1107,9 +1124,7 @@ const TIPS = {
 };
 const TASKS = {
   start: [
-    {t:'**Ordnet** das gesuchte Tier auf der Zeitachse zwischen den bekannten Fossilien ein und **deutet**, wann es gelebt haben muss.', afb:2},
-    {t:'**Bestimmt** daraus das Gesteinsalter für die Suche (Suchfenster).', afb:2},
-    {t:'**Formuliert** eine Vermutung, was ein Gestein für eine Grabung haben muss.', afb:2}
+    {t:'**Ordnet** alle Fossilien und die gesuchte Übergangsform auf der Zeitleiste ein und **deutet**, wann das gesuchte Tier gelebt haben muss. Daraus ergibt sich das Gesteinsalter für die Suche.', afb:2}
   ],
   karte: [
     {t:'**Bestimmt** auf der Übersichtskarte den Gesteinsgürtel, der zu eurem Suchfenster passt, und **begründet** die Wahl mit Alter und Milieu.', afb:2},
@@ -1128,7 +1143,7 @@ const TASKS = {
   rueck: [
     {t:'**Vergleicht** eure Grabungsfelder mit der echten Fundstelle und das Modell mit dem echten Fall.', afb:2},
     {t:'**Beurteilt** die Aussagen zu den Grenzen der Methode.', afb:3},
-    {t:'**Bewertet** die Vermutung vom Anfang und **übt** Modellkritik.', afb:3}
+    {t:'**Übt** Modellkritik: Was zeigt das Modell, wo stößt es an Grenzen?', afb:3}
   ],
 };
 const SOURCES = [
@@ -1160,14 +1175,12 @@ function renderTasks(){
 }
 
 /* ===================== 1 Suchfenster ===================== */
-/* ===================== Phase 1: Zeitachse mit Fossilreihe ===================== */
-const ZX = ma => 70 + (395 - ma) * 20;
-const ZONES = [
-  {id:'z1', a:395, b:385, t:'älter als 385', why:'Ein Tier mit Hals und beweglicher Brustflosse zeigt mehr Landmerkmale als Eusthenopteron und Panderichthys. Verlief die Entwicklung schrittweise, lebte es später als sie, nicht früher.'},
-  {id:'z2', a:385, b:380, t:'385 bis 380', why:'Das gesuchte Tier hat mehr Landmerkmale als Eusthenopteron und Panderichthys. Verlief die Entwicklung schrittweise, lebte es später als beide, nicht zur selben Zeit.'},
-  {id:'z3', a:380, b:365, t:'380 bis 365', ok:true},
-  {id:'z4', a:365, b:357, t:'jünger als 365', why:'Nach Acanthostega wäre es kein Übergang mehr: Acanthostega hat schon Gliedmaßen mit Fingern.'}
-];
+/* ===================== Phase 1: Zeitleiste mit Fossilkarten ===================== */
+/* Alter gerundet nach Nautilus (2016): Eusthenopteron und Panderichthys rund 385 bis 380, Acanthostega rund 365 Mio. Jahre. */
+const TL_A = 395, TL_B = 355;
+const TL_SLOTS = [395, 390, 385, 380, 375, 370, 365, 360].map(a => ({id:'s' + a, a, b:a - 5, t:`${a} bis ${a - 5}`}));
+const TL_ST = [['eif', 395, 387.7], ['giv', 387.7, 382.7], ['fra', 382.7, 372.2], ['fam', 372.2, 358.9], ['tou', 358.9, 355]];
+const TLP = ma => (TL_A - ma) / (TL_A - TL_B) * 100;
 const bodyE = '<path d="M6 26 Q14 12 40 13 Q75 12 100 22 L100 30 Q75 40 40 39 Q14 40 6 26Z" fill="#CDE6F5"/><path d="M100 22 L124 10 L118 26 L124 42 L100 30Z" fill="#CDE6F5"/><path d="M44 13 L52 3 L62 13Z M70 15 L78 6 L86 16Z M30 36 L26 47 L42 38Z" fill="#CDE6F5"/><circle cx="14" cy="24" r="1.8" fill="#1B1B2F" stroke="none"/>';
 const bodyP = '<path d="M4 27 Q8 20 28 20 Q70 18 104 25 L104 29 Q70 34 28 33 Q8 33 4 27Z" fill="#CDE6F5"/><path d="M104 25 L122 22 L120 27 L122 32 L104 29Z" fill="#CDE6F5"/><path d="M28 32 L24 42 L40 34Z" fill="#CDE6F5"/><circle cx="12" cy="24.5" r="1.6" fill="#1B1B2F" stroke="none"/>';
 const bodyA = '<path d="M6 26 Q14 14 40 15 Q76 14 100 24 L100 30 Q76 38 40 38 Q14 38 6 26Z" fill="#D6EBC8"/><path d="M100 24 L124 20 L124 36 L100 30Z" fill="#D6EBC8"/><path d="M34 36 L28 46 L36 47 L42 38Z M72 36 L68 46 L76 47 L80 37Z" fill="#D6EBC8"/><circle cx="14" cy="23" r="1.8" fill="#1B1B2F" stroke="none"/>';
@@ -1177,70 +1190,64 @@ const bones = '<path d="M6 42 L24 26" stroke-width="5"/><path d="M24 26 L40 16 M
 const finFish = bones + '<path d="M42 16 L66 7 M42 16 L68 17 M42 29 L68 28 M42 29 L66 39" stroke-width="1.2"/>';
 const finTet = bones + '<circle cx="43" cy="16" r="2.4" fill="#fff"/><circle cx="45" cy="29" r="2.4" fill="#fff"/>' + [6, 11, 16, 21, 26, 31, 36, 41].map(y => `<path d="M47 22 L66 ${y}" stroke-width="1.6"/>`).join('');
 const finQ = bones + '<text x="54" y="30" font-size="22" font-weight="800" fill="#1B1B2F" stroke="none" text-anchor="middle">?</text>';
+const TL_CARDS = [
+  {k:'E', nm:'<i>Eusthenopteron</i>', short:'Eusthenopteron', body:bodyE, fin:finFish, age:'≈ 385 bis 380 Mio. Jahre', txt:'Fleischflosser. Flosse mit einem Oberarm- und zwei Unterarmknochen, aber ohne Handgelenk und Finger.', ok:['s385'], why:'Eusthenopteron ist aus der Zeit von rund 385 bis 380 Mio. Jahren bekannt.'},
+  {k:'P', nm:'<i>Panderichthys</i>', short:'Panderichthys', body:bodyP, fin:finFish, age:'≈ 385 bis 380 Mio. Jahre', txt:'Flacher Kopf wie bei Landwirbeltieren, Flosse im Aufbau wie bei Eusthenopteron: noch ohne Handgelenk und Finger.', ok:['s385'], why:'Panderichthys ist aus der Zeit von rund 385 bis 380 Mio. Jahren bekannt.'},
+  {k:'Q', nm:'Das gesuchte Tier', short:'Gesuchtes Tier', body:bodyQ, fin:finQ, age:'Alter: ?', txt:'Hals und bewegliche Brustflosse wie bei Landwirbeltieren, aber Kiefer, Flossen und Schuppen wie bei Fischen.', q:true},
+  {k:'A', nm:'<i>Acanthostega</i>', short:'Acanthostega', body:bodyA, fin:finTet, age:'≈ 365 Mio. Jahre', txt:'Landwirbeltier (Tetrapode): Gliedmaßen mit Handgelenk und acht Fingern.', ok:['s370', 's365'], why:'Acanthostega wird auf rund 365 Mio. Jahre datiert. Das liegt an der Grenze der Fächer 370 bis 365 und 365 bis 360, beide Fächer gelten.'}
+];
+const TLC = {}; TL_CARDS.forEach(c => TLC[c.k] = c);
+const slotIdx = id => TL_SLOTS.findIndex(x => x.id === id);
+let tlSel = null;
+function tlJudge(){
+  const pl = (S.st.tl || {}).pl || {}, res = {}, ai = slotIdx(pl.A);
+  ['E', 'P', 'A'].forEach(k => { res[k] = TLC[k].ok.includes(pl[k]) ? '' : TLC[k].why; });
+  const qi = slotIdx(pl.Q);
+  if (qi < 0) res.Q = 'x';
+  else if (qi <= 2) res.Q = 'Das gesuchte Tier hat mehr Landmerkmale als Eusthenopteron und Panderichthys. Verlief die Entwicklung schrittweise, lebte es später als beide, nicht gleichzeitig oder früher.';
+  else if (ai >= 0 && qi > ai) res.Q = 'Nach Acanthostega wäre es kein Übergang mehr: Acanthostega hat schon Gliedmaßen mit Fingern.';
+  else if (ai >= 0 && qi === ai) res.Q = 'Das gesuchte Tier ist noch ein Übergang, Acanthostega hat schon Gliedmaßen mit Fingern. Es muss älter sein als Acanthostega, also in einem früheren Fach liegen.';
+  else res.Q = '';
+  return res;
+}
+function tlSetWin(){
+  const pl = (S.st.tl || {}).pl || {}, all = TL_CARDS.every(c => pl[c.k]);
+  const j = all ? tlJudge() : null;
+  S.st.win = (all && S.st.tlChecked && TL_CARDS.every(c => j[c.k] === '')) ? ['fra'] : [];
+}
 function zeitachse(){
-  const T = S.st.tl = S.st.tl || {}, chk = !!S.st.tlChecked, z = T.zone;
-  const card = (b, nm, body, fin, txt, q) => `<article class="zcard${q ? ' q' : ''}"><header><span class="zb">${b}</span><b>${nm}</b></header><div class="zpic">${ico(body, '0 0 130 50', 92)}${ico(fin, '0 0 70 50', 52)}</div><p>${txt}</p></article>`;
-  let h = `<div class="zcards">` +
-    card('E', '<i>Eusthenopteron</i>', bodyE, finFish, '<b>≈ 385 bis 380 Mio. Jahre.</b> Fleischflosser. Flosse mit einem Oberarm- und zwei Unterarmknochen, aber ohne Handgelenk und Finger.') +
-    card('P', '<i>Panderichthys</i>', bodyP, finFish, '<b>≈ 385 bis 380 Mio. Jahre.</b> Flacher Kopf wie bei Landwirbeltieren, Flosse im Aufbau wie bei E: noch ohne Handgelenk und Finger.') +
-    card('?', 'Das gesuchte Tier', bodyQ, finQ, '<b>Alter: ?</b> Hals und bewegliche Brustflosse wie bei Landwirbeltieren, aber Kiefer, Flossen und Schuppen wie bei Fischen.', true) +
-    card('A', '<i>Acanthostega</i>', bodyA, finTet, '<b>≈ 365 Mio. Jahre.</b> Landwirbeltier (Tetrapode): Gliedmaßen mit Handgelenk und acht Fingern.') +
-    `</div>`;
-  let s = `<svg viewBox="0 0 900 196" class="zachse" role="group" aria-label="Zeitachse von 395 bis 357 Millionen Jahren vor heute, links älter. Bekannt sind Eusthenopteron und Panderichthys bei 385 bis 380 und Acanthostega bei 365.">`;
-  [['eif', 395, 387.7], ['giv', 387.7, 382.7], ['fra', 382.7, 372.2], ['fam', 372.2, 358.9], ['tou', 358.9, 357]].forEach(([id, a, b]) => {
-    const g = STG[id], x = ZX(a), w = ZX(b) - ZX(a);
-    s += `<rect x="${x}" y="6" width="${w}" height="30" fill="${g.col}" stroke="#1B1B2F" stroke-width="1.6"/>`;
-    if (w > 60) s += `<text x="${x + w / 2}" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#1B1B2F">${id === 'eif' ? 'Eifelium' : esc(g.n)}</text>`;
-  });
-  s += `<line x1="70" y1="70" x2="838" y2="70" stroke="#1B1B2F" stroke-width="3"/><path d="M838 63 L850 70 L838 77Z" fill="#1B1B2F"/>`;
-  for (let m = 395; m >= 360; m -= 5) s += `<line x1="${ZX(m)}" y1="62" x2="${ZX(m)}" y2="78" stroke="#1B1B2F" stroke-width="2"/><text x="${ZX(m)}" y="98" text-anchor="middle" font-size="12" fill="#4A5266">${m}</text>`;
-  s += `<text x="70" y="114" font-size="11" font-weight="700" fill="#4A5266">← älter</text><text x="450" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#4A5266">Millionen Jahre vor heute</text><text x="838" y="114" text-anchor="end" font-size="11" font-weight="700" fill="#4A5266">jünger →</text>`;
-  if (chk && z === 'z3') s += `<line x1="${ZX(380)}" y1="70" x2="${ZX(365)}" y2="70" stroke="#1E7A3A" stroke-width="7" stroke-linecap="round"/>`;
-  s += `<rect x="${ZX(385)}" y="55" width="${ZX(380) - ZX(385)}" height="30" rx="7" fill="#7FC4EE" stroke="#1B1B2F" stroke-width="2.2"/><text x="${(ZX(385) + ZX(380)) / 2}" y="75" text-anchor="middle" font-size="14" font-weight="800" fill="#1B1B2F">E · P</text>`;
-  s += `<circle cx="${ZX(365)}" cy="70" r="15" fill="#7FC4EE" stroke="#1B1B2F" stroke-width="2.2"/><text x="${ZX(365)}" y="75" text-anchor="middle" font-size="14" font-weight="800" fill="#1B1B2F">A</text>`;
-  s += `<text x="${(ZX(380) + ZX(365)) / 2}" y="60" text-anchor="middle" font-size="22" font-weight="800" fill="#4A5266" letter-spacing="8">? ? ? ?</text>`;
-  ZONES.forEach(zn => {
-    const x = ZX(zn.a), w = ZX(zn.b) - ZX(zn.a), st = chk && z === zn.id ? (zn.ok ? ' ok' : ' no') : (z === zn.id ? ' sel' : '');
-    s += `<g class="zone${st}" data-z="${zn.id}" role="button" tabindex="0" aria-pressed="${z === zn.id}" aria-label="Zeitabschnitt ${esc(zn.t)} Millionen Jahre"><rect x="${x + 2}" y="124" width="${w - 4}" height="66" rx="8"/><text x="${x + w / 2}" y="150" text-anchor="middle" font-size="14" font-weight="800" fill="#1B1B2F">${esc(zn.t)}</text>` + (z === zn.id ? `<text x="${x + w / 2}" y="172" text-anchor="middle" font-size="12" font-weight="800" fill="#1B1B2F">Gesuchtes Tier</text>` : `<text x="${x + w / 2}" y="172" text-anchor="middle" font-size="11" fill="#4A5266">hier ablegen</text>`) + `</g>`;
-  });
-  s += `</svg>`;
-  const act = document.activeElement, keep = act && act.dataset && act.dataset.z && $('#timeline').contains(act) ? '.zone[data-z="' + act.dataset.z + '"]' : '';
-  $('#timeline').innerHTML = h + `<div class="zwrap">${s}</div><p class="small">Alter gerundet nach Nautilus (2016). Stufen nach der Zeitskala. Die Zeichnungen sind vereinfacht und nicht maßstäblich.</p>`;
+  const T = S.st.tl = S.st.tl || {}, pl = T.pl = T.pl || {}, chk = !!S.st.tlChecked, J = chk ? tlJudge() : {};
+  const here = k => pl[k] ? TL_SLOTS.find(x => x.id === pl[k]).t : '';
+  const cards = TL_CARDS.map(c => `<button type="button" class="zcard${c.q ? ' q' : ''}${tlSel === c.k ? ' pick' : ''}${pl[c.k] ? ' placed' : ''}" data-k="${c.k}" aria-pressed="${tlSel === c.k}"><span class="zh"><span class="zb">${c.k === 'Q' ? '?' : c.k}</span><b>${c.nm}</b></span><span class="zpic">${ico(c.body, '0 0 130 50', 92)}${ico(c.fin, '0 0 70 50', 52)}</span><span class="za">${c.age}</span><span class="zt">${c.txt}</span><span class="zs">${pl[c.k] ? 'Eingeordnet: ' + here(c.k) + ' Mio. J.' : 'Noch nicht eingeordnet'}</span></button>`).join('');
+  const stages = TL_ST.map(([id, a, b]) => { const g = STG[id]; return `<span class="tls" style="left:${TLP(a)}%;width:${TLP(b) - TLP(a)}%;background:${g.col}"><b>${id === 'eif' ? 'Eifelium' : id === 'tou' ? 'Karbon' : esc(g.n)}</b></span>`; }).join('');
+  const slots = TL_SLOTS.map(sl => {
+    const mine = TL_CARDS.filter(c => pl[c.k] === sl.id);
+    const stn = TL_ST.filter(([id, a, b]) => a > sl.b && b < sl.a).map(([id]) => id === 'eif' ? 'Eifelium' : id === 'tou' ? 'Karbon' : STG[id].n).join(', ');
+    return `<div class="slot${tlSel ? ' armed' : ''}"><button type="button" class="sbtn" data-s="${sl.id}" aria-label="Zeitfach ${sl.t} Millionen Jahre vor heute${tlSel ? ': ' + TLC[tlSel].short + ' hier ablegen' : ''}"></button><span class="sl" aria-hidden="true">${sl.t}<small>${esc(stn)}</small></span><span class="schips">${mine.map(c => `<button type="button" class="pchip${c.q ? ' q' : ''}${chk ? (J[c.k] === '' ? ' ok' : ' no') : ''}${tlSel === c.k ? ' pick' : ''}" data-k="${c.k}" aria-label="${esc(c.short)}, eingeordnet bei ${sl.t}. Antippen zum Verschieben"><span class="zb">${c.k === 'Q' ? '?' : c.k}</span><span class="pn">${esc(c.short)}</span></button>`).join('')}</span></div>`;
+  }).join('');
+  const ticks = TL_SLOTS.map(sl => sl.a).concat([TL_B]).map(m => `<span class="tlt" style="left:${TLP(m)}%">${m}</span>`).join('');
+  const hint = tlSel ? `<b>${esc(TLC[tlSel].short)}</b> ist gewählt. Tippt jetzt auf das Zeitfach, in dem es gelebt hat.` : (TL_CARDS.every(c => pl[c.k]) ? 'Alle Karten sind eingeordnet. Prüft eure Einordnung oder verschiebt eine Karte.' : 'Tippt eine Karte an und dann das passende Zeitfach. Das gesuchte Tier kennt ihr noch nicht: Deutet seine Merkmale.');
+  const act = document.activeElement, keep = act && act.closest && $('#timeline').contains(act) ? (act.dataset.s ? `.sbtn[data-s="${act.dataset.s}"]` : (act.classList.contains('pchip') ? `.pchip[data-k="${act.dataset.k}"]` : (act.dataset.k ? `.zcard[data-k="${act.dataset.k}"]` : ''))) : '';
+  $('#timeline').innerHTML = `<div class="zcards" role="group" aria-label="Fossilkarten">${cards}</div><p class="zhint" aria-live="polite">${hint}</p><div class="tlrail" role="group" aria-label="Zeitleiste von 395 bis 355 Millionen Jahren vor heute, links älter"><div class="tlstages" aria-hidden="true">${stages}</div><div class="tlslots">${slots}</div><div class="tlaxis" aria-hidden="true"><span class="tlline"></span>${ticks}</div><div class="tlcap" aria-hidden="true"><span>← älter</span><b>Millionen Jahre vor heute</b><span>jünger →</span></div></div><p class="small">Alter gerundet nach Nautilus (2016). Stufen nach der Zeitskala. Die Zeichnungen sind vereinfacht und nicht maßstäblich.</p>`;
   if (keep) { const e = $('#timeline').querySelector(keep); if (e) e.focus(); }
 }
-function zeitChanged(){ S.st.tlChecked = false; const v = $('#tlVerdict'); v.textContent = ''; v.className = 'verdict'; save(); zeitachse(); R.updateNav(); }
-$('#timeline').addEventListener('click', e => { const g = e.target.closest('.zone'); if (g) { S.st.tl.zone = g.dataset.z; zeitChanged(); } });
-$('#timeline').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const g = e.target.closest && e.target.closest('.zone'); if (g) { e.preventDefault(); S.st.tl.zone = g.dataset.z; zeitChanged(); } });
+function zeitChanged(){ S.st.tlChecked = false; tlSetWin(); const v = $('#tlVerdict'); v.textContent = ''; v.className = 'verdict'; save(); zeitachse(); R.updateNav(); }
+$('#timeline').addEventListener('click', e => {
+  const sb = e.target.closest('.sbtn'), c = e.target.closest('.zcard, .pchip');
+  if (c && c.classList.contains('pchip') && tlSel && tlSel !== c.dataset.k) { S.st.tl.pl[tlSel] = c.closest('.slot').querySelector('.sbtn').dataset.s; tlSel = null; zeitChanged(); return; }
+  if (c) { tlSel = tlSel === c.dataset.k ? null : c.dataset.k; zeitachse(); return; }
+  if (sb && tlSel) { S.st.tl.pl[tlSel] = sb.dataset.s; tlSel = null; zeitChanged(); }
+});
 $('#tlCheck').addEventListener('click', () => {
-  const T = S.st.tl || {}, v = $('#tlVerdict');
-  if (!T.zone) { v.className = 'verdict no'; v.textContent = 'Tippt zuerst auf den Zeitabschnitt, in dem das gesuchte Tier gelebt haben muss.'; return; }
-  S.st.tlChecked = true; save();
-  const zn = ZONES.find(x => x.id === T.zone);
-  if (zn.ok) { v.className = 'verdict ok'; v.textContent = 'Gut gedeutet: Das gesuchte Tier hat Merkmale von Fischen und von Landwirbeltieren. Es passt in die Lücke zwischen Panderichthys (≈ 385 bis 380 Mio. Jahre) und Acanthostega (≈ 365 Mio. Jahre), also in die Zeit von etwa 380 bis 365 Mio. Jahren. Gesucht sind Gesteine dieses Alters. Das gilt, wenn die Entwicklung schrittweise verlief; spätere Funde wie die Trittsiegel von Zachełmie (Polen, rund 395 Mio. Jahre) zeigen, dass dies ein Arbeitsmodell ist.'; }
-  else { v.className = 'verdict no'; v.textContent = 'Das passt noch nicht: ' + zn.why; }
-  zeitachse();
+  const T = S.st.tl || {}, pl = T.pl || {}, v = $('#tlVerdict');
+  const miss = TL_CARDS.filter(c => !pl[c.k]);
+  if (miss.length) { v.className = 'verdict no'; v.textContent = 'Ordnet zuerst alle vier Karten ein. Es fehlt: ' + miss.map(c => c.short).join(', ') + '.'; return; }
+  S.st.tlChecked = true; tlSetWin(); save();
+  const J = tlJudge(), bad = TL_CARDS.filter(c => J[c.k] !== '');
+  if (!bad.length) { v.className = 'verdict ok'; v.textContent = 'Gut eingeordnet: Das gesuchte Tier hat Merkmale von Fischen und von Landwirbeltieren. Es passt in die Lücke zwischen Panderichthys (≈ 385 bis 380 Mio. Jahre) und Acanthostega (≈ 365 Mio. Jahre), also in die Zeit von etwa 380 bis 365 Mio. Jahren. Gesucht sind Gesteine dieses Alters: Diese Lücke liegt im Frasnium (382,7 bis 372,2 Mio. Jahre) und im Beginn des Famennium. Im Famennium leben schon die ersten Landwirbeltiere, deshalb sucht euer Modell im Frasnium. Das gilt, wenn die Entwicklung schrittweise verlief; spätere Funde wie die Trittsiegel von Zachełmie (Polen, rund 395 Mio. Jahre) zeigen, dass dies ein Arbeitsmodell ist.'; }
+  else { v.className = 'verdict no'; v.textContent = 'Das passt noch nicht: ' + bad.map(c => c.short + ': ' + J[c.k]).join(' '); }
+  zeitachse(); R.updateNav();
 });
-function winChips(){
-  $('#winChips').innerHTML = STAGES.map(s => `<button type="button" data-id="${s.id}" aria-pressed="${S.st.win.includes(s.id)}">${esc(s.n)}<small>${esc(s.ma)}</small></button>`).join('');
-  $$('#winChips button').forEach(b => b.addEventListener('click', () => {
-    const id = b.dataset.id, i = S.st.win.indexOf(id);
-    if (i >= 0) S.st.win.splice(i, 1); else S.st.win.push(id);
-    S.st.winChecked = false; $('#winVerdict').textContent = ''; $('#winVerdict').className = 'verdict';
-    b.setAttribute('aria-pressed', i < 0); save(); R.updateNav();
-  }));
-}
-$('#winCheck').addEventListener('click', () => {
-  const w = S.st.win, v = $('#winVerdict');
-  S.st.winChecked = true; save();
-  if (!w.length) { v.className = 'verdict no'; v.textContent = 'Noch keine Stufe gewählt.'; return; }
-  const fra = w.includes('fra'), fam = w.includes('fam'), giv = w.includes('giv'), other = w.some(x => x === 'eif' || x === 'tou');
-  if (fra && fam && !giv && !other) { v.className = 'verdict ok'; v.textContent = 'Gut: Die Lücke von 380 bis 365 Mio. Jahren liegt im jüngeren Teil des Frasnium (bis 372,2) und im Beginn des Famennium (ab 372,2). Beide Stufen kommen in Frage. In Phase 3 prüft ihr, welche Gesteinseinheiten der Karte dazugehören.'; }
-  else if (fra && !fam && !giv && !other) { v.className = 'verdict ok'; v.textContent = 'Gut: Etwa die Hälfte der Lücke (380 bis 372,2 Mio. Jahre) liegt im Frasnium. Die andere Hälfte (372,2 bis 365) liegt schon im Famennium, dort leben bald die ersten Landwirbeltiere. Mit nur dem Frasnium schließt ihr den späteren Teil bewusst aus. Begründet das in Phase 3.'; }
-  else if (fra || fam) { v.className = 'verdict ok'; v.textContent = (fra && fam ? 'Frasnium und Famennium sind dabei. ' : (fam ? 'Das Famennium liegt nur mit seinem Anfang (372,2 bis 365) in der Lücke, der ältere Teil (380 bis 372,2) liegt im Frasnium. ' : 'Das Frasnium ist dabei. ')) + 'Jede weitere Stufe vergrößert den Suchraum, aber nicht die Chance: Das Givetium ist meist zu früh (dort leben die Fische E und P bis 385 bis 380 Mio. Jahre), Eifelium und Karbon passen gar nicht.'; }
-  else { v.className = 'verdict no'; v.textContent = 'Weder Frasnium noch Famennium gewählt. Die Lücke liegt zwischen 380 und 365 Mio. Jahren. Welche Stufen decken diesen Zeitraum ab? Die Mio.-Jahre-Angaben stehen in den Knöpfen.'; }
-});
-TV.opline($('#op1'), {key:'v', data:S.st.op, save, left:'reiner Zufall', right:'fast sicher', aria:'Wie sicher lässt sich ein Fossilfund vorhersagen? Vorher'});
-$('#op1 input').addEventListener('input', () => { S.st.moved.v = true; save(); });
 
 /* ===================== Kartenbaustein ===================== */
 const CS = 56, MX = 28, MY = 22;
@@ -1421,7 +1428,7 @@ function renderFunnel(){
   S.st.candN = last.n;
   $('#funnel').innerHTML = st.map(s => `<div class="frow"><b>${esc(s.l)}</b><div class="bar" role="img" aria-label="${s.n} Felder"><i style="width:${Math.round(100 * s.n / LAND.length)}%"></i></div><span class="n">${s.n} <span class="small">${s.out ? '−' + esc(s.out.split(' ')[0]) : ''}</span></span></div>`).join('');
   const msg = $('#funMsg');
-  if (!S.st.win.length) { msg.className = 'msg no'; msg.textContent = 'Legt zuerst in Phase 1 ein Suchfenster fest.'; }
+  if (!S.st.win.length) { msg.className = 'msg no'; msg.textContent = 'Ordnet zuerst in Phase 1 die Fossilien richtig auf der Zeitleiste ein, daraus ergibt sich das Suchfenster.'; }
   else if (UORDER.some(k => !S.st.sM[k])) { msg.className = 'msg no'; msg.textContent = 'Beurteilt für Filter 1 alle fünf Einheiten, sonst bleiben unbeurteilte Einheiten draußen.'; }
   else if (!last.n) { msg.className = 'msg no'; msg.textContent = 'Kein Feld übrig. Sind die Filter zu streng? Prüft Milieu-Urteile, Suchfenster, Aufschluss und Zugang.'; }
   else { msg.className = 'msg ok'; msg.textContent = `${last.n} Kandidatenfelder von ${LAND.length} Landfeldern.`; }
@@ -1533,17 +1540,9 @@ const GRENZEN = [
   {id:'g6', text:'Wer nur dort sucht, wo die Regel passt, findet auch nur dort.', cat:'ja', why:'Filter lenken die Stichprobe. Neue Funde können Annahmen über Zeit und Milieu verschieben.'}
 ];
 TV.sorter($('#grenzen'), {items:GRENZEN, cats:[{id:'ja', label:'stimmt'}, {id:'nein', label:'stimmt nicht'}], data:S.st.grenzen, save:() => { save(); R.updateNav(); }});
-TV.opline($('#op2'), {key:'n', data:S.st.op, save, left:'reiner Zufall', right:'fast sicher', aria:'Wie sicher lässt sich ein Fossilfund vorhersagen? Nachher'});
-$('#op2 input').addEventListener('input', () => { S.st.moved.n = true; save(); renderOpCmp(); });
-function renderOpCmp(){
-  const h = $('#opCmp'), a = S.st.op.v, b = S.st.op.n;
-  if (!S.st.moved.v || !S.st.moved.n) { h.textContent = S.st.moved.v ? 'Stellt den Regler jetzt neu ein, dann seht ihr den Vergleich.' : 'Der Regler am Anfang (Phase 1) wurde nicht bewegt. Stellt ihn dort ein, dann vergleicht ihr.'; return; }
-  h.textContent = `Vorher ${a}, nachher ${b} (0 = reiner Zufall, 100 = fast sicher). ${b > a ? 'Ihr traut der Prognose jetzt mehr zu.' : (b < a ? 'Ihr seid jetzt vorsichtiger.' : 'Eure Einschätzung blieb gleich.')} Begründet das in der Modellkritik.`;
-}
-
 /* ===================== Bericht ===================== */
 const q = k => TV.txt(S, k) || '–';
-function winText(){ return S.st.win.length ? S.st.win.map(id => STG[id].n).join(', ') : 'nicht festgelegt'; }
+function winText(){ return S.st.win.length ? S.st.win.map(id => STG[id].n + ' (' + STG[id].ma + ')').join(', ') : 'nicht festgelegt'; }
 function seasonLines(){
   if (!S.st.seasons.length) return ['Noch keine Feldsaison.'];
   return S.st.seasons.map((s, k) => { const o = seasonText(s); return `Saison ${k + 1}: Feld ${CELLS[s.cell].name}, Prognose ${de(100 * s.p, 0)} %, Ergebnis: ${o.t}${s.out === 'fund' ? '' : '. ' + o.d.replace(/^Feld \S+: /, '')}`; });
@@ -1552,7 +1551,8 @@ function buildReport(){
   const st = funnel(), t = [];
   const g = GRENZEN.filter(x => S.st.grenzen[x.id]).map(x => `${S.st.grenzen[x.id] === x.cat ? '✓' : '✗'} „${x.text}“ → eure Antwort: ${S.st.grenzen[x.id] === 'ja' ? 'stimmt' : 'stimmt nicht'}`);
   t.push('BERICHT · Tiktaalik: Ein Fisch geht an Land (Südwest-Ellesmere-Insel)', 'Team: ' + q('gruppe'), 'Kurs und Datum: ' + q('kurs'), '', 'Leitfrage: ' + LEIT, '');
-  t.push('1 SUCHFENSTER', 'Zeitachse: gesuchtes Tier eingeordnet bei ' + (((S.st.tl || {}).zone) ? ZONES.find(x => x.id === S.st.tl.zone).t + ' Mio. Jahre' : 'nicht eingeordnet'), 'Deutung: ' + q('zeit'), 'Gewählte Stufen (Gesteinsalter): ' + winText(), 'Vermutung: ' + q('verm'), `Sicherheit der Vorhersage (0 bis 100): vorher ${S.st.moved.v ? S.st.op.v : 'nicht eingestellt'}, nachher ${S.st.moved.n ? S.st.op.n : 'nicht eingestellt'}`, '');
+  const pl1 = (S.st.tl || {}).pl || {}, tlTxt = TL_CARDS.map(c => c.short + ': ' + (pl1[c.k] ? TL_SLOTS.find(x => x.id === pl1[c.k]).t + ' Mio. Jahre' : 'nicht eingeordnet')).join('; ');
+  t.push('1 ÜBERGANGSFORM UND SUCHFENSTER', 'Zeitleiste: ' + tlTxt, 'Einordnung geprüft: ' + (S.st.tlChecked && S.st.win.length ? 'ja, passt' : 'noch nicht richtig'), 'Deutung: ' + q('zeit'), 'Gesteinsalter für die Suche: ' + winText(), '');
   t.push('2 KARTE LESEN', 'Übersichtskarte (schematisch): gewählter Gesteinsgürtel ' + (S.st.ovSel ? OV_U[S.st.ovSel].n + (OV_U[S.st.ovSel].ok ? ' (passt)' : ' (passt nicht)') : 'nicht gewählt'), 'Begründung: ' + q('ovbegr'), 'Lage der Einheit F: ' + q('lage'), 'Alter über die Schichtfolge: ' + q('vgl'), '');
   t.push('3 FILTER', st.map(s => `${s.l}: ${s.n} Felder`).join('; '), `Aufschluss: ${S.st.auf === 'o' ? 'nur offener Fels' : (S.st.auf === 's' ? 'Fels und Schutt' : 'auch Boden und Tundra')}; Zugang: ${S.st.acc === 'g' ? 'nur gut erreichbar' : 'auch weit entfernt'}`, 'Begründung: ' + q('filter'), '');
   t.push('4 FELDSAISON (Modellrechnung, keine Prognose der Wirklichkeit)', ...seasonLines(), `Budget verbraucht: ${'$'.repeat(spent())} (${spent()} von ${BUDGET} Punkten)`, 'Plan und Erwartung: ' + q('plan'), '');
@@ -1567,7 +1567,7 @@ $('#resetAll').addEventListener('click', () => { if (confirm('Wirklich alle Eing
 const VIEWS = ['start', 'karte', 'filter', 'feld', 'rueckblick', 'ergebnis'];
 const R = TV.router({views:VIEWS, tips:TIPS,
   done: () => ({
-    start: S.st.win.length > 0 && !!(S.st.tl || {}).zone && !!TV.txt(S, 'zeit') && !!TV.txt(S, 'verm'),
+    start: S.st.win.length > 0 && !!TV.txt(S, 'zeit'),
     karte: !!S.st.ovChecked && S.st.ovSel === 'ob' && !!TV.txt(S, 'lage') && !!TV.txt(S, 'vgl'),
     filter: (S.st.candN || 0) > 0 && !!TV.txt(S, 'filter'),
     feld: S.st.seasons.length > 0 && !!TV.txt(S, 'plan'),
@@ -1575,15 +1575,16 @@ const R = TV.router({views:VIEWS, tips:TIPS,
     ergebnis: !!TV.txt(S, 'gruppe')
   }),
   onView: v => {
+    $('#navList').classList.toggle('big', v === 'start');
     if (v === 'karte') { ovDraw(); redrawK(); }
     if (v === 'filter') renderFunnel();
     if (v === 'feld') { renderFunnel(); redrawD(); }
-    if (v === 'rueckblick') { renderOpCmp(); renderRMap(); }
+    if (v === 'rueckblick') renderRMap();
     if (v === 'ergebnis') renderReport();
   }});
 let navT; document.addEventListener('input', () => { clearTimeout(navT); navT = setTimeout(R.updateNav, 300); });
 TV.bindFields(S);
-renderTasks(); ovDraw(); zeitachse(); winChips(); facies(); renderFacts(); renderCmp();
+tlSetWin(); renderTasks(); ovDraw(); zeitachse(); facies(); renderFacts(); renderCmp();
 renderFunnel();
 R.route();
 })();
