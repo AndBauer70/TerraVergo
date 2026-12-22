@@ -1,5 +1,5 @@
 // Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-22. Nicht von Hand ändern.
-window.TV_LK={"salz":"2Dn02uuHV5cKXjcR/UWiLA==","iter":600000,"id":"c5e59e73f442","pruef":{"iv":"DKNLrgDRvTqrquBX","ct":"ifTq1OVSTiAbIpzwdhSTZWSb3qwUg00qPN/Zq9cA5EcAWo+h51U="}};
+window.TV_LK={"salz":"cX+pTCi6P/PqR+zeOsZ1iA==","iter":600000,"id":"2d4bded3e325","pruef":{"iv":"8n6I3l5b76UH/9SD","ct":"JU/3jSWBur/P81iY4kFbm9aRbnIKBEsy4s+Dw53VGSZGUadngxI="}};
 window.TV_DOKUMENTE=[
  {
   "id": "erdbeben",
@@ -625,7 +625,7 @@ window.TV_DOKUMENTE=[
     "titel": "Begleitheft · Volle Netze",
     "href": "volle-netze/begleitheft.html",
     "typ": "html",
-    "kb": 135
+    "kb": 136
    }
   ],
   "offen": []
