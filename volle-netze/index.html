@@ -324,6 +324,19 @@ dialog .db{padding:16px 18px;max-height:75vh;overflow:auto;display:grid;gap:12px
 .vn-netrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:2.5px solid var(--ink);border-left:10px solid var(--c);border-radius:12px;padding:6px 10px;background:#fff}
 .vn-netrow b{flex:1}
 .vn-own td{background:var(--narr)!important;font-weight:800}
+.vn-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.vn-mode{display:grid;gap:4px;text-align:left;border:3px solid var(--ink);border-radius:16px;background:#fff;padding:14px 16px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;font:inherit;color:var(--ink)}
+.vn-mode .ic{font-size:2rem;line-height:1}
+.vn-mode b{font-family:var(--f-comic);font-weight:400;font-size:1.45rem;letter-spacing:.04em}
+.vn-mode[aria-pressed=true]{background:var(--narr);box-shadow:4px 4px 0 var(--logo);outline:3px solid var(--logo)}
+.vn-myname{width:100%;max-width:360px;border:2.5px solid var(--ink);border-radius:10px;padding:8px 10px;font-size:1rem}
+.vn-play{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.vn-play{grid-template-columns:1fr}}
+.vn-others{display:grid;gap:10px}
+.vn-others>b{font-size:1.05rem}
+.vn-other{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;border:2.5px solid var(--ink);border-left:12px solid var(--c);border-radius:12px;background:#fff;padding:8px 12px}
+.vn-other .nm{flex:1 1 140px;font-weight:800}
+.vn-other .row{flex-basis:100%}
 .vn-join{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .legend i{display:inline-block;width:22px;height:5px;border-radius:3px}
 @media (max-width:640px){.vn-zone.hafen output{margin-right:44px}.vn-big{font-size:1.5rem}}
@@ -388,7 +401,7 @@ dialog .db{padding:16px 18px;max-height:75vh;overflow:auto;display:grid;gap:12px
       <div class="stitle">Das Fischerei-Spiel: Wer bringt den größten Fang nach Hause?</div>
     </div>
     <div class="htext">
-      <div class="tagline">Euer Auftrag: Macht eure Crew zum erfolgreichsten Fischereibetrieb im Hafen! <span class="muted">Rollenspiel für 2 bis 6 Crews, Jahrgang 7 bis 10, eine Doppelstunde.</span></div>
+      <div class="tagline">Euer Auftrag: Macht eure Crew zum erfolgreichsten Fischereibetrieb im Hafen! <span class="muted">Allein gegen Computer-Crews oder zu zweit mit zwei Tablets, Jahrgang 7 bis 10, eine Doppelstunde.</span></div>
       <div class="bubble" id="tip" aria-live="polite"></div>
     </div>
     <div class="hbtns">
@@ -397,7 +410,7 @@ dialog .db{padding:16px 18px;max-height:75vh;overflow:auto;display:grid;gap:12px
     </div>
     <div class="tv-el-row" id="earthlab" hidden><a class="tv-el" href="../index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#7FC4EE"/><path d="M4 6c2-1 4 0 4 2s-2 2-1 4-2 3-3 1-1-6 0-7zM12 4c2 0 3 1 3 2s-2 1-1 3 0 3-1 2-2-3-2-4 0-3 1-3z" fill="#4FB24C" stroke="#1B1B2F" stroke-width=".8"/><circle cx="10" cy="10" r="8" fill="none" stroke="#1B1B2F" stroke-width="1.6"/></svg>Zum Earth-Lab</a></div>
   </header>
-  <nav class="box chap" aria-label="Phasen" id="navList"><a href="#start" data-view="start"><span class="n">0</span>Start</a><a href="#crews" data-view="crews"><span class="n">1</span>Crews</a><a href="#see" data-view="see"><span class="n">2</span>Auf See</a><a href="#auswertung" data-view="auswertung"><span class="n">3</span>Auswertung</a><a href="#nachdenken" data-view="nachdenken"><span class="n">4</span>Nachdenken</a><a href="#ergebnis" data-view="ergebnis"><span class="n">✓</span>Ergebnis</a></nav>
+  <nav class="box chap" aria-label="Phasen" id="navList"><a href="#start" data-view="start"><span class="n">0</span>Start</a><a href="#crews" data-view="crews"><span class="n">1</span>Spielart</a><a href="#see" data-view="see"><span class="n">2</span>Auf See</a><a href="#auswertung" data-view="auswertung"><span class="n">3</span>Auswertung</a><a href="#nachdenken" data-view="nachdenken"><span class="n">4</span>Nachdenken</a><a href="#ergebnis" data-view="ergebnis"><span class="n">✓</span>Ergebnis</a></nav>
 <main>
 
 <!-- 0 START -->
@@ -436,7 +449,7 @@ dialog .db{padding:16px 18px;max-height:75vh;overflow:auto;display:grid;gap:12px
       <p>Jede Tonne Fisch bringt 20 Taler. Davon gehen die Kosten der Boote ab. Dann beginnt das nächste Jahr. Nach dem letzten Jahr wird abgerechnet.</p>
     </div>
   </div>
-  <div class="helpbox vn-join"><span><b>Spielt ihr an eigenen Tablets im selben WLAN?</b> Die Spielleitung startet das Spiel an ihrem Gerät. Jede Crew öffnet diese Seite auf ihrem Tablet und tippt hier:</span><a class="btn primary" href="#crew">📱 Als Crew beitreten</a></div>
+  <div class="helpbox vn-join"><span><b>Allein gegen Computer-Crews oder zu zweit mit zwei Tablets?</b> Das wählt ihr im nächsten Schritt. Hat das andere Tablet schon ein Spiel eröffnet, tippt ihr hier:</span><a class="btn" href="#crew">📱 Einem Spiel beitreten</a></div>
   <div class="task">
     <h3>Aufgabe</h3>
     <p><span class="op">Beschreibt</span> in eurer Crew, wie ihr möglichst viel Geld verdienen wollt. Schreibt eure Strategie in einem Satz auf. <span class="afb">AFB I</span></p>
@@ -444,7 +457,7 @@ dialog .db{padding:16px 18px;max-height:75vh;overflow:auto;display:grid;gap:12px
     <textarea id="strat" data-bind="strategie" placeholder="Wir wollen …"></textarea>
   </div>
   <ol class="start-steps">
-    <li><span class="n">1</span><b>Crews</b><span class="hint">Namen und Spieldauer festlegen</span><a href="#crews">Öffnen</a></li>
+    <li><span class="n">1</span><b>Spielart</b><span class="hint">allein oder zu zweit, Spieldauer</span><a href="#crews">Öffnen</a></li>
     <li><span class="n">2</span><b>Auf See</b><span class="hint">Boote verteilen, ausfahren, Bilanz ziehen</span><a href="#see">Öffnen</a></li>
     <li><span class="n">3</span><b>Auswertung</b><span class="hint">nach dem letzten Jahr</span><a href="#auswertung">Öffnen</a></li>
     <li><span class="n">4</span><b>Nachdenken</b><span class="hint">Aufgaben zum Spiel</span><a href="#nachdenken">Öffnen</a></li>
@@ -453,17 +466,20 @@ dialog .db{padding:16px 18px;max-height:75vh;overflow:auto;display:grid;gap:12px
   <div class="next"><a class="btn" href="#crews">Weiter →</a></div>
 </section>
 
-<!-- 1 CREWS -->
+<!-- 1 SPIELART -->
 <section class="box view" id="v-crews" hidden>
-  <h2><span class="cn">1</span>Crews anheuern</h2>
-  <p class="lead">Wählt, wie viele Crews mitspielen, und gebt ihnen Namen. Jede Crew startet mit 4 Booten und 1.000 Talern Startkapital. Die Fanggebiete werden an die Zahl der Crews angepasst.</p>
-  <label id="lab-n">Anzahl der Crews</label>
-  <div class="vn-choice" id="chooseN" role="group" aria-labelledby="lab-n"></div>
-  <div class="vn-names" id="names"></div>
+  <h2><span class="cn">1</span>Spielart wählen</h2>
+  <div class="vn-modes" role="group" aria-label="Spielart">
+    <button class="vn-mode" type="button" data-mode="solo" aria-pressed="true"><span class="ic">🧑‍✈️</span><b>Allein</b><span>Eure Crew gegen Computer-Crews an einem Tablet.</span></button>
+    <button class="vn-mode" type="button" data-mode="duo" aria-pressed="false"><span class="ic">📱📱</span><b>Zu zweit</b><span>Zwei Tablets im selben WLAN, jedes Tablet ist eine Crew. Computer-Crews können mitfischen.</span></button>
+  </div>
+  <label for="myName">Name eurer Crew</label>
+  <input id="myName" class="vn-myname" type="text" maxlength="22" autocomplete="off">
+  <label id="lab-k">Computer-Crews im Meer</label>
+  <div class="vn-choice" id="chooseK" role="group" aria-labelledby="lab-k"></div>
   <label id="lab-y">Anzahl der Fangjahre</label>
   <div class="vn-choice" id="chooseY" role="group" aria-labelledby="lab-y"></div>
-  <label class="vn-switch"><input type="checkbox" id="netMode"> <span><b>Jede Crew spielt an einem eigenen Tablet</b> (bis zu 6 Tablets, alle im selben WLAN). Dieses Gerät ist der Hafen: Es zeigt das Spielbrett am Beamer und lässt ausfahren. Nach „Leinen los!“ verbindet ihr die Tablets per QR-Code.</span></label>
-  <label class="vn-switch"><input type="checkbox" id="privacy"> <span><b>Sichtschutz</b> (nur wenn alle an einem Gerät spielen): Die Karten der Crews sind verdeckt. Jede Crew öffnet nur ihre eigene Karte am Gerät und schließt sie mit „Fertig“. So bleiben Pläne geheim.</span></label>
+  <div id="duoHint" class="helpbox" hidden><b>Zu zweit:</b> Dieses Tablet eröffnet das Spiel. Das zweite Tablet öffnet die Anwendung und tippt auf der Startseite auf „📱 Einem Spiel beitreten“. Beide Tablets müssen im selben WLAN sein. Gekoppelt wird einmal mit zwei QR-Codes.</div>
   <div id="runningNote" class="helpbox" hidden>Ein Spiel läuft bereits (Jahr <span id="rnYear"></span>). „Leinen los!“ startet ein <b>neues</b> Spiel und löscht das alte.</div>
   <div class="vn-gorow" style="justify-content:flex-end">
     <a class="btn" href="#see" id="btnContinue" hidden>Laufendes Spiel fortsetzen</a>
@@ -476,21 +492,29 @@ dialog .db{padding:16px 18px;max-height:75vh;overflow:auto;display:grid;gap:12px
   <div class="vn-bar">
     <h2><span class="cn">2</span>Auf See</h2>
     <span class="vn-year" id="yearChip">Jahr 1 / 10</span>
-    <div class="row">
-      <button class="btn" type="button" id="btnNet">📶 Tablets verbinden</button>
-      <button class="btn" type="button" id="btnTrade">🤝 Handel</button>
-      <button class="btn" type="button" id="btnLead">⚙ Spielleitung</button>
-    </div>
+    <div class="row"><button class="btn" type="button" id="btnLead">⚙ Spielleitung</button></div>
   </div>
-  <div id="noGame" class="helpbox" hidden>Noch kein Spiel gestartet. <a href="#crews">Zu den Crews →</a></div>
+  <div id="noGame" class="helpbox" hidden>Noch kein Spiel gestartet. <a href="#crews">Zur Spielart →</a></div>
   <div id="board" style="display:grid;gap:14px">
+    <div id="pairBox" class="helpbox" hidden style="display:grid;gap:10px">
+      <b>📶 Zweites Tablet verbinden</b>
+      <ol style="margin:0;padding-left:20px"><li>Das zweite Tablet tippt auf der Startseite auf „📱 Einem Spiel beitreten“ und scannt diesen QR-Code.</li><li>Es zeigt dann einen Antwort-Code. Haltet ihn vor die Kamera dieses Tablets.</li></ol>
+      <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+        <div style="display:grid;gap:6px;align-content:start"><div class="vn-qr" id="netQR"><p class="hint">Code wird erstellt …</p></div>
+          <details><summary>Ohne Kamera: Code als Text</summary><textarea id="netCode" class="vn-code" readonly aria-label="Code für das zweite Tablet"></textarea><button class="btn small" type="button" id="netCopy">Kopieren</button></details></div>
+        <div style="display:grid;gap:6px;align-content:start"><video id="netVideo" class="vn-video" playsinline muted hidden></video><p id="netScanMsg" class="hint"></p>
+          <details><summary>Ohne Kamera: Antwort einfügen</summary><textarea id="netAns" class="vn-code" aria-label="Antwort-Code"></textarea><button class="btn small" type="button" id="netAnsGo">Verbinden</button></details></div>
+      </div>
+      <p id="netMsg" aria-live="polite" style="font-weight:700;margin:0"></p>
+    </div>
+    <div id="lostBox" class="helpbox" hidden><b>Die Verbindung zum anderen Tablet ist unterbrochen.</b> Tippt auf „Neu beitreten“ und scannt den neuen Code des anderen Tablets. Der Spielstand bleibt dort erhalten. <a class="btn small" href="#crew">Neu beitreten</a></div>
     <div class="vn-sea" id="sea"></div>
     <div class="vn-tafel" id="tafel"></div>
-    <div class="vn-crews" id="crews"></div>
-    <div class="vn-gorow">
-      <span id="readyInfo" class="hint"></span>
-      <button class="vn-big" type="button" id="btnSail">Ausfahren! 🎣</button>
+    <div class="vn-play">
+      <div id="myCrew"></div>
+      <div class="vn-others"><b>Die anderen Crews im Hafen</b><div id="others" style="display:grid;gap:8px"></div></div>
     </div>
+    <div class="vn-gorow"><span id="readyInfo" class="hint" aria-live="polite"></span><a class="vn-big" href="#auswertung" id="toAus" hidden style="text-decoration:none">Zur Auswertung →</a></div>
   </div>
 </section>
 
@@ -562,32 +586,27 @@ dialog .db{padding:16px 18px;max-height:75vh;overflow:auto;display:grid;gap:12px
   <div class="next"><a class="btn" href="#ergebnis">Weiter →</a></div>
 </section>
 
-<!-- CREW-TABLET (nicht in der Kapitelleiste) -->
+<!-- BEITRETEN (zweites Tablet, nicht in der Kapitelleiste) -->
 <section class="box view" id="v-crew" hidden>
-  <h2>📱 Crew-Tablet</h2>
+  <h2>📱 Einem Spiel beitreten</h2>
   <div id="cl-join" style="display:grid;gap:12px">
-    <p class="lead">Dieses Tablet steuert eine Crew. Die Spielleitung tippt an ihrem Gerät auf „📶 Tablets verbinden“ und wählt eure Crew. Dann scannt ihr den QR-Code. Beide Geräte müssen im selben WLAN sein.</p>
+    <p class="lead">Das andere Tablet hat ein Spiel „zu zweit“ eröffnet und zeigt einen QR-Code. Gebt eurer Crew einen Namen und scannt den Code. Beide Tablets müssen im selben WLAN sein.</p>
+    <label for="clName">Name eurer Crew</label>
+    <input id="clName" class="vn-myname" type="text" maxlength="22" autocomplete="off" value="Seebären">
     <div class="row"><button class="vn-big" type="button" id="clScan">QR-Code scannen</button></div>
     <video id="clVideo" class="vn-video" playsinline muted hidden></video>
     <p id="clMsg" class="hint" aria-live="polite"></p>
     <details><summary>Ohne Kamera: Code einfügen</summary>
-      <div style="display:grid;gap:8px;margin-top:8px"><textarea id="clPaste" class="vn-code" aria-label="Code der Spielleitung"></textarea><div class="row"><button class="btn" type="button" id="clPasteGo">Verbinden</button></div></div></details>
+      <div style="display:grid;gap:8px;margin-top:8px"><textarea id="clPaste" class="vn-code" aria-label="Code des anderen Tablets"></textarea><div class="row"><button class="btn" type="button" id="clPasteGo">Verbinden</button></div></div></details>
+    <p class="hint">Ein eigenes Spiel auf diesem Tablet wird dabei durch das gemeinsame Spiel ersetzt.</p>
   </div>
   <div id="cl-answer" hidden style="display:grid;gap:12px">
-    <p class="lead"><b>Fast geschafft!</b> Zeigt diesen Antwort-Code der Spielleitung. Deren Gerät scannt ihn mit der Kamera.</p>
+    <p class="lead"><b>Fast geschafft!</b> Haltet diesen Antwort-Code vor die Kamera des anderen Tablets.</p>
     <div class="vn-qr" id="clQR"></div>
     <p class="hint">Warte auf Verbindung …</p>
     <details><summary>Ohne Kamera: Antwort-Code als Text</summary>
       <div style="display:grid;gap:8px;margin-top:8px"><textarea id="clCode" class="vn-code" readonly aria-label="Antwort-Code"></textarea><div class="row"><button class="btn" type="button" id="clCopy">Kopieren</button><span id="clCopyMsg" class="hint"></span></div></div></details>
   </div>
-  <div id="cl-play" hidden style="display:grid;gap:12px">
-    <div class="vn-bar"><h3 id="clWho"></h3><span class="vn-year" id="clYear"></span></div>
-    <div class="vn-sea" id="clSea"></div>
-    <div class="vn-tafel" id="clTafel"></div>
-    <div id="clCard" style="max-width:520px;width:100%;justify-self:center"></div>
-    <p id="clStatus" class="helpbox" aria-live="polite"></p>
-  </div>
-  <div id="clLost" class="helpbox" hidden><b>Verbindung unterbrochen.</b> Die Spielleitung tippt bei eurer Crew auf „neu verbinden“, dann scannt ihr den neuen Code. Euer Spielstand bleibt im Hafen erhalten. <button class="btn small" type="button" id="clRejoin">Neu verbinden</button></div>
 </section>
 
 <!-- ERGEBNIS -->
@@ -609,52 +628,12 @@ dialog .db{padding:16px 18px;max-height:75vh;overflow:auto;display:grid;gap:12px
     <div class="row" style="justify-content:flex-end"><button class="btn" type="button" id="dqNo">Abbrechen</button><button class="btn primary" type="button" id="dqYes">Ja, weiter</button></div></div>
 </dialog>
 
-<dialog id="dlgNet" aria-labelledby="dn-h">
-  <div class="dh"><h2 id="dn-h">📶 Tablets verbinden</h2><button class="vn-x" type="button" data-close aria-label="Schließen">✕</button></div>
-  <div class="db">
-    <ol class="hint" style="margin:0;padding-left:20px">
-      <li>Jede Crew öffnet diese Seite auf ihrem Tablet und tippt auf „📱 Als Crew beitreten“ und „QR-Code scannen“.</li>
-      <li>Hier eine Crew auswählen. Das Crew-Tablet scannt den QR-Code links.</li>
-      <li>Das Crew-Tablet zeigt einen Antwort-Code. Die Kamera dieses Geräts scannt ihn (rechts).</li>
-    </ol>
-    <p class="hint">Alle Geräte müssen im selben WLAN sein. Es gibt keinen Server: Die Daten gehen direkt von Gerät zu Gerät. Dieses Gerät nicht neu laden, solange gespielt wird.</p>
-    <p id="netCount" style="font-weight:800"></p>
-    <ul class="vn-netlist" id="netList"></ul>
-    <div id="netPair" hidden style="display:grid;gap:10px">
-      <h3 id="netPairH"></h3>
-      <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
-        <div style="display:grid;gap:6px;align-content:start"><b>1 · Crew-Tablet scannt diesen Code</b><div class="vn-qr" id="netQR"></div>
-          <details><summary>Code als Text</summary><textarea id="netCode" class="vn-code" readonly aria-label="Code für das Crew-Tablet"></textarea><button class="btn small" type="button" id="netCopy">Kopieren</button></details></div>
-        <div style="display:grid;gap:6px;align-content:start"><b>2 · Antwort des Tablets scannen</b><video id="netVideo" class="vn-video" playsinline muted hidden></video><p id="netScanMsg" class="hint"></p>
-          <details><summary>Ohne Kamera: Antwort einfügen</summary><textarea id="netAns" class="vn-code" aria-label="Antwort-Code"></textarea><button class="btn small" type="button" id="netAnsGo">Verbinden</button></details></div>
-      </div>
-    </div>
-    <p id="netMsg" aria-live="polite" style="font-weight:700"></p>
-  </div>
-</dialog>
 
 <dialog id="dlgYear" aria-labelledby="dy-h">
   <div class="dh"><h2 id="dy-h">Fangbericht</h2><button class="vn-x" type="button" data-close aria-label="Schließen">✕</button></div>
   <div class="db" id="dyBody"></div>
 </dialog>
 
-<dialog id="dlgTrade" aria-labelledby="dt-h">
-  <div class="dh"><h2 id="dt-h">🤝 Handel zwischen Crews</h2><button class="vn-x" type="button" data-close aria-label="Schließen">✕</button></div>
-  <div class="db">
-    <p>Eine Crew verkauft Boote aus ihrem Hafen an eine andere Crew. Den Preis handeln die Crews selbst aus. Die Boote können sofort ausfahren.</p>
-    <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-      <div><label for="trFrom">Verkäufer</label><select id="trFrom"></select></div>
-      <div><label for="trTo">Käufer</label><select id="trTo"></select></div>
-      <div><label id="lab-trN">Anzahl Boote</label>
-        <div class="vn-step" role="group" aria-labelledby="lab-trN"><button type="button" id="trMinus" aria-label="Ein Boot weniger">−</button><output id="trN">1</output><button type="button" id="trPlus" aria-label="Ein Boot mehr">+</button></div>
-        <p class="hint" id="trAvail"></p></div>
-      <div><label for="trPrice">Preis insgesamt (Taler)</label><input type="number" id="trPrice" min="0" step="50" value="400" style="width:100%;border:2.5px solid var(--ink);border-radius:10px;padding:8px 10px"></div>
-    </div>
-    <p id="trMsg" class="neg" aria-live="polite"></p>
-    <div class="row" style="justify-content:flex-end"><button class="btn primary" type="button" id="trDo">Handschlag! 🤝</button></div>
-    <div id="trLog"></div>
-  </div>
-</dialog>
 
 <dialog id="dlgLead" aria-labelledby="dl-h">
   <div class="dh"><h2 id="dl-h">⚙ Spielleitung</h2><button class="vn-x" type="button" data-close aria-label="Schließen">✕</button></div>
@@ -680,6 +659,8 @@ dialog .db{padding:16px 18px;max-height:75vh;overflow:auto;display:grid;gap:12px
 <dialog id="dlgAbout" aria-labelledby="da-h">
   <div class="dh"><h2 id="da-h">Über das Spiel und Lizenzen</h2><button class="vn-x" type="button" data-close aria-label="Schließen">✕</button></div>
   <div class="db vn-lic">
+    <h3>Computer-Crews</h3>
+    <p>Die Computer-Crews entscheiden nach einfachen, offengelegten Regeln: Sie schicken ihre Boote dorthin, wo im letzten Jahr ein Boot den meisten Gewinn brachte, und kaufen neue Boote, solange sich das lohnt. „Mutige“ Crews kaufen bis zu zwei Boote im Jahr, „vorsichtige“ nur bei hohem Gewinn und Rücklagen, „Nachahmer“ richten sich nach der Größe der anderen Flotten.</p>
     <h3>Spielidee und Abgrenzung</h3>
     <p>„Volle Netze“ ist ein <b>eigenständiges Lernspiel</b>. Es greift die allgemeine Spielidee einer Fischerei-Simulation auf, die vor allem durch <i>Fish Banks, Ltd.</i> von Dennis L. Meadows (University of New Hampshire) und die Web-Simulation <i>Fishbanks: A Renewable Resource Management Simulation</i> von Dennis Meadows, John Sterman und Andrew King (MIT Sloan LearningEdge) bekannt wurde.</p>
     <p>Name, Texte, Grafiken, Regeln im Einzelnen, Bedienung, Programmcode und Modellparameter von „Volle Netze“ sind <b>eigene Entwicklungen</b>. Es wurden keine Texte, Abbildungen, Spielmaterialien, Programmteile oder Modellwerte aus Fish Banks oder Fishbanks übernommen. „Volle Netze“ steht in keiner Verbindung zu den genannten Autoren, zur University of New Hampshire, zum MIT oder zu Forio und wird von ihnen nicht unterstützt. „Fish Banks“ und „Fishbanks“ sind Werke ihrer Urheber; die Namen werden hier nur zur Quellenangabe genannt.</p>
@@ -688,8 +669,8 @@ dialog .db{padding:16px 18px;max-height:75vh;overflow:auto;display:grid;gap:12px
     <p>Alle Grafiken (Kutter-Symbol, Boote, Meer, Diagramme) sind eigene SVG-Zeichnungen. Es werden keine Fotos, Karten oder Abbildungen Dritter verwendet.</p>
     <h3>Schriften</h3>
     <p><b>Bangers</b> – Copyright 2010 The Bangers Project Authors. <b>Lexend</b> – Copyright 2018 The Lexend Project Authors. Beide unter der SIL Open Font License 1.1, eingebettet, ohne Abruf bei Google Fonts oder anderen Diensten (siehe LICENSE-SCHRIFTEN.txt).</p>
-    <h3>Spiel mit mehreren Tablets</h3>
-    <p>Die Tablets verbinden sich direkt im WLAN mit dem Gerät der Spielleitung (WebRTC). Es gibt keinen Server und keinen fremden Dienst; gekoppelt wird per QR-Code. Übertragen werden nur Spielzahlen und Crew-Namen. Die Kamera dient nur zum Lesen der QR-Codes; Bilder werden nicht gespeichert oder gesendet.</p>
+    <h3>Spiel zu zweit</h3>
+    <p>Die beiden Tablets verbinden sich direkt im WLAN (WebRTC). Es gibt keinen Server und keinen fremden Dienst; gekoppelt wird per QR-Code. Übertragen werden nur Spielzahlen und Crew-Namen. Die Kamera dient nur zum Lesen der QR-Codes; Bilder werden nicht gespeichert oder gesendet.</p>
     <h3>Bibliotheken</h3>
     <p><b>jsQR</b> 1.4.0 (QR-Codes lesen) – © Cosmo Wolfe und Mitwirkende, Apache License 2.0. <b>QR Code Generator for JavaScript</b> 2.0.4 – © 2009 Kazuhiko Arase, MIT-Lizenz. Beide eingebettet; siehe LICENSE-BIBLIOTHEKEN.txt. „QR Code“ ist eine eingetragene Marke der DENSO WAVE INCORPORATED.</p>
     <h3>Datenschutz</h3>
@@ -1028,17 +1009,18 @@ const CREW_DEF = [
 const VIEWS = ["start","crews","see","auswertung","nachdenken","ergebnis","crew"];
 const TIPS = {
   start:"Ahoi! Lest zuerst die Regeln in vier Bildern. Überlegt dann, wie ihr am meisten verdient.",
-  crews:"Wählt die Zahl der Crews. Wenn alle an einem Gerät spielen, hilft der Sichtschutz.",
-  see:"Verteilt eure Boote mit + und −. Tippt auf „Fertig“, wenn eure Crew entschieden hat. Redet ruhig mit den anderen Crews!",
+  crews:"Allein spielt ihr gegen Computer-Crews. Zu zweit braucht ihr zwei Tablets im selben WLAN.",
+  see:"Verteilt eure Boote mit + und −. Beobachtet auch die anderen Crews: Wer kauft Boote, wer spart?",
   auswertung:"Vergleicht die Kurven: Wann begann der Bestand zu sinken – und wann habt ihr es gemerkt?",
   nachdenken:"Bezieht euch auf eure eigenen Spielzahlen. Sie sind euer bester Beleg.",
   ergebnis:"Kopiert oder druckt den Bericht für euer Heft.",
-  crew:"Dieses Tablet steuert eure Crew. Plant gemeinsam, tippt auf „Fertig“ und wartet, bis die Spielleitung ausfahren lässt."
+  crew:"Gebt eurer Crew einen Namen und scannt den QR-Code des anderen Tablets."
 };
 
 /* ===== Speicher (TV.store, Schlüssel volle-netze-v1) ===== */
-const S = TV.store("volle-netze-v1", () => ({txt:{}, setup:{n:4, years:10, privacy:false, net:false, names:CREW_DEF.map(c=>c.name)}, game:null}));
-const opened = new Set(); // Sichtschutz: geöffnete Karten (nicht gespeichert)
+const S = TV.store("volle-netze-v1", () => ({txt:{}, setup:{mode:"solo", name:CREW_DEF[0].name, ki:3, years:10}, game:null}));
+const KI_STYLES = ["mutig","vorsichtig","nachahmer"];
+const KI_LABEL = {mutig:"mutig", vorsichtig:"vorsichtig", nachahmer:"Nachahmer"};
 
 /* ===== Hilfen ===== */
 const {$, esc} = TV;
@@ -1058,43 +1040,47 @@ function ask(msg){
   });
 }
 
-/* ===== Crews einrichten ===== */
+/* ===== Spielart ===== */
 function renderSetup(){
-  const su = S.st.setup;
-  $("#chooseN").innerHTML = [2,3,4,5,6].map(n=>`<button class="btn" type="button" data-n="${n}" aria-pressed="${su.n===n}">${n}</button>`).join("");
+  const su = S.st.setup, duo = su.mode==="duo";
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.mode===su.mode)));
+  $("#myName").value = su.name || "";
+  const ks = duo ? [0,1,2,3,4] : [1,2,3,4,5];
+  if(!ks.includes(su.ki)) su.ki = duo ? 2 : 3;
+  $("#chooseK").innerHTML = ks.map(k=>`<button class="btn" type="button" data-k="${k}" aria-pressed="${su.ki===k}">${k}</button>`).join("");
   $("#chooseY").innerHTML = [6,8,10,12,15].map(y=>`<button class="btn" type="button" data-y="${y}" aria-pressed="${su.years===y}">${y}</button>`).join("");
-  $("#names").innerHTML = CREW_DEF.slice(0,su.n).map((c,i)=>`<div class="vn-name">${boatSVG(c.col,52)}<input type="text" maxlength="22" aria-label="Name der Crew ${i+1}" data-name="${i}" value="${esc(su.names[i]||c.name)}"></div>`).join("");
-  $("#privacy").checked = su.privacy;
-  $("#netMode").checked = !!su.net;
+  $("#duoHint").hidden = !duo;
   const g = S.st.game;
   $("#runningNote").hidden = !g; $("#btnContinue").hidden = !g;
   if(g) $("#rnYear").textContent = g.over ? "beendet" : g.year;
 }
-$("#chooseN").addEventListener("click", e=>{ const b=e.target.closest("[data-n]"); if(!b) return; S.st.setup.n=+b.dataset.n; S.save(); renderSetup(); });
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click", ()=>{ S.st.setup.mode = b.dataset.mode; S.save(); renderSetup(); }));
+$("#chooseK").addEventListener("click", e=>{ const b=e.target.closest("[data-k]"); if(!b) return; S.st.setup.ki=+b.dataset.k; S.save(); renderSetup(); });
 $("#chooseY").addEventListener("click", e=>{ const b=e.target.closest("[data-y]"); if(!b) return; S.st.setup.years=+b.dataset.y; S.save(); renderSetup(); });
-$("#names").addEventListener("input", e=>{ const i=e.target.dataset.name; if(i==null) return; S.st.setup.names[i]=e.target.value; S.save(); });
-$("#netMode").addEventListener("change", e=>{ S.st.setup.net=e.target.checked; if(S.st.game) S.st.game.net=e.target.checked; S.save(); });
-$("#privacy").addEventListener("change", e=>{ S.st.setup.privacy=e.target.checked; if(S.st.game) S.st.game.privacy=e.target.checked; S.save(); });
+$("#myName").addEventListener("input", e=>{ S.st.setup.name = e.target.value; S.save(); });
 
 function newGame(){
-  const su = S.st.setup, n = su.n;
-  const seed = Math.floor(Math.random()*1e9);
+  const su = S.st.setup, duo = su.mode==="duo";
+  const kinds = ["mensch"].concat(duo ? ["gast"] : []);
+  for(let k=0; k<su.ki; k++) kinds.push("ki");
+  const n = kinds.length, seed = Math.floor(Math.random()*1e9);
   const K = {}, stock = {};
   G.forEach(g=>{ K[g]=P.g[g].K*n; stock[g]=Math.round(K[g]*P.g[g].start); });
+  NET.close();
   S.st.game = {
-    seed, year:1, years:su.years, privacy:su.privacy && !su.net, net:!!su.net, over:false, showStock:false,
-    K, stock, quota:{hoch:null,kueste:null}, hist:[], trades:[], snaps:[],
-    crews: CREW_DEF.slice(0,n).map((c,i)=>({
-      name:(su.names[i]||c.name).trim()||c.name, col:c.col, cash:P.startCash, boats:P.startBoats,
-      plan:{hoch:3,kueste:1,neu:0,verkauf:0}, ready:false, log:[]
+    seed, year:1, years:su.years, role: duo ? "host" : "solo", me:0, over:false, showStock:false,
+    K, stock, quota:{hoch:null,kueste:null}, hist:[], snaps:[],
+    crews: kinds.map((kind,i)=>({
+      name: i===0 ? ((su.name||"").trim() || CREW_DEF[0].name) : kind==="gast" ? "Crew am 2. Tablet" : CREW_DEF[i].name,
+      col: CREW_DEF[i].col, kind, style: kind==="ki" ? KI_STYLES[(i-1)%3] : null,
+      cash:P.startCash, boats:P.startBoats, plan:{hoch:3,kueste:1,neu:0,verkauf:0}, ready:false, log:[]
     }))
   };
-  opened.clear(); S.save();
+  S.save();
 }
 $("#btnStart").addEventListener("click", async ()=>{
   if(S.st.game && !S.st.game.over && !(await ask("Das laufende Spiel wird gelöscht. Neues Spiel starten?"))) return;
   newGame(); location.hash = "#see";
-  if(S.st.game.net) setTimeout(openNet, 300);
 });
 
 /* ===== Spielbrett ===== */
@@ -1144,41 +1130,47 @@ function tafelHTML(g){
 function renderBoard(){
   const g = S.st.game;
   $("#noGame").hidden = !!g; $("#board").hidden = !g;
-  $("#btnTrade").disabled = !g || g.over; $("#btnLead").disabled = !g;
+  $("#btnLead").hidden = !g || g.role==="guest";
   if(!g){ $("#yearChip").textContent = "—"; return; }
   $("#yearChip").textContent = g.over ? "Spiel beendet" : `Jahr ${g.year} / ${g.years}`;
   $("#sea").innerHTML = seaSVG(g);
   $("#tafel").innerHTML = tafelHTML(g);
-  const gh = Object.assign({}, g, {host:true});
-  $("#crews").innerHTML = g.crews.map((c,i)=>crewCard(c,i,gh)).join("");
-  const r = g.crews.filter(c=>c.ready).length;
-  $("#readyInfo").textContent = g.over ? "" : `${r} von ${g.crews.length} Crews fertig`;
-  $("#btnSail").disabled = g.over;
-  $("#btnSail").textContent = g.over ? "Zur Auswertung →" : "Ausfahren! 🎣";
-  if(g.over){ $("#btnSail").disabled=false; }
-  NET.broadcast();
+  const me = g.crews[g.me];
+  $("#myCrew").innerHTML = crewCard(me, g.me, g);
+  $("#others").innerHTML = g.crews.map((c,i)=> i===g.me ? "" : otherCard(c,i,g)).join("");
+  const needPair = g.role==="host" && g.crews.some(c=>c.kind==="gast") && !g.over && !NET.isConn();
+  $("#pairBox").hidden = !needPair;
+  if(needPair && NET.pairing==null && location.hash==="#see") pairStart();
+  $("#lostBox").hidden = !(g.role==="guest" && !NET.isConn() && !g.over);
+  const waitFor = g.crews.filter((c,i)=>i!==g.me && c.kind!=="ki" && !c.ready).map(c=>c.name);
+  $("#readyInfo").textContent = g.over ? "Das Spiel ist zu Ende." : me.ready && waitFor.length ? `Euer Plan steht. Warte auf ${waitFor.join(", ")} …` : "";
+  $("#toAus").hidden = !g.over;
+  if(g.role==="host") NET.broadcast();
+}
+function otherCard(c,i,g){
+  const kind = c.kind==="ki" ? `🤖 Computer-Crew (${KI_LABEL[c.style]||"Computer"})` : "📱 am anderen Tablet";
+  let extra = "";
+  if(c.kind!=="ki" && !g.over){
+    const conn = NET.isConn();
+    extra = conn ? `<span class="chip ${c.ready?"ok":"open"}">${c.ready?"Plan steht":"plant noch …"}</span>` : `<span class="chip warn">nicht verbunden</span>`;
+    if(g.role==="host" && !conn) extra += `<div class="row"><button class="btn small" type="button" data-act="kiTake" data-i="${i}">🤖 Computer übernimmt diese Crew</button></div>`;
+  }
+  return `<article class="vn-other" style="--c:${c.col}"><span class="nm">${esc(c.name)}</span><span class="hint">${kind}</span><span>⛵ ${c.boats} Boot${c.boats===1?"":"e"}</span><span>💰 ${fmt(c.cash)} T</span>${extra}</article>`;
 }
 function crewCard(c,i,g){
   const pc = planCash(c), hb = harbor(c);
   const head = `<header>${boatSVG("#fff",44)}<h3>${esc(c.name)}</h3><span class="cash ${c.cash<0?"neg":""}" title="Kasse">💰 ${fmt(c.cash)} T</span></header>`;
-  if(g.host && !g.over && NET.isConn(i)){
-    return `<article class="crew ${c.ready?"ready":""}" style="--c:${c.col}" aria-label="Crew ${esc(c.name)}">${head}
-      <div class="in"><p class="vn-fleet">📱 spielt am eigenen Tablet</p><p>Flotte: ${c.boats} Boot${c.boats===1?"":"e"}</p>
-      <p><span class="chip ${c.ready?"ok":"open"}">${c.ready?"Plan steht":"plant noch …"}</span></p>
-      <div class="row"><button class="btn small" type="button" data-act="pair" data-i="${i}">📶 neu verbinden</button></div></div></article>`;
-  }
-  if(g.privacy && !opened.has(i) && !g.over){
-    return `<article class="crew ${c.ready?"ready":""}" style="--c:${c.col}" aria-label="Crew ${esc(c.name)}">${head}
-      <button class="vn-lock" type="button" data-act="open" data-i="${i}">🔒 ${c.ready?"Plan steht. Zum Ändern öffnen":"Karte öffnen – nur eure Crew schaut!"}</button></article>`;
-  }
   const dis = g.over || c.ready;
   const step = (key,val,minus,plus,lab) => `<div class="vn-step" role="group" aria-label="${lab}">
-      <button type="button" data-act="${key}-" data-i="${i}" ${(!minus||dis)?"disabled":""} aria-label="${lab}: eins weniger">−</button>
+      <button type="button" data-act="${key}-" ${(!minus||dis)?"disabled":""} aria-label="${lab}: eins weniger">−</button>
       <output aria-live="polite">${val}</output>
-      <button type="button" data-act="${key}+" data-i="${i}" ${(!plus||dis)?"disabled":""} aria-label="${lab}: eins mehr">+</button></div>`;
-  return `<article class="crew ${c.ready?"ready":""}" style="--c:${c.col}" aria-label="Crew ${esc(c.name)}">${head}
+      <button type="button" data-act="${key}+" ${(!plus||dis)?"disabled":""} aria-label="${lab}: eins mehr">+</button></div>`;
+  const solo = g.role==="solo";
+  const btn = g.over ? "" : solo ? `<button class="btn primary" type="button" data-act="ready">Ausfahren! 🎣</button>`
+    : `<button class="btn small${c.ready?"":" primary"}" type="button" data-act="ready">${c.ready?"✎ Ändern":"✓ Fertig"}</button>`;
+  return `<article class="crew ${c.ready && !solo?"ready":""}" style="--c:${c.col}" aria-label="Eure Crew ${esc(c.name)}">${head}
    <div class="in">
-    <div class="vn-fleet">Flotte: ${c.boats} Boot${c.boats===1?"":"e"}</div>
+    <div class="vn-fleet">Eure Flotte: ${c.boats} Boot${c.boats===1?"":"e"}</div>
     <div style="display:grid;gap:6px">
       <div class="vn-zone hoch"><span class="zt"><span class="zl">🌊 Hochsee</span><span class="zs">−${P.g.hoch.cost} T/Boot</span></span>${step("hoch",c.plan.hoch,c.plan.hoch>0,hb>0,"Boote Hochsee")}</div>
       <div class="vn-zone kueste"><span class="zt"><span class="zl">🏖 Küste</span><span class="zs">−${P.g.kueste.cost} T/Boot</span></span>${step("kueste",c.plan.kueste,c.plan.kueste>0,hb>0,"Boote Küste")}</div>
@@ -1190,22 +1182,24 @@ function crewCard(c,i,g){
     </div>
     <div class="vn-plan">
       <span>Kasse nach Kauf/Verkauf: <b class="${pc<0?"neg":""}">${fmt(pc)} T</b></span>
-      ${g.over?"":`<button class="btn small${c.ready?"":" primary"}" type="button" data-act="ready" data-i="${i}">${c.ready?"✎ Ändern":"✓ Fertig"}</button>`}
+      ${btn}
     </div>
-    ${g.host && g.net && !g.over ? `<div class="row"><button class="btn small" type="button" data-act="pair" data-i="${i}">📶 Tablet verbinden</button>${NET.peers[i]&&NET.peers[i].state!=="verbunden"?`<span class="hint">${esc(NET.peers[i].state)}</span>`:""}</div>`:""}
    </div></article>`;
 }
-$("#crews").addEventListener("click", e=>{
+$("#board").addEventListener("click", e=>{
   const b = e.target.closest("[data-act]"); if(!b || !S.st.game) return;
-  const g = S.st.game, i = +b.dataset.i, c = g.crews[i], a = b.dataset.act;
-  if(a==="pair"){ openNet(i); return; }
-  if(a==="open"){ opened.add(i); c.ready=false; }
-  else if(a==="ready"){ c.ready = !c.ready; if(c.ready && g.privacy) opened.delete(i); }
-  else stepPlan(c, a);
-  S.save(); renderBoard();
-  const f = document.querySelector(`[data-act="${a}"][data-i="${i}"]`); if(f && !f.disabled) f.focus();
+  const g = S.st.game, a = b.dataset.act;
+  if(a==="kiTake"){ const c = g.crews[+b.dataset.i]; c.kind = "ki"; c.style = "vorsichtig"; S.save(); NET.close(); renderBoard(); tryResolve(); return; }
+  if(g.over) return;
+  const c = g.crews[g.me];
+  if(a==="ready") c.ready = !c.ready;
+  else { if(c.ready) return; stepPlan(c, a); }
+  S.save();
+  if(g.role==="guest") NET.sendPlan();
+  renderBoard();
+  const f = $(`#myCrew [data-act="${a}"]`); if(f && !f.disabled) f.focus();
+  if(a==="ready" && c.ready) tryResolve();
 });
-
 function stepPlan(c, a){
   const hb = harbor(c), k = a.slice(0,-1), dir = a.slice(-1);
   if(!["hoch","kueste","neu","verkauf"].includes(k)) return;
@@ -1213,6 +1207,32 @@ function stepPlan(c, a){
     if(k==="neu"){ if(planCash(c)>=P.boatPrice) c.plan.neu++; }
     else if(hb>0) c.plan[k]++;
   } else if(c.plan[k]>0) c.plan[k]--;
+}
+
+/* ===== Computer-Crews: einfache, offengelegte Regeln ===== */
+function kiPlan(c, g){
+  const last = g.hist[g.hist.length-1];
+  const per = gg => last ? last.perBoat[gg] : P.g[gg].cap;
+  const prof = gg => per(gg)*P.fishPrice - P.g[gg].cost;   // Gewinn je Boot im letzten Jahr
+  const ph = prof("hoch"), pk = prof("kueste"), worth = x => x > -P.harborCost, n = Math.max(0, c.boats);
+  let hoch = 0, kueste = 0;
+  if(worth(ph) && worth(pk)){ const a = Math.max(ph,1), b = Math.max(pk,1); hoch = Math.round(n*a/(a+b)); kueste = n - hoch; }
+  else if(worth(ph)) hoch = n; else if(worth(pk)) kueste = n;
+  const best = Math.max(ph, pk), hafen = n - hoch - kueste;
+  let neu = 0, verkauf = 0;
+  if(c.style==="mutig"){ if(best > 60) neu = Math.max(0, Math.min(2, Math.floor(c.cash/P.boatPrice))); }
+  else if(c.style==="vorsichtig"){ if(best > 150 && c.cash >= P.boatPrice + 400) neu = 1; }
+  else { const avg = g.crews.reduce((s,x)=>s+x.boats,0)/g.crews.length;
+    if(best > 60 && c.boats < avg + 0.5 && c.cash >= P.boatPrice) neu = 1; }
+  if(c.cash < 0 && hafen > 0) verkauf = Math.min(hafen, Math.ceil(-c.cash/P.sellPrice));
+  c.plan = {hoch, kueste, neu, verkauf}; c.ready = true;
+}
+/* Ausfahren, sobald alle Menschen-Crews fertig sind; die Computer-Crews entscheiden dann */
+function tryResolve(){
+  const g = S.st.game; if(!g || g.over || g.role==="guest") return;
+  if(g.crews.some(c=>c.kind!=="ki" && !c.ready)){ renderBoard(); return; }
+  g.crews.forEach(c=>{ if(c.kind==="ki") kiPlan(c, g); });
+  const rec = sail(); NET.report(rec); renderBoard(); showYear(rec, g, g.me);
 }
 
 /* ===== Ein Fangjahr berechnen ===== */
@@ -1254,7 +1274,6 @@ function sail(){
     if(c.plan.hoch + c.plan.kueste > c.boats){ const over = c.plan.hoch + c.plan.kueste - c.boats; const fromK = Math.min(over, c.plan.kueste); c.plan.kueste -= fromK; c.plan.hoch -= (over-fromK); }
   });
   g.hist.push(rec);
-  opened.clear();
   if(g.year >= g.years) g.over = true; else g.year++;
   S.save();
   return rec;
@@ -1284,49 +1303,9 @@ function showYear(rec, g = S.st.game, own = null){
     <div class="vn-news">${headlines(rec,g).map(h=>`<div><small>Seemannsgarn · ${h[0]}</small>${h[1]}</div>`).join("")}</div>
     <p><b>Fang je Boot:</b> Hochsee ${fmt1(rec.perBoat.hoch)} t · Küste ${fmt1(rec.perBoat.kueste)} t</p>
     <div class="tblscroll"><table class="vn-tbl"><thead><tr><th>Crew</th><th>Hochsee / Küste / Hafen</th><th>Fang</th><th>Erlös (T)</th><th>Kosten (T)</th><th>Gewinn (T)</th><th>Werft</th><th>Kasse (T)</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <div class="row" style="justify-content:flex-end">${own!=null ? `<button class="btn primary" type="button" data-close>OK</button>` : g.over ? `<a class="btn primary" href="#auswertung" data-close>Zur Auswertung →</a>` : `<button class="btn primary" type="button" data-close>Weiter ins Jahr ${g.year} →</button>`}</div>`;
+    <div class="row" style="justify-content:flex-end">${g.over ? `<a class="btn primary" href="#auswertung" data-close>Zur Auswertung →</a>` : `<button class="btn primary" type="button" data-close>Weiter ins Jahr ${g.year} →</button>`}</div>`;
   $("#dlgYear").showModal();
 }
-$("#btnSail").addEventListener("click", async ()=>{
-  const g = S.st.game; if(!g) return;
-  if(g.over){ S.save(); location.hash="#auswertung"; return; }
-  const notReady = g.crews.filter(c=>!c.ready).map(c=>c.name);
-  if(notReady.length && !(await ask(`Noch nicht fertig: ${notReady.join(", ")}.\nTrotzdem ausfahren?`))) return;
-  const rec = sail(); NET.report(rec); renderBoard(); showYear(rec);
-});
-
-/* ===== Handel ===== */
-let trN = 1;
-function tradeAvail(){ const c = S.st.game.crews[+$("#trFrom").value]; return Math.max(0, harbor(c)); }
-function renderTrade(){
-  const g = S.st.game, opts = g.crews.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join("");
-  $("#trFrom").innerHTML = opts; $("#trTo").innerHTML = opts; $("#trTo").value = g.crews.length>1 ? 1 : 0;
-  trN = 1; updTrade();
-  $("#trLog").innerHTML = g.trades.length ? `<b>Bisherige Geschäfte</b><ul>${g.trades.map(t=>`<li>Jahr ${t.year}: ${esc(t.from)} → ${esc(t.to)}: ${t.n} Boot(e) für ${fmt(t.price)} Taler</li>`).join("")}</ul>` : "";
-}
-function updTrade(){
-  const av = tradeAvail(); trN = Math.max(1, Math.min(trN, Math.max(1,av)));
-  $("#trN").textContent = trN; $("#trAvail").textContent = `Im Hafen verfügbar: ${av}`;
-  $("#trMinus").disabled = trN<=1; $("#trPlus").disabled = trN>=av; $("#trMsg").textContent = "";
-}
-$("#btnTrade").addEventListener("click", ()=>{ if(!S.st.game) return; renderTrade(); $("#dlgTrade").showModal(); });
-$("#trFrom").addEventListener("change", updTrade);
-$("#trMinus").addEventListener("click", ()=>{ trN--; updTrade(); });
-$("#trPlus").addEventListener("click", ()=>{ trN++; updTrade(); });
-$("#trDo").addEventListener("click", ()=>{
-  const g = S.st.game, fi = +$("#trFrom").value, ti = +$("#trTo").value, price = Math.round(+$("#trPrice").value||0);
-  const a = g.crews[fi], b = g.crews[ti];
-  if(fi===ti) return $("#trMsg").textContent = "Verkäufer und Käufer müssen verschiedene Crews sein.";
-  if(tradeAvail() < trN) return $("#trMsg").textContent = "So viele Boote liegen nicht im Hafen des Verkäufers. Erst Boote in den Hafen holen.";
-  if(price < 0) return $("#trMsg").textContent = "Der Preis darf nicht negativ sein.";
-  if(planCash(b) < price) return $("#trMsg").textContent = `${b.name} hat nicht genug Geld.`;
-  a.boats -= trN; b.boats += trN; a.cash += price; b.cash -= price; a.ready=false; b.ready=false;
-  g.trades.push({year:g.year, from:a.name, to:b.name, n:trN, price});
-  S.save(); renderBoard(); renderTrade();
-  $("#trMsg").className="pos"; $("#trMsg").textContent = "Handschlag! Das Geschäft ist eingetragen.";
-  setTimeout(()=>{ $("#trMsg").className="neg"; }, 0);
-});
-
 /* ===== Spielleitung ===== */
 function renderLead(){
   const g = S.st.game;
@@ -1356,6 +1335,7 @@ $("#btnUndo").addEventListener("click", async ()=>{
   const g = S.st.game; if(!g.snaps.length) return;
   if(!(await ask("Das letzte Fangjahr zurücknehmen?"))) return;
   const snaps = g.snaps; const prev = snaps.pop(); prev.snaps = snaps; S.st.game = prev;
+  S.st.game.crews.forEach(c=>{ c.ready = false; });
   S.save(); renderLead(); renderBoard();
 });
 $("#btnEnd").addEventListener("click", async ()=>{
@@ -1442,11 +1422,13 @@ function buildReport(){ TV.report($("#report"), reportText); }
    Kopplung einmalig per QR-Code (Angebot vom Hafen, Antwort vom Crew-Tablet). Es gibt keinen Server
    und keinen STUN-Dienst; die Geräte müssen im selben WLAN sein und sich gegenseitig erreichen dürfen. */
 const RTC_CFG = {iceServers:[]};
-const NET = {peers:{}, pairing:null,
-  isConn(i){ const p = this.peers[i]; return !!p && p.state==="verbunden"; },
-  send(i, msg){ const p = this.peers[i]; if(p && p.dc && p.dc.readyState==="open"){ try{ p.dc.send(JSON.stringify(msg)); }catch(e){} } },
-  broadcast(){ const g = S.st.game; if(!g) return; Object.keys(this.peers).forEach(i=>{ if(this.isConn(i)) this.send(i, liteFor(+i)); }); },
-  report(rec){ const g = S.st.game; Object.keys(this.peers).forEach(i=>{ if(this.isConn(i)) this.send(i, {t:"report", rec, over:g.over, year:g.year}); }); }
+const NET = {pc:null, dc:null, state:"aus", pairing:null,
+  isConn(){ return this.state==="verbunden" && !!this.dc && this.dc.readyState==="open"; },
+  send(msg){ if(this.dc && this.dc.readyState==="open"){ try{ this.dc.send(JSON.stringify(msg)); }catch(e){} } },
+  close(){ try{ this.dc && this.dc.close(); this.pc && this.pc.close(); }catch(e){} this.pc = this.dc = null; this.state = "aus"; this.pairing = null; stopCam(); },
+  broadcast(){ const g = S.st.game; if(g && g.role==="host" && this.isConn()) this.send(stateMsg()); },
+  report(rec){ const g = S.st.game; if(g && g.role==="host" && this.isConn()) this.send({t:"report", rec, over:g.over, year:g.year}); },
+  sendPlan(){ const g = S.st.game; if(g && g.role==="guest" && this.isConn()){ const c = g.crews[g.me]; this.send({t:"plan", plan:c.plan, ready:c.ready}); } }
 };
 const SCAN = {stream:null};
 
@@ -1507,161 +1489,113 @@ function pauseScan(video){ if(video) video.hidden = true; }
 function stopCam(){ if(SCAN.stream){ SCAN.stream.getTracks().forEach(t=>t.stop()); SCAN.stream = null; } }
 let WL = null;
 async function wake(){ try{ if(navigator.wakeLock && (!WL || WL.released)) WL = await navigator.wakeLock.request("screen"); }catch(e){} }
-document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible" && (Object.keys(NET.peers).length || CL.dc)) wake(); });
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible" && NET.isConn()) wake(); });
 async function copyText(t, msgEl){ try{ await navigator.clipboard.writeText(t); msgEl.textContent = "Kopiert."; }catch(e){ msgEl.textContent = "Kopieren nicht möglich: Code markieren und kopieren."; } }
 
-/* ---------- Hafen (Gerät der Spielleitung) ---------- */
-function liteFor(i){
-  const g = S.st.game, c = g.crews[i];
-  return {t:"state", i, gid:g.seed, year:g.year, years:g.years, over:g.over, showStock:g.showStock,
-    stock: g.showStock ? g.stock : {hoch:0, kueste:0}, K:g.K, quota:g.quota,
-    hist: g.hist.map(h=>({year:h.year, perBoat:h.perBoat})), totalBoats: g.crews.reduce((s,x)=>s+x.boats,0),
-    crew: c ? {name:c.name, col:c.col, cash:c.cash, boats:c.boats, plan:c.plan, ready:c.ready} : null};
-}
-function closePeer(i){ const p = NET.peers[i]; if(p){ try{ p.dc && p.dc.close(); p.pc.close(); }catch(e){} delete NET.peers[i]; } }
-async function hostOffer(i){
-  const g = S.st.game; closePeer(i);
-  const pc = new RTCPeerConnection(RTC_CFG);
-  const dc = pc.createDataChannel("volle-netze", {ordered:true});
-  const p = NET.peers[i] = {pc, dc, state:"wartet auf Antwort"};
-  const lost = st => { if(NET.peers[i]===p && p.state!==st){ p.state = st; renderNet(); if(S.st.game) renderBoard(); } };
-  dc.onopen = () => { p.state = "verbunden"; renderNet(); renderBoard(); NET.send(i, liteFor(i)); wake(); pairDone(i); };
-  dc.onclose = () => lost("getrennt");
-  dc.onmessage = e => hostMsg(i, e.data);
-  pc.onconnectionstatechange = () => { if(pc.connectionState==="failed") lost("keine Verbindung"); else if(pc.connectionState==="disconnected") lost("getrennt"); };
+/* ---------- Tablet 1: eröffnet das Spiel und rechnet ---------- */
+function gastIndex(){ const g = S.st.game; return g ? g.crews.findIndex(c=>c.kind==="gast") : -1; }
+function stateMsg(){ const g = S.st.game, copy = JSON.parse(JSON.stringify(g)); delete copy.snaps; return {t:"state", game:copy, me:gastIndex()}; }
+function netLost(){ if(NET.state==="verbunden"){ NET.state = "getrennt"; NET.pairing = null; } if(S.st.game) renderBoard(); }
+async function hostOffer(){
+  const g = S.st.game;
+  try{ NET.dc && NET.dc.close(); NET.pc && NET.pc.close(); }catch(e){}
+  const pc = new RTCPeerConnection(RTC_CFG), dc = pc.createDataChannel("volle-netze", {ordered:true});
+  NET.pc = pc; NET.dc = dc; NET.state = "wartet";
+  dc.onopen = () => { if(NET.dc!==dc) return; NET.state = "verbunden"; NET.pairing = null; stopCam(); $("#netVideo").hidden = true; wake(); renderBoard(); };
+  dc.onclose = () => { if(NET.dc===dc) netLost(); };
+  dc.onmessage = e => hostMsg(e.data);
+  pc.onconnectionstatechange = () => { if(NET.pc===pc && ["failed","disconnected"].includes(pc.connectionState)) netLost(); };
   await pc.setLocalDescription(await pc.createOffer());
   await waitIce(pc);
-  return packCode("VNO", {g:g.seed, i, n:g.crews[i].name, c:g.crews[i].col, s:pc.localDescription.sdp});
+  return packCode("VNO", {g:g.seed, n:g.crews[0].name, s:pc.localDescription.sdp});
 }
-async function hostAnswer(code){
-  const o = await unpackCode("VNA", code);
-  const g = S.st.game, p = NET.peers[o.i];
-  if(!g || o.g !== g.seed || !p) throw new Error("Dieser Code gehört zu einem anderen Spiel oder einer anderen Crew.");
-  if(NET.pairing !== o.i) throw new Error(`Das ist die Antwort von ${g.crews[o.i] ? g.crews[o.i].name : "einer anderen Crew"}. Bitte zuerst diese Crew auswählen.`);
-  await p.pc.setRemoteDescription({type:"answer", sdp:o.s});
-  return o.i;
-}
-function hostMsg(i, data){
-  let m; try{ m = JSON.parse(data); }catch(e){ return; }
-  const g = S.st.game; if(!g || !g.crews[i]) return;
-  if(m.t==="hello"){ NET.send(i, liteFor(i)); return; }
-  if(m.t==="plan" && !g.over){
-    const c = g.crews[i], pl = m.plan || {}, v = k => Math.max(0, Math.floor(+pl[k] || 0));
-    const plan = {hoch:v("hoch"), kueste:v("kueste"), neu:v("neu"), verkauf:v("verkauf")};
-    const ok = plan.hoch + plan.kueste + plan.verkauf <= c.boats && (plan.neu===0 || c.cash - plan.neu*P.boatPrice + plan.verkauf*P.sellPrice >= 0);
-    if(ok){ c.plan = plan; c.ready = !!m.ready; S.save(); }
-    renderBoard(); // schickt allen den aktuellen Stand
-  }
-}
-
-/* Dialog „Tablets verbinden“ */
-function renderNet(){
-  const g = S.st.game; if(!g) return;
-  $("#netList").innerHTML = g.crews.map((c,i)=>{
-    const p = NET.peers[i], st = p ? p.state : "nicht verbunden", ok = st==="verbunden";
-    return `<li class="vn-netrow" style="--c:${c.col}"><span class="vn-dot" style="background:${c.col}"></span><b>${esc(c.name)}</b>
-      <span class="chip ${ok?"ok":st==="nicht verbunden"?"open":"warn"}">${esc(st)}</span>
-      <button class="btn small${ok?"":" primary"}" type="button" data-pair="${i}">${ok?"neu verbinden":"verbinden"}</button></li>`;
-  }).join("");
-  const n = g.crews.filter((c,i)=>NET.isConn(i)).length;
-  $("#netCount").textContent = `${n} von ${g.crews.length} Tablets verbunden`;
-  $("#btnNet").textContent = n ? `📶 Tablets (${n}/${g.crews.length})` : "📶 Tablets verbinden";
-}
-async function openNet(i){
-  if(!S.st.game) return;
-  renderNet(); $("#netPair").hidden = true; $("#netMsg").textContent = "";
-  if(!$("#dlgNet").open) $("#dlgNet").showModal();
-  if(i!=null) pairStart(i);
-}
-async function pairStart(i){
-  const g = S.st.game; NET.pairing = i;
-  $("#netPair").hidden = false; $("#netPairH").textContent = `Crew „${g.crews[i].name}“ verbinden`;
+async function pairStart(){
+  const g = S.st.game; if(!g || g.role!=="host") return;
+  NET.pairing = g.seed;
   $("#netQR").innerHTML = '<p class="hint">Code wird erstellt …</p>'; $("#netCode").value = ""; $("#netAns").value = ""; $("#netMsg").textContent = "";
   // Kamera zuerst starten: Safari gibt die Netzadresse erst nach der Kamerafreigabe heraus
   await startScan($("#netVideo"), "VNA", code => takeAnswer(code), $("#netScanMsg"));
-  try{
-    const code = await hostOffer(i);
-    if(NET.pairing !== i) return;
-    showQR($("#netQR"), code); $("#netCode").value = code; renderNet();
-  }catch(e){ $("#netMsg").textContent = "Fehler beim Erstellen des Codes: " + e.message; }
+  try{ const code = await hostOffer(); showQR($("#netQR"), code); $("#netCode").value = code; }
+  catch(e){ $("#netMsg").textContent = "Fehler beim Erstellen des Codes: " + e.message; }
 }
 async function takeAnswer(code){
-  const i = NET.pairing;
   try{
-    await hostAnswer(code);
+    const o = await unpackCode("VNA", code), g = S.st.game;
+    if(!g || o.g !== g.seed || !NET.pc) throw new Error("Dieser Antwort-Code gehört zu einem anderen Spiel.");
+    const gi = gastIndex(); if(gi>=0 && o.n) g.crews[gi].name = String(o.n).slice(0,22);
+    await NET.pc.setRemoteDescription({type:"answer", sdp:o.s});
+    S.save();
     $("#netMsg").textContent = "Antwort angenommen – Verbindung wird aufgebaut …";
-    setTimeout(()=>{ if(NET.pairing===i && !NET.isConn(i)){
-      $("#netMsg").innerHTML = "<b>Keine Verbindung.</b> Sind beide Geräte im selben WLAN? Manche Schul-WLANs trennen die Geräte voneinander. Dann mit einem Gerät und Sichtschutz spielen.";
+    const pc = NET.pc;
+    setTimeout(()=>{ if(NET.pc===pc && !NET.isConn()){
+      $("#netMsg").innerHTML = "<b>Keine Verbindung.</b> Sind beide Tablets im selben WLAN? Manche Schul-WLANs trennen die Geräte voneinander. Dann spielt jedes Tablet allein gegen Computer-Crews, oder „🤖 Computer übernimmt“ die zweite Crew.";
       stopCam(); } }, 15000);
   }catch(e){
     $("#netMsg").textContent = e.message;
-    if(NET.pairing===i) startScan($("#netVideo"), "VNA", c => takeAnswer(c), $("#netScanMsg"));
+    startScan($("#netVideo"), "VNA", c => takeAnswer(c), $("#netScanMsg"));
   }
 }
-function pairDone(i){
-  if(NET.pairing!==i) return;
-  NET.pairing = null; stopCam(); $("#netVideo").hidden = true;
-  $("#netPair").hidden = true; $("#netMsg").textContent = `✓ ${S.st.game.crews[i].name} ist verbunden.`;
-  renderNet();
+function hostMsg(data){
+  let m; try{ m = JSON.parse(data); }catch(e){ return; }
+  const g = S.st.game, gi = gastIndex(); if(!g || gi<0) return;
+  if(m.t==="hello"){ NET.send(stateMsg()); return; }
+  if(m.t==="plan" && !g.over){
+    const c = g.crews[gi], pl = m.plan || {}, v = k => Math.max(0, Math.floor(+pl[k] || 0));
+    const plan = {hoch:v("hoch"), kueste:v("kueste"), neu:v("neu"), verkauf:v("verkauf")};
+    const ok = plan.hoch + plan.kueste + plan.verkauf <= c.boats && (plan.neu===0 || c.cash - plan.neu*P.boatPrice + plan.verkauf*P.sellPrice >= 0);
+    if(ok){ c.plan = plan; c.ready = !!m.ready; S.save(); }
+    renderBoard();          // schickt dem anderen Tablet den aktuellen Stand
+    if(ok && c.ready) tryResolve();
+  }
 }
-$("#btnNet").addEventListener("click", ()=>openNet());
-window.addEventListener("beforeunload", e=>{ if(Object.keys(NET.peers).some(i=>NET.isConn(i))){ e.preventDefault(); e.returnValue = ""; } });
-$("#netList").addEventListener("click", e=>{ const b = e.target.closest("[data-pair]"); if(b) pairStart(+b.dataset.pair); });
 $("#netAnsGo").addEventListener("click", ()=>takeAnswer($("#netAns").value));
 $("#netCopy").addEventListener("click", ()=>copyText($("#netCode").value, $("#netMsg")));
-$("#dlgNet").addEventListener("close", ()=>{ stopCam(); NET.pairing = null; });
+window.addEventListener("hashchange", ()=>{ if(location.hash!=="#see" && NET.pairing!=null && !NET.isConn()){ stopCam(); NET.pairing = null; } });
+window.addEventListener("beforeunload", e=>{ if(NET.isConn() && S.st.game && S.st.game.role==="host" && !S.st.game.over){ e.preventDefault(); e.returnValue = ""; } });
 
-/* ---------- Crew-Tablet ---------- */
-const CL = {pc:null, dc:null, i:null, gid:null, st:null, lastReport:null};
-function clShow(part){ ["join","answer","play"].forEach(k=>{ $("#cl-"+k).hidden = k!==part; }); }
-function clClose(){ try{ CL.dc && CL.dc.close(); CL.pc && CL.pc.close(); }catch(e){} CL.pc = CL.dc = null; }
+/* ---------- Tablet 2: tritt bei ---------- */
+function clShow(part){ ["join","answer"].forEach(k=>{ $("#cl-"+k).hidden = k!==part; }); }
 async function clJoin(code){
   $("#clMsg").textContent = "";
   let o; try{ o = await unpackCode("VNO", code); }catch(e){ $("#clMsg").textContent = e.message; return; }
-  clClose(); $("#clLost").hidden = true;
-  const pc = new RTCPeerConnection(RTC_CFG); CL.pc = pc; CL.i = o.i; CL.gid = o.g;
-  $("#clWho").innerHTML = `<span class="vn-dot" style="background:${esc(o.c)}"></span>${esc(o.n)}`;
+  NET.close();
+  const pc = new RTCPeerConnection(RTC_CFG); NET.pc = pc; NET.state = "wartet";
   pc.ondatachannel = e => {
-    const dc = e.channel; CL.dc = dc;
-    dc.onopen = () => { clShow("play"); $("#clLost").hidden = true; dc.send(JSON.stringify({t:"hello"})); wake(); };
-    dc.onmessage = ev => clMsg(ev.data);
-    dc.onclose = () => { if(CL.dc===dc) $("#clLost").hidden = false; };
+    const dc = e.channel; NET.dc = dc;
+    dc.onopen = () => { NET.state = "verbunden"; dc.send(JSON.stringify({t:"hello"})); wake(); };
+    dc.onmessage = ev => guestMsg(ev.data);
+    dc.onclose = () => { if(NET.dc===dc) netLost(); };
   };
-  pc.onconnectionstatechange = () => { if(CL.pc===pc && ["failed","disconnected"].includes(pc.connectionState)) $("#clLost").hidden = false; };
+  pc.onconnectionstatechange = () => { if(NET.pc===pc && ["failed","disconnected"].includes(pc.connectionState)) netLost(); };
   try{
     await pc.setRemoteDescription({type:"offer", sdp:o.s});
     await pc.setLocalDescription(await pc.createAnswer());
     await waitIce(pc);
-    const ans = await packCode("VNA", {g:o.g, i:o.i, s:pc.localDescription.sdp});
+    const name = ($("#clName").value || "").trim() || "Seebären";
+    const ans = await packCode("VNA", {g:o.g, n:name, s:pc.localDescription.sdp});
     stopCam();
     showQR($("#clQR"), ans); $("#clCode").value = ans; clShow("answer");
   }catch(e){ stopCam(); $("#clMsg").textContent = "Verbindung nicht möglich: " + e.message; }
 }
-function clMsg(data){
+function guestMsg(data){
   let m; try{ m = JSON.parse(data); }catch(e){ return; }
-  if(m.t==="state"){ CL.st = m; clRender(); }
-  if(m.t==="report"){ CL.lastReport = m; const gv = {over:m.over, year:m.year, hist:(CL.st ? CL.st.hist : []).concat([{perBoat:m.rec.perBoat}])}; showYear(m.rec, gv, CL.i); }
+  if(m.t==="state" && m.game){
+    const first = !S.st.game || S.st.game.seed!==m.game.seed || S.st.game.role!=="guest";
+    m.game.role = "guest"; m.game.me = m.me; m.game.snaps = [];
+    S.st.game = m.game; S.save();
+    if(first || location.hash==="#crew"){ clShow("join"); location.hash = "#see"; }
+    else if(location.hash==="#see") renderBoard();
+    else if(location.hash==="#auswertung") renderAus();
+  }
+  if(m.t==="report"){
+    const g = S.st.game; if(!g) return;
+    const gv = {over:m.over, year:m.year, hist:g.hist.concat([{perBoat:m.rec.perBoat}])};
+    showYear(m.rec, gv, g.me);
+  }
 }
-function clRender(){
-  const st = CL.st; if(!st || !st.crew) return;
-  const gv = Object.assign({}, st, {privacy:false, host:false});
-  $("#clYear").textContent = st.over ? "Spiel beendet" : `Jahr ${st.year} / ${st.years}`;
-  $("#clSea").innerHTML = seaSVG(gv);
-  $("#clTafel").innerHTML = tafelHTML(gv);
-  $("#clCard").innerHTML = crewCard(st.crew, st.i, gv);
-  $("#clStatus").textContent = st.over ? "Das Spiel ist zu Ende. Die Auswertung zeigt die Spielleitung." : st.crew.ready ? "Plan steht. Wartet, bis die Spielleitung ausfahren lässt. Mit „Ändern“ könnt ihr noch umplanen." : "Verteilt eure Boote und tippt auf „Fertig“.";
-}
-function clSend(){ if(CL.dc && CL.dc.readyState==="open" && CL.st) CL.dc.send(JSON.stringify({t:"plan", plan:CL.st.crew.plan, ready:CL.st.crew.ready})); }
-$("#clCard").addEventListener("click", e=>{
-  const b = e.target.closest("[data-act]"); if(!b || !CL.st || CL.st.over) return;
-  const c = CL.st.crew, a = b.dataset.act;
-  if(a==="ready") c.ready = !c.ready; else stepPlan(c, a);
-  clRender(); clSend();
-});
 $("#clScan").addEventListener("click", ()=>startScan($("#clVideo"), "VNO", code => clJoin(code), $("#clMsg")));
 $("#clPasteGo").addEventListener("click", ()=>clJoin($("#clPaste").value));
 $("#clCopy").addEventListener("click", ()=>copyText($("#clCode").value, $("#clCopyMsg")));
-$("#clRejoin").addEventListener("click", ()=>{ clClose(); clShow("join"); $("#clLost").hidden = true; });
 
 /* ===== Sonstiges ===== */
 document.addEventListener("click", e=>{ const c = e.target.closest("[data-close]"); if(c){ c.closest("dialog").close(); } });

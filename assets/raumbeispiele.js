@@ -4,6 +4,7 @@
 (function(){
 // Pfad -> [Titel, Stufe]; Stufe 1 = Klasse 5 und 6, 2 = Klasse 7 bis 10, 3 = Oberstufe
 window.ERDLABOR_APPS={
+  'gipfelstuermer/':['Gipfelstürmer',1],
   'klimazonen/':['Klimazonen der Erde',1],
   'sachtext-auswerten/':['Sachtexte auswerten',1],
   'GeoMethode/brocken-expedition/':['Die Brocken-Expedition',1],
@@ -140,10 +141,12 @@ window.ERDLABOR_OHNE_PIN=[
   ['Erfundene Raumbeispiele','Gemeinde Hohenwind',[['geomethoden/windpark-wertequadrat/','Windpark: Wertequadrat']]],
   ['Erfundene Raumbeispiele','Gemeinde Lindenau',[['geomethoden/aerztehaus-nachhaltigkeit/','Ärztehaus: Nachhaltigkeitsviereck']]],
   ['Erfundene Raumbeispiele','Insel Palmeira',[['geomethoden/werbung-kompass/','Werbung und Raumkompass']]],
+  ['Weltweite Datensätze','Topografie: Deutschland, Europa, Welt',[['gipfelstuermer/','Topografie-Quiz: Berg erklimmen']]],
   ['Weltweite Datensätze','Eis-Albedo-Rückkopplung (Modell)',[['geomethoden/modellkritik/','Modellkritik: Eis und Wärme']]]
 ];
 // Pfad -> [geographiedidaktischer Ansatz, methodischer Ansatz], kurz gefasst nach der Seite für Lehrkräfte
 window.ERDLABOR_ANSATZ={
+  'gipfelstuermer/':['Orientierungskompetenz: topografisches Grundwissen sichern','Quiz in 15 Etappen mit Countdown, Jokern und Abstimmung in der Klasse'],
   'klimazonen/':['Forschend-entdeckendes Lernen mit realen Klimadaten','Klimastationen am Globus erkunden und eine eigene Zoneneinteilung begründen'],
   'sachtext-auswerten/':['Methodenkompetenz: Sachtexte erschließen','Lesestrategien in sieben Schritten mit Formulierungshilfen'],
   'GeoMethode/brocken-expedition/':['Kartenkompetenz nach dem Ludwigsburger Modell','Flut-Modell, Profil-Werkzeug und Höhenprofile dreier Wanderwege'],
