@@ -1,5 +1,5 @@
-// Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-18. Nicht von Hand ändern.
-window.TV_LK={"salz":"ySzjEe8zWeuOmhNjmv5ivg==","iter":600000,"id":"3fc5355acc8e","pruef":{"iv":"mRiVtGPky+UWioLB","ct":"gcCtC4KkjsgXnvN3kU3KsGSiyqjzhOgBd72NHVMftgUIcZuCYKU="}};
+// Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-22. Nicht von Hand ändern.
+window.TV_LK={"salz":"2Dn02uuHV5cKXjcR/UWiLA==","iter":600000,"id":"c5e59e73f442","pruef":{"iv":"DKNLrgDRvTqrquBX","ct":"ifTq1OVSTiAbIpzwdhSTZWSb3qwUg00qPN/Zq9cA5EcAWo+h51U="}};
 window.TV_DOKUMENTE=[
  {
   "id": "erdbeben",
