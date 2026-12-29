@@ -1,6 +1,27 @@
-// Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-22. Nicht von Hand ändern.
-window.TV_LK={"salz":"cX+pTCi6P/PqR+zeOsZ1iA==","iter":600000,"id":"2d4bded3e325","pruef":{"iv":"8n6I3l5b76UH/9SD","ct":"JU/3jSWBur/P81iY4kFbm9aRbnIKBEsy4s+Dw53VGSZGUadngxI="}};
+// Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-29. Nicht von Hand ändern.
+window.TV_LK={"salz":"OWHHPNY/cs3LgBfYapk5tQ==","iter":600000,"id":"341ff2d1d38e","pruef":{"iv":"Dd944DQyvLDmiknn","ct":"OfxDN+qKlCasxr7ELsy5ttjsEc2drm2WrwCUVkip5Rsl/qmLO7U="}};
 window.TV_DOKUMENTE=[
+ {
+  "id": "gespiegelte-karte",
+  "titel": "Die gespiegelte Karte",
+  "stufe": "Geospiele",
+  "start": "../gespiegelte-karte/",
+  "dokumente": [
+   {
+    "art": "Begleitheft",
+    "titel": "Begleitheft Die gespiegelte Karte",
+    "href": "gespiegelte-karte/begleitheft.html",
+    "typ": "html",
+    "kb": 95
+   }
+  ],
+  "offen": [
+   {
+    "art": "Arbeitsblätter",
+    "href": "../gespiegelte-karte/materialien.html"
+   }
+  ]
+ },
  {
   "id": "erdbeben",
   "titel": "Erdbeben-Globus",

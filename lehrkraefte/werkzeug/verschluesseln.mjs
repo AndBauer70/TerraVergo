@@ -40,6 +40,7 @@ const MARKE_HUELLE = 'tv-lehrkraefte-verschluesselt';
 
 // Reihenfolge und Namen wie auf der Startseite (je Stufe zuerst die Anwendungen, dann die GeoMethoden)
 const APPS = [
+  { id: 'gespiegelte-karte', titel: 'Die gespiegelte Karte', stufe: 'Geospiele', start: '' },
   { id: 'erdbeben', titel: 'Erdbeben-Globus', stufe: 'Klasse 5 und 6', start: '' },
   { id: 'klimazonen', titel: 'Klimazonen der Erde', stufe: 'Klasse 5 und 6', start: '' },
   { id: 'kompass-raetsel', titel: 'Das Kompass-Rätsel', stufe: 'Klasse 5 und 6', start: '' },

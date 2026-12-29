@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prof. Geos Earth-Lab</title>
-<meta name="description" content="Prof. Geos Earth-Lab: interaktive Lernanwendungen für den Erdkundeunterricht – Terra Vergo mit dem Mystery „Das Rätsel vom Deich“ und der Klimasimulation, der Erdbeben-Globus, die Klimazonen der Erde, das Kompass-Rätsel, das Funk-Abenteuer Expedition Sogapalag, die Breitenkreise, die Sensor-Werkstatt, die Hotspot-Expedition zu den Brennpunkten des Klimawandels und das Planspiel Christallers Land sowie die GeoMethode „Sachtexte auswerten“.">
+<meta name="description" content="Prof. Geos Earth-Lab: interaktive Lernanwendungen für den Erdkundeunterricht – Terra Vergo mit dem Mystery „Das Rätsel vom Deich“ und der Klimasimulation, der Erdbeben-Globus, die Klimazonen der Erde, das Kompass-Rätsel, das Funk-Abenteuer Expedition Sogapalag, das Geospiel Die gespiegelte Karte, die Breitenkreise, die Sensor-Werkstatt, die Hotspot-Expedition zu den Brennpunkten des Klimawandels und das Planspiel Christallers Land sowie die GeoMethode „Sachtexte auswerten“.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23C2E4FB' stroke='%231B1B2F' stroke-width='3'/%3E%3Cpath d='M9 11q4-3 7 0t1 6q-4 2-6-1zM18 18q4-1 6 3-2 4-5 2z' fill='%23F4EBD3' stroke='%231B1B2F' stroke-width='1.5'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Bangers";src:url("assets/fonts/bangers-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -117,6 +117,13 @@ a:focus-visible{outline:3px solid #FF6B3D;outline-offset:3px;border-radius:10px}
 .grade-h{display:inline-block;font-family:var(--f-comic);font-weight:400;font-size:1.45rem;letter-spacing:.05em;line-height:1.1;background:var(--narr);border:2.5px solid var(--ink);border-radius:10px;padding:4px 14px 2px;box-shadow:3px 3px 0 var(--ink);margin:0 0 2px}
 .grade .apps{margin-top:8px}
 @media (min-width:1100px){.apps.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:760px){.apps .weit{grid-column:span 1}}
+@media (min-width:1100px){.apps.three .weit{grid-column:span 2}}
+.mehr-spiele{background:#FFF8E6;border:2.5px solid var(--ink);border-radius:14px;padding:14px 18px}
+.mehr-spiele h3{font-family:var(--f-comic);font-weight:400;letter-spacing:.04em;font-size:1.3rem;margin:0 0 6px}
+.mehr-spiele ul{margin:0;padding-left:1.2em}
+.mehr-spiele li{margin:.45em 0}
+.mehr-spiele a{color:var(--ink);font-weight:700}
 .app{display:flex;flex-direction:column;background:var(--paper);border:3px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);
   overflow:hidden;color:inherit;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
 .app:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
@@ -219,6 +226,48 @@ footer a{color:var(--ink);font-weight:700}
   </section>
 
   <main class="grades">
+
+    <!-- Geospiele: jahrgangsübergreifende Lernspiele. Weitere Spiele: einen Block kopieren und href, Bild und Texte anpassen. -->
+    <section class="box grade" aria-labelledby="geospiele">
+      <h2 class="grade-h" id="geospiele">Geospiele</h2>
+      <p class="sub">Geschichten zum Durchspielen, ab 12 Jahren, für den Unterricht und die Freizeit.</p>
+      <div class="apps three">
+        <a class="app weit" href="gespiegelte-karte/">
+          <div class="pic" style="background:#3AA5DD">
+            <svg viewBox="0 0 400 85" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path d="M0 14q10-5 20 0t20 0M8 70q10-5 20 0t20 0M344 12q10-5 20 0t20 0M356 74q10-5 20 0t20 0" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
+              <g stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round">
+                <path d="M70 48C62 24 92 8 116 18C136 4 168 14 164 38C178 58 156 76 132 70C108 82 76 74 70 48Z" fill="#9FD27A"/>
+                <path d="M92 40L110 20L128 42Z" fill="#8494A5"/><path d="M110 20L103 28L110 26L117 29Z" fill="#fff" stroke-width="1.5"/>
+              </g>
+              <path d="M124 38C136 44 126 54 140 58C146 61 146 66 142 71" fill="none" stroke="#1E6FD0" stroke-width="4" stroke-linecap="round"/>
+              <path d="M200 2V83" stroke="#E0393B" stroke-width="3" stroke-dasharray="7 6"/>
+              <path d="M222 8L346 3L352 80L228 83Z" fill="#F4EBD3" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"/>
+              <g transform="translate(404 1) scale(-1 1)" stroke="#8A5A34" stroke-width="2.2" stroke-linejoin="round">
+                <path d="M70 48C62 24 92 8 116 18C136 4 168 14 164 38C178 58 156 76 132 70C108 82 76 74 70 48Z" fill="#E7D3A0"/>
+                <path d="M92 40L110 20L128 42Z" fill="#CDB37C"/><path d="M124 38C136 44 126 54 140 58C146 61 146 66 142 71" fill="none" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(200 43)"><circle r="17" fill="#FFF8E6" stroke="#1B1B2F" stroke-width="2.5"/><path d="M0-12L4 0H-4Z" fill="#E0393B" stroke="#1B1B2F" stroke-width="1.4"/><path d="M0 12L4 0H-4Z" fill="#1B1B2F"/></g>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="tag">Terra Vergo · Geospiel in sechs Kapiteln</span>
+            <h3 style="color:#8A4FB0;-webkit-text-stroke:1px #1B1B2F">Die gespiegelte Karte</h3>
+            <p><b style="color:#1B1B2F">Warum stimmt die alte Karte nicht?</b> Mira und Jonte erkunden die Insel Sogapalag: messen, kartieren, befragen und knobeln, vom trockenen Brunnen bis zum Vulkan. Am Ende entscheidet der Inselrat, und ihr braucht gute Belege.</p>
+            <span class="go">Abenteuer beginnen →</span>
+          </div>
+        </a>
+        <div class="mehr-spiele">
+          <h3>Mehr zum Spielen</h3>
+          <ul>
+            <li><a href="expedition-sogapalag/">Expedition Sogapalag</a>, zu zweit mit zwei Tablets</li>
+            <li><a href="gipfelstuermer/">Gipfelstürmer</a>, Topografie-Quiz</li>
+            <li><a href="christallers-land/">Christallers Land</a>, Planspiel in fünf Leveln</li>
+            <li><a href="volle-netze/">Volle Netze</a>, Rollenspiel zur Fischerei</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <section class="box grade" aria-labelledby="klasse-5-6">
       <h2 class="grade-h" id="klasse-5-6">Klasse 5 und 6</h2>
@@ -1361,7 +1410,7 @@ footer a{color:var(--ink);font-weight:700}
 
 
   // Geopins: Raumbeispiele der Anwendungen. APPS: Pfad -> [Titel, Stufe 1 = Klasse 5/6, 2 = Klasse 7–10, 3 = Oberstufe].
-  // Ohne Pin bleiben Anwendungen mit erfundenen oder abstrakten Räumen (Sogapalag, Talbruck, Christallers Land,
+  // Ohne Pin bleiben Anwendungen mit erfundenen oder abstrakten Räumen (Sogapalag, Die gespiegelte Karte, Talbruck, Christallers Land,
   // Kartoffelhof, Volle Netze) und solche mit weltweiten Datensätzen (Erdbeben, Klimasimulation, 25 Hotspots).
   // Die Daten stehen in assets/raumbeispiele.js; dieselbe Datei speist die Seite raumbeispiele.html (Weltkarte und Tabelle).
   const APPS=window.ERDLABOR_APPS||{}, PINS=window.ERDLABOR_PINS||[];

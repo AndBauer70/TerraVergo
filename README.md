@@ -7,6 +7,7 @@ Startseite für die interaktiven Lernanwendungen von **Terra Vergo** im Erdkunde
 | `klimasimulation/` | **Terra Vergo**: zwei eigenständige Anwendungen, das Mystery „Das Rätsel vom Deich“ (`mystery.html`) und die Klimasimulation „Der Kontrollraum“ 2025–2075 (`klimasimulation.html`), dazu eine eigene Startseite, Begleitheft und Wissensbasis |
 | `erdbeben/` | **Erdbeben-Globus**: echte USGS-Erdbebendaten auf Weltkarte und 3D-Globus, mit Begleitheft und Wissensbasis |
 | `expedition-sogapalag/` | **Expedition Sogapalag**: Funk-Abenteuer für zwei Personen mit zwei Tablets (Klasse 5 und 6). Der Forscher sieht den Dschungel in der Ich-Perspektive und bestimmt Richtungen mit dem Kompass; die Expeditionsleiterin kennt die überwindbaren Hindernisse nicht und ist auf seine Rückmeldungen angewiesen; das Trinkwasser ist knapp |
+| `gespiegelte-karte/` | **Die gespiegelte Karte** (Kategorie Geospiele, ab 12 Jahren): Abenteuer in sechs Kapiteln und einem Finale auf der erfundenen Insel Sogapalag. Beobachten, messen, kartieren, befragen und mit Belegen argumentieren; mit Steinwächtern, Feldrätseln, Fundstücken und Münzen; Begleitheft und sieben Arbeitsblätter |
 | `gipfelstuermer/` | **Gipfelstürmer, das Topografie-Quiz**: 207 Fragen zu Deutschland, Europa und der Welt, ab Jahrgang 5. Countdown je Frage, drei Joker, ein Bergsteiger klettert mit jeder richtigen Antwort höher |
 | `orientierung-breitenkreise/` | **Orientierung auf unserer Erde: Die Breitenkreise**: Globus, Gradnetz und Kartenentwürfe (Zylinder, Kegel, Ebene) für Klasse 5–7, mit Begleitheft und Wissensbasis |
 | `christallers-land/` | **Christallers Land**: Planspiel zur Theorie der zentralen Orte in fünf Leveln, mit Anleitung in `LIESMICH.txt` |
@@ -55,6 +56,7 @@ kaffee-lieferkette/            Die Kaffee-Spur
 mangroven/                     Mangroven – sensible Ökosysteme
 klima-hotspots/                Hotspot-Expedition (Klimawandel, fünf Sphären, Keeling-Kurve)
 orientierung-breitenkreise/    Orientierung auf unserer Erde: Die Breitenkreise
+gespiegelte-karte/             Die gespiegelte Karte (Geospiel in sechs Kapiteln mit Finale)
 gipfelstuermer/                Gipfelstürmer (Topografie-Quiz mit Countdown und Bergsteiger)
 expedition-sogapalag/          Expedition Sogapalag (zwei Personen, zwei Tablets)
 sachtext-auswerten/            Sachtexte auswerten (GeoMethode)
@@ -103,7 +105,7 @@ Hinweis: GitHub pausiert zeitgesteuerte Actions in Repositorys, in denen 60 Tage
 ## Weitere Anwendungen ergänzen
 
 1. Die neue Anwendung in einen eigenen Ordner legen, z. B. `vulkane/`, mit einer `index.html` darin.
-2. In der Startseite `index.html` sind die Anwendungen nach Klassenstufen gegliedert (Klasse 5 und 6, Klasse 7 bis 10). Eine der Karten (`<a class="app" …>…</a>`) kopieren und `href`, Bild, Etikett, Titel und Text anpassen. Die Stelle ist mit einem Kommentar markiert. Die Karten ordnen sich von selbst in Spalten an.
+2. In der Startseite `index.html` sind die Anwendungen nach Klassenstufen gegliedert (Klasse 5 und 6, Klasse 7 bis 10, Oberstufe); davor steht die Kategorie Geospiele. Eine der Karten (`<a class="app" …>…</a>`) kopieren und `href`, Bild, Etikett, Titel und Text anpassen. Die Stelle ist mit einem Kommentar markiert. Die Karten ordnen sich von selbst in Spalten an.
 
 ## Bereich für Lehrkräfte
 
