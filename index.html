@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prof. Geos Earth-Lab</title>
-<meta name="description" content="Prof. Geos Earth-Lab: interaktive Lernanwendungen für den Erdkundeunterricht – Terra Vergo mit dem Mystery „Das Rätsel vom Deich“ und der Klimasimulation, der Erdbeben-Globus, die Klimazonen der Erde, das Kompass-Rätsel, das Funk-Abenteuer Expedition Sogapalag, das Geospiel Die gespiegelte Karte, die Breitenkreise, die Sensor-Werkstatt, die Hotspot-Expedition zu den Brennpunkten des Klimawandels und das Planspiel Christallers Land sowie die GeoMethode „Sachtexte auswerten“.">
+<meta name="description" content="Prof. Geos Earth-Lab: interaktive Lernanwendungen für den Erdkundeunterricht – Terra Vergo mit dem Mystery „Das Rätsel vom Deich“ und der Klimasimulation, der Erdbeben-Globus, die Klimazonen der Erde, das Kompass-Rätsel, das Funk-Abenteuer Expedition Sogapalag, die Geospiele Die gespiegelte Karte und Antarctica: Wettlauf zum Südpol, die Breitenkreise, die Sensor-Werkstatt, die Hotspot-Expedition zu den Brennpunkten des Klimawandels und das Planspiel Christallers Land sowie die GeoMethode „Sachtexte auswerten“.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23C2E4FB' stroke='%231B1B2F' stroke-width='3'/%3E%3Cpath d='M9 11q4-3 7 0t1 6q-4 2-6-1zM18 18q4-1 6 3-2 4-5 2z' fill='%23F4EBD3' stroke='%231B1B2F' stroke-width='1.5'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Bangers";src:url("assets/fonts/bangers-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -120,6 +120,7 @@ a:focus-visible{outline:3px solid #FF6B3D;outline-offset:3px;border-radius:10px}
 @media (min-width:760px){.apps .weit{grid-column:span 1}}
 @media (min-width:1100px){.apps.three .weit{grid-column:span 2}}
 .mehr-spiele{background:#FFF8E6;border:2.5px solid var(--ink);border-radius:14px;padding:14px 18px}
+@media (min-width:760px) and (max-width:1099px){.mehr-spiele{grid-column:1/-1}}
 .mehr-spiele h3{font-family:var(--f-comic);font-weight:400;letter-spacing:.04em;font-size:1.3rem;margin:0 0 6px}
 .mehr-spiele ul{margin:0;padding-left:1.2em}
 .mehr-spiele li{margin:.45em 0}
@@ -230,9 +231,9 @@ footer a{color:var(--ink);font-weight:700}
     <!-- Geospiele: jahrgangsübergreifende Lernspiele. Weitere Spiele: einen Block kopieren und href, Bild und Texte anpassen. -->
     <section class="box grade" aria-labelledby="geospiele">
       <h2 class="grade-h" id="geospiele">Geospiele</h2>
-      <p class="sub">Geschichten zum Durchspielen, ab 12 Jahren, für den Unterricht und die Freizeit.</p>
+      <p class="sub">Geschichten zum Durchspielen, ab 12 oder 14 Jahren, für den Unterricht und die Freizeit.</p>
       <div class="apps three">
-        <a class="app weit" href="gespiegelte-karte/">
+        <a class="app" href="gespiegelte-karte/">
           <div class="pic" style="background:#3AA5DD">
             <svg viewBox="0 0 400 85" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <path d="M0 14q10-5 20 0t20 0M8 70q10-5 20 0t20 0M344 12q10-5 20 0t20 0M356 74q10-5 20 0t20 0" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>
@@ -251,10 +252,33 @@ footer a{color:var(--ink);font-weight:700}
             </svg>
           </div>
           <div class="body">
-            <span class="tag">Terra Vergo · Geospiel in sechs Kapiteln</span>
+            <span class="tag">Terra Vergo · Geospiel ab 12 Jahren</span>
             <h3 style="color:#8A4FB0;-webkit-text-stroke:1px #1B1B2F">Die gespiegelte Karte</h3>
             <p><b style="color:#1B1B2F">Warum stimmt die alte Karte nicht?</b> Mira und Jonte erkunden die Insel Sogapalag: messen, kartieren, befragen und knobeln, vom trockenen Brunnen bis zum Vulkan. Am Ende entscheidet der Inselrat, und ihr braucht gute Belege.</p>
             <span class="go">Abenteuer beginnen →</span>
+          </div>
+        </a>
+        <a class="app" href="antarctica/">
+          <div class="pic" style="background:#A9D6EE">
+            <svg viewBox="0 0 400 85" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <circle cx="205" cy="20" r="10" fill="#FFF3B0" stroke="#1B1B2F" stroke-width="2"/><circle cx="205" cy="20" r="17" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/>
+              <path d="M0 52L34 30L52 41L84 22L112 44L136 34L168 52ZM300 52L326 36L346 45L372 27L400 44V52Z" fill="#8FA9BD" stroke="#1B1B2F" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M84 22L74 29L82 28L88 32L93 29ZM372 27L363 34L371 32L379 34Z" fill="#fff" stroke="#1B1B2F" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M0 51Q100 45 200 50T400 49V85H0Z" fill="#F7FAFC" stroke="#1B1B2F" stroke-width="2.5"/>
+              <path d="M20 66h26M60 78h34M176 80h30M250 62h22M352 76h30M150 60h16" stroke="#B5CBDA" stroke-width="2" stroke-linecap="round"/>
+              <path d="M284 38V8" stroke="#1B1B2F" stroke-width="2.5"/>
+              <path d="M285 8h30v17h-30z" fill="#D6263B" stroke="#1B1B2F" stroke-width="2"/><path d="M296 8v17M285 16.5h30" stroke="#fff" stroke-width="5"/><path d="M296 8v17M285 16.5h30" stroke="#1F3A7A" stroke-width="2.4"/>
+              <path d="M284 34L258 72H312Z" fill="#D9B070" stroke="#1B1B2F" stroke-width="2.5" stroke-linejoin="round"/><path d="M284 34L276 72M284 34L294 72" stroke="#1B1B2F" stroke-width="1.2" opacity=".6"/><path d="M279 72a6 8 0 0 1 12 0z" fill="#1B1B2F"/>
+              <g stroke="#1B1B2F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M98 70H138q6 0 7-6" fill="none" stroke-width="2.6"/><path d="M104 70v-4M130 70v-4" fill="none"/><rect x="101" y="56" width="16" height="10" fill="#C08A4E"/><rect x="117" y="56" width="17" height="10" fill="#A8713A"/><rect x="108" y="47" width="17" height="9" fill="#D3A263"/><path d="M84 71l3-14h8l2 14" fill="#2F5D8C"/><path d="M82 58q0-16 9-16t9 16z" fill="#2F5D8C"/><circle cx="91" cy="40" r="6" fill="#F6C9A8"/><path d="M84 41q0-9 7-9t7 9q-3-5-7-5t-7 5z" fill="#8A5A34"/><path d="M97 50l7 1" fill="none" stroke-width="3"/></g>
+              <path d="M136 62L232 60" stroke="#B33A2E" stroke-width="1.8" fill="none"/>
+              <g stroke-linecap="round" stroke-linejoin="round"><path d="M160 62l-5-6M160 62h11l4-6 5 2-2 4h-3v8M161 63v8M165 64v7M171 63v7" fill="none" stroke="#1B1B2F" stroke-width="5"/><path d="M160 62l-5-6M160 62h11l4-6 5 2-2 4h-3v8M161 63v8M165 64v7M171 63v7" fill="none" stroke="#8494A5" stroke-width="2.4"/><path d="M186 62l-5-6M186 62h11l4-6 5 2-2 4h-3v8M187 63v8M191 64v7M197 63v7" fill="none" stroke="#1B1B2F" stroke-width="5"/><path d="M186 62l-5-6M186 62h11l4-6 5 2-2 4h-3v8M187 63v8M191 64v7M197 63v7" fill="none" stroke="#B98352" stroke-width="2.4"/><path d="M212 62l-5-6M212 62h11l4-6 5 2-2 4h-3v8M213 63v8M217 64v7M223 63v7" fill="none" stroke="#1B1B2F" stroke-width="5"/><path d="M212 62l-5-6M212 62h11l4-6 5 2-2 4h-3v8M213 63v8M217 64v7M223 63v7" fill="none" stroke="#F2EEE3" stroke-width="2.4"/></g>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="tag">Terra Vergo · Geospiel ab 14 Jahren</span>
+            <h3 style="color:#1F6FA8;-webkit-text-stroke:1px #1B1B2F">Antarctica: Wettlauf zum Südpol</h3>
+            <p><b style="color:#1B1B2F">Wie plant man eine Reise ohne Karte?</b> 1910: Du bist Roald Amundsen. Wähle deine Mannschaft, belade die Fram, steuere sie durchs Packeis und lege Depots an. Und entscheide, wann du umkehrst.</p>
+            <span class="go">Expedition starten →</span>
           </div>
         </a>
         <div class="mehr-spiele">
