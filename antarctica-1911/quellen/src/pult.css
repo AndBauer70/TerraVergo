@@ -1,0 +1,169 @@
+@font-face{font-family:Lexend;font-weight:400;font-style:normal;src:url(data:font/woff2;base64,@@ALT:Lexend-400@@) format('woff2');font-display:swap}
+@font-face{font-family:Lexend;font-weight:700;font-style:normal;src:url(data:font/woff2;base64,@@ALT:Lexend-700@@) format('woff2');font-display:swap}
+@font-face{font-family:Satz1910;font-weight:400;font-style:italic;src:url(data:font/woff2;base64,@@ALT:Satz1910-400-kursiv@@) format('woff2');font-display:swap}
+@font-face{font-family:Satz1910;font-weight:700;font-style:normal;src:url(data:font/woff2;base64,@@ALT:Satz1910-700@@) format('woff2');font-display:swap}
+@font-face{font-family:Feder1910;font-weight:400;font-style:normal;src:url(data:font/woff2;base64,@@ALT:Feder1910-400@@) format('woff2');font-display:swap}
+.altpult{--sky:#5C4030; --paper:#F8F3E5; --karton:#FBF7EC; --ink:#2A2F38; --rand:#6B5A45; --muted:#5F5B52; --line:#D9CFB8; --action:#E0BC62; --narr:#F3E7C2; --good:#5B8A60; --mid:#C08A2A; --bad:#A8352B; --red:#A8352B; --good-t:#E3EAD6; --mid-t:#F3E5BF; --bad-t:#F1DAD0; --ver:#2F628F; --ver-t:#DFE8EA; --men:#B4552E; --logo:#7A2A20; --eis:#E3ECEC; --meer:#3D6B82; --land:#EFE5CB; --fokus:#2F628F; --schatten:0 1px 2px rgba(30,18,10,.28),0 6px 16px rgba(30,18,10,.2); --f-comic:Feder1910,Federo,Georgia,serif; --f-body:"Lexend","Segoe UI",system-ui,sans-serif; --f-satz:Satz1910,Georgia,serif; color-scheme:light; font:16px/1.5 var(--f-body);color:var(--ink)}
+
+.altpult *{box-sizing: border-box;}
+.altpult p,.altpult h2,.altpult ul{margin: 0px;}
+.altpult h2{font-family: var(--f-comic); font-weight: 400; letter-spacing: 0.035em; line-height: 1.05; text-wrap: balance;}
+.altpult h2{font-size: 1.8rem;}
+.altpult a{color: var(--ver);}
+.altpult button{font-family: var(--f-body); color: var(--ink); font-size: 16px;}
+.altpult .btn{border: 1.2px solid var(--rand); border-radius: 4px; background: var(--paper); padding: 8px 14px; min-height: 44px; font-weight: 700; cursor: pointer; box-shadow: var(--schatten); text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; gap: 7px; line-height: 1.2; text-align: center;}
+.altpult .btn:hover:not(:disabled){background: var(--narr);}
+.altpult .btn:active:not(:disabled){transform: translate(2px, 2px); box-shadow: none;}
+.altpult .btn:disabled{opacity: 0.45; cursor: default;}
+.altpult .btn[aria-pressed="true"]{background: var(--action);}
+.altpult .btn.los{font-family: var(--f-comic); font-weight: 400; font-size: 1.4rem; letter-spacing: 0.05em; background: var(--action); border-width: 1.2px; border-radius: 5px; padding: 8px 20px; box-shadow: var(--schatten);}
+.altpult #szene svg{display: block; width: 100%; height: clamp(150px, 21vw, 262px);}
+.altpult .notiz{border: 1.2px solid var(--rand); border-radius: 5px; padding: 11px 14px; background: var(--narr);}
+.altpult .notiz.schlecht{background: var(--bad-t);}
+.altpult .notiz p + p{margin-top: 6px;}
+.altpult .desk{position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0px, 1fr) clamp(330px, 33vw, 480px); gap: clamp(10px, 1.6vw, 26px); height: max(540px,calc(100dvh - var(--oben,72px) - 34px)); padding: clamp(6px, 1vw, 14px) clamp(10px, 1.6vw, 26px) clamp(6px, 1vw, 14px) clamp(6px, 1vw, 14px);}
+.altpult .voll #szene .desk svg{height: 100%; width: 100%; overflow: visible;}
+.altpult .voll #szene .desk .holz{position: absolute; inset: 0px; overflow: hidden;}
+.altpult .blattkarte{position: relative; min-width: 0px; min-height: 0px;}
+.altpult .voll #szene .desk .deko{position: absolute; width: clamp(90px, 11vw, 170px); height: auto;}
+.altpult .kompassdeko{left: 12px; bottom: 14px;}
+.altpult .voll #szene .desk .tasse{left: 16px; top: 16px; width: clamp(60px, 7vw, 104px);}
+.altpult .tisch text{font: 14px Lexend, sans-serif; fill: rgb(58, 42, 32);}
+.altpult .tisch .kt text{pointer-events: none;}
+.altpult .tisch .gr,.altpult .tisch .lg{font-size: 14px; font-weight: 700; fill: rgb(110, 87, 51); paint-order: stroke; stroke: rgb(246, 236, 210); stroke-width: 4px; pointer-events: none;}
+.altpult .tisch .lg{stroke: rgb(241, 228, 195); fill: rgb(74, 58, 34);}
+.altpult .tisch .gross{font: italic 22px Satz1910, Georgia, serif; letter-spacing: 0.22em; fill: rgb(138, 115, 80);}
+.altpult .tisch .rt{font-size: 13px; font-weight: 700; fill: rgb(90, 68, 128); paint-order: stroke; stroke: rgb(246, 236, 210); stroke-width: 3px;}
+.altpult .tisch .pol{font-weight: 700; font-size: 17px; fill: rgb(150, 40, 31); paint-order: stroke; stroke: rgb(246, 236, 210); stroke-width: 3px;}
+.altpult .tisch .titel2{font: 700 25px Satz1910, Georgia, serif; fill: rgb(42, 47, 56);}
+.altpult .tisch .such{font-weight: 700; font-size: 20px; fill: rgb(42, 47, 56); paint-order: stroke; stroke: rgb(217, 169, 63); stroke-width: 9px; stroke-linejoin: round;}
+.altpult .tisch.eng .fund text{font-size: 23px;}
+.altpult .tisch.eng .pk{r: 20px;}
+.altpult .tisch.eng .gr,.altpult .tisch.eng .lg{font-size: 19px;}
+.altpult .tisch.eng .pol{font-size: 24px;}
+.altpult .tisch.eng .rt{font-size: 19px;}
+.altpult .tisch.eng .rt + .rt{transform: translateY(7px);}
+.altpult .tisch.eng .titel2{font-size: 25px;}
+.altpult .tisch.eng .such{font-size: 27px;}
+.altpult .tisch.eng .gross{font-size: 25px; letter-spacing: 0.12em;}
+.altpult #karte.sucht #flaeche{cursor: none; touch-action: manipulation;}
+.altpult #handblatt{position: absolute; inset: 0px; z-index: 6; pointer-events: none;}
+.altpult #hand{transform-origin: 0px 0px;}
+.altpult #hand.gleitet{transition: transform 0.36s ease-in-out;}
+.altpult #hand .hstift,.altpult #hand.stift .hfinger{display: none;}
+.altpult #hand.stift .hstift{display: inline;}
+.altpult #tisch.handda,.altpult #tisch.handda *{cursor: none;}
+.altpult .kueste{fill: none; stroke: rgb(58, 42, 32); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round;}
+.altpult .wasser{fill: none; stroke: rgb(111, 169, 194); stroke-width: 9; opacity: 0.38; stroke-linejoin: round;}
+.altpult .barriere .kueste{stroke: rgb(47, 98, 143); stroke-width: 3.6;}
+.altpult .route{fill: none; stroke: rgb(106, 78, 134); stroke-width: 2.6; stroke-dasharray: 6, 4;}
+.altpult #heute{fill: rgb(47, 98, 143); fill-opacity: 0.16; stroke: rgb(47, 98, 143); stroke-width: 1.6; opacity: 0; transition: opacity 1.2s;}
+.altpult #heute.da{opacity: 1;}
+.altpult #nord{cursor: pointer; transition: transform 1.3s cubic-bezier(0.5, 0, 0.3, 1), opacity 0.4s 1s;}
+.altpult #nord.weg{transform: translate(-1150px, 120px) rotate(-24deg); opacity: 0; pointer-events: none;}
+.altpult .fund{cursor: pointer;}
+.altpult .fund .pk{fill: rgb(203, 216, 190); stroke: rgb(42, 47, 56); stroke-width: 2.4;}
+.altpult .fund text{font-size: 17px; font-weight: 700; fill: rgb(42, 47, 56); pointer-events: none;}
+.altpult .fund:hover .pk,.altpult .fund.an .pk{fill: rgb(217, 169, 63);}
+.altpult .fund.neu .pk{animation: 0.3s ease-in-out 0s 4 alternate none running puls;}
+.altpult .notizbuch{position: relative; min-height: 0px; align-self: center; height: min(100%, 680px); display: grid; grid-template-rows: 20px minmax(0px, 1fr) auto; background: rgb(91, 47, 34); border: 1.2px solid var(--rand); border-radius: 4px; box-shadow: var(--schatten); padding: 0px 12px 10px;}
+.altpult .ringe{display: flex; justify-content: space-around; z-index: 4; pointer-events: none;}
+.altpult .ringe i{width: 11px; height: 36px; margin-top: -8px; border: 1.2px solid var(--rand); border-radius: 8px; background: linear-gradient(90deg, rgb(140, 147, 163), rgb(244, 246, 250) 45%, rgb(140, 147, 163));}
+.altpult .seiten{position: relative; perspective: 1500px; min-height: 0px;}
+.altpult .seite{position: absolute; inset: 0px; border: 1.2px solid var(--rand); border-radius: 4px 4px 10px 10px; background: repeating-linear-gradient(rgb(251, 246, 232) 0px, rgb(251, 246, 232) 27px, rgb(221, 224, 220) 27px, rgb(221, 224, 220) 28px) local; transform-origin: 50% 0px; backface-visibility: hidden; overflow: hidden;}
+.altpult .seite::before{content: ""; position: absolute; left: 0px; top: 0px; bottom: 0px;}
+.altpult .innen2{padding: 28px 18px 14px; display: grid; gap: 10px; justify-items: start; font-size: 0.97rem; line-height: 1.45;}
+.altpult .innen2 h2{font-size: 1.65rem; outline: none;}
+.altpult .datum{font: italic 700 1rem Satz1910, Georgia, serif; color: rgb(90, 68, 128);}
+.altpult .seite.flug.vor{animation: 0.62s ease-in 0s 1 normal forwards running blattvor; z-index: 3;}
+.altpult .seite.rueck{animation: 0.62s ease-out 0s 1 normal none running blattrueck; z-index: 3;}
+@keyframes blattvor { 100% { transform: rotateX(94deg); filter: brightness(0.8); } }
+@keyframes blattrueck { 0% { transform: rotateX(94deg); filter: brightness(0.8); } }
+.altpult .ausriss{background: rgb(239, 235, 221); border: 1.2px solid var(--rand); padding: 8px 12px; transform: rotate(-1.2deg); display: grid; gap: 3px; box-shadow: var(--schatten);}
+.altpult .ausriss b{font: 700 1.3rem Satz1910, Georgia, serif;}
+.altpult .ausriss span{font-size: 0.9rem; line-height: 1.35;}
+.altpult .ort{display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.4rem; background: var(--action); border: 1.2px solid var(--rand); border-radius: 4px; padding: 4px 14px 4px 6px;}
+.altpult .ort span{display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgb(255, 255, 255); border: 1.2px solid var(--rand); font-size: 1.05rem;}
+.altpult .tipp{font-weight: 700; color: rgb(90, 68, 128);}
+.altpult .erledigt{font-family: var(--f-comic); font-size: 1.3rem; color: rgb(63, 107, 71); border: 3px solid rgb(63, 107, 71); border-radius: 8px; padding: 0px 12px; transform: rotate(-4deg);}
+.altpult .innen2 .notiz{padding: 8px 12px;}
+.altpult .innen2 .btn.los{font-size: 1.25rem;}
+.altpult .papier{position: relative; min-height: 0px; display: grid; margin-bottom: 16px;}
+.altpult .papier > .seiten{z-index: 1;}
+.altpult :is(#stapel, .stapel) i{position: absolute; left: 0px; right: 0px; bottom: -4px; height: 60px; border: 1.2px solid var(--rand); border-radius: 4px 4px 10px 10px; background: rgb(243, 236, 212);}
+.altpult :is(#stapel, .stapel) i:nth-child(2){bottom: -8px; left: 3px; right: 2px; z-index: -1; background: rgb(234, 226, 198);}
+.altpult :is(#stapel, .stapel) i:nth-child(3){bottom: -12px; left: 5px; right: 6px; z-index: -2; background: rgb(225, 216, 185);}
+.altpult :is(#stapel, .stapel) i:nth-child(4){bottom: -16px; left: 9px; right: 8px; z-index: -3; background: rgb(216, 206, 172);}
+.altpult #stapel,.altpult .stapel{position: absolute; inset: 0px; z-index: 0; isolation: isolate;}
+.altpult .ecke{position: absolute; right: 0px; bottom: 0px; width: 62px; height: 62px; padding: 0px; border: 0px; background: none; cursor: pointer; z-index: 2; touch-action: none; transform-origin: 100% 100%; transition: scale 0.18s;}
+.altpult .ecke[hidden]{display: none;}
+.altpult .ecke svg{display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 100% 100%;}
+.altpult .ecke.bz{right: auto; left: 0px; width: 48px; height: 48px; transform-origin: 0px 100%;}
+.altpult .ecke.bz svg{transform: scaleX(-1); transform-origin: 50% 50%;}
+.altpult .ecke:hover{scale: 1.22;}
+.altpult .ecke:active{scale: 1.4;}
+.altpult .ecke:focus-visible{outline: 4px solid var(--fokus,#5A4480); outline-offset: 2px;}
+.altpult .ecke.lockt svg{animation: 3.4s ease-in-out 0s infinite normal none running lockt;}
+@keyframes lockt { 0%, 62%, 100% { transform: none; } 74% { transform: scale(1.2); } 82% { transform: scale(1.05); } 90% { transform: scale(1.2); } }
+.altpult .papier .innen2{height: calc(100% - 42px); align-content: start; overflow-y: auto; scrollbar-width: thin; padding-top: 24px; padding-bottom: 14px; mask-image: linear-gradient(rgb(0, 0, 0) calc(100% - 12px), transparent);}
+@media (prefers-reduced-motion: reduce){
+.altpult .ecke.lockt svg{animation: auto ease 0s 1 normal none running none;}
+}
+.altpult .register{position: absolute; right: -15px; top: 42px; display: grid; gap: 4px; z-index: 0;}
+.altpult .register button{width: 26px; min-height: 32px; border: 1.2px solid var(--rand); border-left: 0px; border-radius: 0px 9px 9px 0px; background: rgb(227, 195, 182); font-weight: 700; font-size: 0.9rem; padding: 0px 2px 0px 6px; cursor: pointer;}
+.altpult .register .da{background: rgb(203, 216, 190);}
+.altpult .register .an{background: var(--action);}
+@media (min-width: 1400px) and (min-height: 820px){
+.altpult .innen2{font-size: 1.06rem;}
+.altpult .innen2 h2{font-size: 1.9rem;}
+}
+@media (max-aspect-ratio: 6/5){
+.altpult .desk{grid-template-columns: minmax(0px, 1fr); height: auto; padding: 6px 8px 14px; gap: 12px;}
+.altpult .blattkarte{aspect-ratio: 1 / 1;}
+.altpult .notizbuch{height: auto; margin-right: 14px; padding: 0px 8px 8px;}
+.altpult .seiten{height: clamp(346px, 100dvh - 172px - 100vw, 480px);}
+.altpult .deko{display: none !important;}
+.altpult .innen2{padding: 22px 12px 10px; gap: 8px;}
+.altpult .register button{min-height: 28px;}
+.altpult .register{top: 28px;}
+}
+@keyframes puls { 100% { stroke-width: 5; } }
+.altpult .nadel{animation: 3.4s ease-in-out 0s infinite alternate none running nadel;}
+@keyframes nadel { 0% { transform: rotate(-7deg); } 100% { transform: rotate(6deg); } }
+.altpult .dampf{animation: 2.6s ease-out 0s infinite normal none running dampf;}
+@keyframes dampf { 0% { opacity: 0.7; transform: translateY(4px); } 100% { opacity: 0; transform: translateY(-16px); } }
+.altpult .liste{padding-left: 20px; display: grid; gap: 5px;}
+@media (prefers-reduced-motion: reduce){
+.altpult .fund.neu .pk,.altpult .nadel,.altpult .dampf,.altpult .fund.an .pk{animation: auto ease 0s 1 normal none running none;}
+.altpult #nord,.altpult #heute{transition: none;}
+}
+.altpult .innen2 h2{font-family: Feder1910, Federo, sans-serif; letter-spacing: 0px;}
+.altpult h2{letter-spacing: 0.005em; line-height: 1.12;}
+.altpult h2{font-size: 1.95rem; color: rgb(58, 42, 32);}
+.altpult .btn{font-family: var(--f-satz); font-weight: 700; font-size: 1.05rem; border: 1px solid var(--rand); border-radius: 3px; box-shadow: rgba(30, 18, 10, 0.25) 0px 1px 2px; background: rgb(251, 247, 236);}
+.altpult .btn:active:not(:disabled){transform: translateY(1px);}
+.altpult .btn.los{background: rgb(122, 42, 32); color: rgb(255, 246, 223); border-color: rgb(90, 28, 20); border-radius: 3px; font-size: 1.32rem; letter-spacing: 0.01em; padding: 8px 22px; box-shadow: var(--schatten);}
+.altpult .btn.los:hover:not(:disabled){background: rgb(145, 56, 43);}
+.altpult .btn.los:disabled{background: rgb(205, 191, 166); color: rgb(92, 81, 66); border-color: rgb(168, 152, 124); opacity: 1; box-shadow: none;}
+.altpult .notiz{border-width: 0px 0px 0px 3px; border-style: none none none solid; border-color: currentcolor currentcolor currentcolor rgb(169, 138, 78); border-image: none; border-radius: 0px; background: rgba(224, 188, 98, 0.17); padding: 10px 14px;}
+.altpult .notiz.schlecht{border-color: rgb(168, 53, 43); background: rgba(168, 53, 43, 0.1);}
+.altpult .notizbuch{border: 1px solid rgb(46, 21, 14); border-radius: 6px; box-shadow: rgba(20, 8, 2, 0.5) 0px 10px 26px;}
+.altpult .seite,.altpult :is(#stapel, .stapel) i{border-width: 1px; border-color: rgb(142, 125, 95);}
+.altpult .ringe i{border: 1px solid rgb(68, 68, 68); width: 9px;}
+.altpult .ort{border: 0px; background: none; padding: 0px; font-family: var(--f-satz); font-size: 1.6rem;}
+.altpult .ort span{border: 1px solid var(--rand); background: rgb(235, 210, 149);}
+.altpult .erledigt{border-width: 1.5px;}
+.altpult .kueste{stroke-width: 1.5;}
+.altpult .wasser{stroke-width: 6; opacity: 0.24;}
+.altpult .barriere .kueste{stroke-width: 2;}
+.altpult .route{stroke-width: 1.5;}
+.altpult .fund .pk{stroke-width: 1.1;}
+.altpult #szene{position: relative;}
+/* Einpassen: ganze Fensterhöhe für Karte und Tisch, rechts oben bleibt Platz für die Leiste */
+#tafel.pult{inset:0;max-height:none;overflow:hidden auto;transition:none;display:block;background:#7E5035} #tafel.pult::before{display:none}
+.altpult .desk{height:100dvh;grid-template-columns:minmax(0,1fr) clamp(290px,28vw,460px);padding:6px 26px 8px 8px} .altpult .notizbuch{align-self:end;height:min(calc(100% - 66px),700px);margin-bottom:6px} .altpult .btn{line-height:1.2}
+@media (min-aspect-ratio:6/5) and (min-height:900px){.altpult .notizbuch{align-self:center}}
+@media (max-aspect-ratio:6/5){.altpult .desk{height:auto;min-height:100dvh;grid-template-columns:minmax(0,1fr);align-content:start;padding:60px 6px 14px} .altpult .blattkarte{width:min(100%,max(340px,calc(100dvh - 290px)));margin:0 auto} .altpult .notizbuch{align-self:start;margin:10px 16px 0 2px;height:auto} .altpult .seiten{height:clamp(346px,calc(100dvh - 100vw - 172px),480px)}}
+@media (max-height:520px) and (min-aspect-ratio:6/5){.altpult .notizbuch{height:calc(100% - 58px)} .altpult .register{gap:1px;top:8px} .altpult .register button{min-height:0;height:23px;line-height:1;font-size:.8rem} .altpult .deko{display:none!important} .altpult .innen2{gap:6px}}
+.altpult.nachsehen svg{display:block;width:min(100%,calc(100dvh - 120px));height:auto;margin:0 auto;overflow:hidden}
+.nachsehen{width:100%} .notizen{display:grid;gap:22px;justify-items:center} .notizen ol{padding-left:22px;display:grid;gap:9px;margin:0} .notizen i{color:var(--eis);font-style:normal}

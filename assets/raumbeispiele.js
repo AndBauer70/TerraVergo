@@ -5,7 +5,7 @@
 // Pfad -> [Titel, Stufe]; Stufe 1 = Klasse 5 und 6, 2 = Klasse 7 bis 10, 3 = Oberstufe
 window.ERDLABOR_APPS={
   'gespiegelte-karte/':['Die gespiegelte Karte',2],
-  'antarctica/':['Antarctica: Wettlauf zum Südpol',2],
+  'antarctica-1911/':['Antarctica 1911 – Wettlauf zum Südpol',2],
   'gipfelstuermer/':['Gipfelstürmer',1],
   'klimazonen/':['Klimazonen der Erde',1],
   'sachtext-auswerten/':['Sachtexte auswerten',1],
@@ -95,7 +95,7 @@ window.ERDLABOR_PINS=[
   [-101,37,'Great Plains, USA',[['syndrome/','Dust-Bowl-Syndrom: Staubstürme der 1930er-Jahre']],'Nord- und Mittelamerika'],
   [-2.82,36.78,'El Ejido, Almería',[['plastikmeer/','Gemüse aus dem Plastikmeer'],['GeoMethode/lage-check/','Gemüsegarten unter Folie: Lage deuten'],['winter-gurke/','Gurken aus Almería ohne Heizung']],'Europa'],
   [-33.9,36.2,'Rainbow-Feld, Mittelatlantischer Rücken',[['DeepDive1/','Black Smoker']],'Atlantischer Ozean'],
-  [-16.92,32.63,'Vor Funchal, Madeira',[['antarctica/','9. September 1910: Amundsen verrät der Mannschaft das wahre Ziel']],'Atlantischer Ozean'],
+  [-16.92,32.63,'Vor Funchal, Madeira',[['antarctica-1911/','9. September 1910: Amundsen verrät der Mannschaft das wahre Ziel']],'Atlantischer Ozean'],
   [-74.5,35.5,'Vor Kap Hatteras',[['DeepDive1/','Golfstrom']],'Atlantischer Ozean'],
   [86.92,27.99,'Mount Everest und Khumbu, Nepal',[['syndrome/','Massentourismus-Syndrom: Andrang am höchsten Berg']],'Asien'],
   [-40,27,'Offener Atlantik, Subtropen',[['DeepDive1/','Die Stockwerke des Meeres']],'Atlantischer Ozean'],
@@ -125,9 +125,9 @@ window.ERDLABOR_PINS=[
   [-45.43,-21.55,'Süden von Minas Gerais, Brasilien',[['kaffee-lieferkette/','Kaffeefarm (Discounterkaffee)']],'Südamerika'],
   [-13.5,-23,'Südatlantik, 23° S',[['DeepDive1/','Echolot-Profil Brasilien – Namibia']],'Atlantischer Ozean'],
   [-46.85,-23.5,'Alphaville bei São Paulo, Brasilien',[['syndrome/','Suburbia-Syndrom: Vorstadt hinter Mauern']],'Südamerika'],
-  [166.7,-77.85,'McMurdo-Sund, Rossmeer',[['antarctica/','Möglicher Landeplatz am Festland, Ausgangspunkt von Scott']],'Antarktis'],
-  [-163.8,-78.63,'Bucht der Wale, Ross-Schelfeis',[['antarctica/','Framheim: Winterlager auf dem Schelfeis, Start zum Pol']],'Antarktis'],
-  [0,-90,'Südpol',[['antarctica/','Ziel der Reise: den Pol mit dem Sonnenstand finden']],'Antarktis']
+  [166.7,-77.85,'McMurdo-Sund, Rossmeer',[['antarctica-1911/','Möglicher Landeplatz am Festland, Ausgangspunkt von Scott']],'Antarktis'],
+  [-163.8,-78.63,'Bucht der Wale, Ross-Schelfeis',[['antarctica-1911/','Framheim: Winterlager auf dem Schelfeis, Start zum Pol']],'Antarktis'],
+  [0,-90,'Südpol',[['antarctica-1911/','Ziel der Reise: den Pol mit dem Sonnenstand finden']],'Antarktis']
 ];
 // Ohne Stecknadel: [Abschnitt, Raum, [[Anwendung, Thema], …]] für erfundene Räume und weltweite Datensätze (nur Tabelle)
 window.ERDLABOR_OHNE_PIN=[
@@ -153,7 +153,7 @@ window.ERDLABOR_OHNE_PIN=[
 // Pfad -> [geographiedidaktischer Ansatz, methodischer Ansatz], kurz gefasst nach der Seite für Lehrkräfte
 window.ERDLABOR_ANSATZ={
   'gespiegelte-karte/':['Narratives, problemorientiertes Lernen: Fragen mit eigenen Belegen beantworten','Abenteuerspiel in sechs Kapiteln: beobachten, messen, kartieren und befragen'],
-  'antarctica/':['Orientierung und Entscheiden unter Unsicherheit in einem kaum kartierten Raum','Simulationsspiel: Ausrüstung, Depots und Umkehrregel planen, mit Kompass, Messrad und Sextant navigieren'],
+  'antarctica-1911/':['Orientierung und Entscheiden unter Unsicherheit in einem kaum kartierten Raum','Simulationsspiel: Ausrüstung, Depots und Umkehrregel im Gespräch mit der Mannschaft festlegen, Schlitten nach Kompass steuern, Breite mit dem Sextanten bestimmen'],
   'gipfelstuermer/':['Orientierungskompetenz: topografisches Grundwissen sichern','Quiz in 15 Etappen mit Countdown, Jokern und Abstimmung in der Klasse'],
   'klimazonen/':['Forschend-entdeckendes Lernen mit realen Klimadaten','Klimastationen am Globus erkunden und eine eigene Zoneneinteilung begründen'],
   'sachtext-auswerten/':['Methodenkompetenz: Sachtexte erschließen','Lesestrategien in sieben Schritten mit Formulierungshilfen'],

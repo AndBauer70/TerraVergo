@@ -1,0 +1,10 @@
+/* ===== Notizbuch: Schritt am Schreibtisch und Seite zum Nachlesen ===== */
+const { FUNDE, KUESTEN, SICHER, ortText } = PULT;
+const LANDENOTIZ = {
+  'Bucht der Wale, 78° 38′ S': ['Weiter nach Süden kommt kein Schiff. Dahinter liegt ebenes Eis.', 'Robben und Pinguine in großer Zahl, frisches Fleisch für Männer und Hunde.', 'Die Hütte stünde auf dem Schelfeis. Shackleton fürchtete, dass Stücke abbrechen.', 'Südlich davon war noch niemand.'],
+  'McMurdo-Sund, 77° 38′ S': ['Fester Fels unter der Hütte, mehrfach angelaufen.', 'Den Weg über den Beardmore-Gletscher hat Shackleton bis 88° 23′ S beschrieben.', 'Scott will genau dorthin. Wir wären Nachbarn.', 'Ein ganzer Breitengrad mehr als von der Bucht der Wale, hin und zurück über 220 km.'],
+  'König-Edward-VII.-Land, etwa 77½° S': ['Scott hat das Land 1902 vom Schiff aus gesehen, betreten hat es niemand.', 'Dichtes Packeis davor, Shackleton kam 1908 nicht durch.', 'Was es dort zu essen gibt, weiß keiner.']
+};
+document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('#tisch svg [data-a]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+const notizenSeite = () => `<div class="notizen">${PULT.festeKarte()}<div class="prosa"><h3>Die Antarktis, wie man sie 1910 kennt</h3><ol>${KUESTEN.map((k) => { const f = FUNDE[k], s = SICHER[f.s]; return `<li><b>${f.n}</b>, ${ortText(f.ko)}${PULT.drin(k) ? '' : ', noch nicht eingezeichnet'}. ${f.j[0].toUpperCase() + f.j.slice(1)}: ${f.w} <i>${s[0].toUpperCase() + s.slice(1)}.</i></li>`; }).join('')}</ol><h3>Drei Landeplätze</h3>${Object.entries(LANDENOTIZ).map(([n, l]) => `<p><b>${n}</b></p><ul>${l.map((t) => `<li>${t}</li>`).join('')}</ul>`).join('')}</div></div>`;
+SCHRITT.karte = function () { S.tag = tagVon(1910, 7, 9); buehne((x, W, H) => { x.fillStyle = '#7E5035'; x.fillRect(0, 0, W, H); }); Klang.schweig(); Klang.umgebung('still'); $('#tafel').className = 'pult'; PULT.bild(); $('#tafel').focus({ preventScroll: true }); };

@@ -1,5 +1,5 @@
-// Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-29. Nicht von Hand ändern.
-window.TV_LK={"salz":"UjLOexzjj8bBiLu1WH/tLg==","iter":600000,"id":"a3859f187ec6","pruef":{"iv":"CmmvrJ/UFv2V89HZ","ct":"0iM9e5+U/lVuduyRHEhmcQXCz2L/5FrlP7gtqGunjC3Xn26XJeU="}};
+// Automatisch erzeugt von lehrkraefte/werkzeug/verschluesseln.mjs am 2026-12-30. Nicht von Hand ändern.
+window.TV_LK={"salz":"CncbzjrJuXGbHxQZTo/aZw==","iter":600000,"id":"73338b4e79f2","pruef":{"iv":"9a0IODje02w3ZwFI","ct":"v0SCODNmdgMzezIdcyPkgFwwpq/n8kOOFD9Wlhn52DfI5ozpppw="}};
 window.TV_DOKUMENTE=[
  {
   "id": "gespiegelte-karte",
